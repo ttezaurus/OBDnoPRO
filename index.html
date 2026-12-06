@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v72</title>
+<title>OBDnoPRO 02v74</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -458,7 +458,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v72</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v74</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -737,7 +737,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v73';
+const APP_VER = '02v74';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1452,9 +1452,9 @@ Object.assign(LANG.de, {drvCheck: 'In Hauptsuche einbeziehen (Antrieb)', drvChec
 Object.assign(LANG.de, {thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
 
-Object.assign(LANG.ru, {minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
-Object.assign(LANG.en, {minVLbl: 'Minimum voltage for clearing codes, V', holdOptLbl: 'Confirm clearing by holding the button', navLiftLbl: 'Raise the bottom bar (Bluefy), px'});
-Object.assign(LANG.de, {minVLbl: 'Mindestspannung zum Löschen, V', holdOptLbl: 'Löschen durch Halten der Taste bestätigen', navLiftLbl: 'Untere Leiste anheben (Bluefy), px'});
+Object.assign(LANG.ru, {metricThrRelB: 'Относительное положение дросселя B', metricRailAbs2: 'Абсолютное давление топливной рампы', minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
+Object.assign(LANG.en, {metricThrRelB: 'Relative throttle position B', metricRailAbs2: 'Fuel rail absolute pressure', minVLbl: 'Minimum voltage for clearing codes, V', holdOptLbl: 'Confirm clearing by holding the button', navLiftLbl: 'Raise the bottom bar (Bluefy), px'});
+Object.assign(LANG.de, {metricThrRelB: 'Relative Drosselklappenstellung B', metricRailAbs2: 'Absoluter Kraftstoff-Raildruck', minVLbl: 'Mindestspannung zum Löschen, V', holdOptLbl: 'Löschen durch Halten der Taste bestätigen', navLiftLbl: 'Untere Leiste anheben (Bluefy), px'});
 Object.assign(LANG.ru, {"subSetup": "Настройка", "subProfiles": "Профили", "subDict": "База ошибок", "subRemote": "Удалённый", "setupTitle": "Настройка диагностики", "bmwTitle": "Эксперименты (BMW)", "langTitle": "Язык", "moreActs": "Ещё: поделиться, CSV, лог", "makeReport": "Создать отчёт", "connHistTitle": "История подключений", "connHistNote": "Каждое подключение к адаптеру сохраняется автоматически: время, авто, протокол, последние значения, ошибки, блоки и действия. Хранятся последние 14 на автомобиль.", "connSaveAll": "Сохранить всё", "connShow": "Показать", "connShare": "Поделиться", "connDel": "Удалить", "connNone": "Подключений пока нет", "connFull": "Память заполнена. Сохранить все подключения в файл и удалить старые?", "connClrQ": "Удалить всю историю подключений?"});
 Object.assign(LANG.en, {"subSetup": "Setup", "subProfiles": "Profiles", "subDict": "DTC database", "subRemote": "Remote", "setupTitle": "Diagnostics setup", "bmwTitle": "Experiments (BMW)", "langTitle": "Language", "moreActs": "More: share, CSV, log", "makeReport": "Create report", "connHistTitle": "Connection history", "connHistNote": "Every adapter connection is saved automatically: time, car, protocol, last values, codes, modules and actions. Last 14 per car are kept.", "connSaveAll": "Save all", "connShow": "Show", "connShare": "Share", "connDel": "Delete", "connNone": "No connections yet", "connFull": "Storage is full. Save all connections to a file and delete the old ones?", "connClrQ": "Delete the whole connection history?"});
 Object.assign(LANG.de, {"subSetup": "Einrichtung", "subProfiles": "Profile", "subDict": "Fehlerdatenbank", "subRemote": "Fernzugriff", "setupTitle": "Diagnose-Einrichtung", "bmwTitle": "Experimente (BMW)", "langTitle": "Sprache", "moreActs": "Mehr: teilen, CSV, Log", "makeReport": "Bericht erstellen", "connHistTitle": "Verbindungsverlauf", "connHistNote": "Jede Adapterverbindung wird automatisch gespeichert: Zeit, Fahrzeug, Protokoll, letzte Werte, Codes, Module und Aktionen. Die letzten 14 pro Fahrzeug bleiben erhalten.", "connSaveAll": "Alles speichern", "connShow": "Anzeigen", "connShare": "Teilen", "connDel": "Löschen", "connNone": "Noch keine Verbindungen", "connFull": "Speicher voll. Alle Verbindungen in eine Datei sichern und alte löschen?", "connClrQ": "Gesamten Verbindungsverlauf löschen?"});
@@ -1562,9 +1562,11 @@ function buildMetrics() {
     M(0x1F, 'metricRunTime', 'unitSec', b => w(b, 0)),
     M(0x22, 'metricRailRel', 'unitKpa', b => w(b, 0) * 0.079),
     M(0x23, 'metricRail', 'unitKpa', b => w(b, 0) * 10),
+    M(0x2B, 'metricThrRelB', 'unitPct', b => b[0] * 100 / 255),
     M(0x2C, 'metricEgrCmd', 'unitPct', b => b[0] * 100 / 255),
     M(0x2D, 'metricEgrErr', 'unitPct', b => b[0] * 100 / 128 - 100),
     M(0x33, 'metricBaro', 'unitKpa', b => b[0]),
+    M(0x3A, 'metricRailAbs2', 'unitKpa', b => w(b, 0) * 10),
     M(0x3C, 'metricCat', 'unitC', b => w(b, 0) / 10 - 40),
     M(0x42, 'metricVolt', 'unitV', b => w(b, 0) / 1000),
     M(0x43, 'metricAbsLoad', 'unitPct', b => w(b, 0) * 100 / 255),
@@ -1646,11 +1648,16 @@ function buildMetrics() {
 buildMetrics();
 
 const PIDLEN = {0x01: 4, 0x04: 1, 0x05: 1, 0x0A: 1, 0x0B: 1, 0x0C: 2, 0x0D: 1, 0x0E: 1, 0x0F: 1, 0x10: 2, 0x11: 1, 0x1F: 2, 0x21: 2, 0x22: 2, 0x23: 2,
-  0x2C: 1, 0x2D: 1, 0x30: 1, 0x31: 2, 0x33: 1, 0x3C: 2, 0x42: 2, 0x43: 2, 0x46: 1, 0x4D: 2, 0x4E: 2, 0x59: 2, 0x5A: 1, 0x5C: 1, 0x5D: 2, 0x5E: 2, 0x62: 1,
+  0x2B: 1, 0x2C: 1, 0x2D: 1, 0x30: 1, 0x31: 2, 0x33: 1, 0x3A: 2, 0x3C: 2, 0x42: 2, 0x43: 2, 0x46: 1, 0x4D: 2, 0x4E: 2, 0x59: 2, 0x5A: 1, 0x5C: 1, 0x5D: 2, 0x5E: 2, 0x62: 1,
   0x73: 5, 0x78: 9, 0x7A: 7, 0x7C: 9, 0x06: 1, 0x07: 1, 0x08: 1, 0x09: 1, 0x14: 2, 0x24: 4, 0x2E: 1, 0x2F: 1, 0x44: 2, 0x45: 1, 0x49: 1, 0x4A: 1, 0x4C: 1,
   0x52: 1, 0x61: 1, 0x63: 2, 0x67: 3, 0x68: 3, 0x70: 10, 0x74: 5, 0x83: 9, 0xA6: 4,
   0x15: 2, 0x18: 2, 0x19: 2, 0x25: 4, 0x28: 4, 0x29: 4, 0x34: 4, 0x38: 4, 0x32: 2, 0x53: 2, 0x3D: 2, 0x3E: 2, 0x3F: 2, 0x47: 1, 0x48: 1, 0x4B: 1, 0x8D: 1,
   0x55: 2, 0x56: 2, 0x57: 2, 0x58: 2, 0x5B: 1, 0x66: 5, 0x6F: 3, 0x77: 5, 0x84: 1, 0x8E: 1, 0x9D: 4, 0x9E: 2, 0xA4: 4};
+// Variable-length PID records: PID 68 starts with a support bitmap; each set bit (A0..A5) adds one IAT byte.
+function pidDataLen(pid, firstByte) {
+  if (pid === 0x68) { let n = 1; for (let bit = 0; bit < 6; bit++) if (firstByte & (1 << bit)) n++; return n; }
+  return PIDLEN[pid] || 0;
+}
 const U = h => '0000' + h + '-0000-1000-8000-00805f9b34fb';
 const SERVICES = [U('fff0'), U('ffe0'), U('ffe5'), U('18f0'),
   'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455'];
@@ -2203,15 +2210,21 @@ async function clearAllCodes() {
   const cmd = wwh ? '14FFFF33' : '04', okPref = wwh ? '54' : '44';
   let widened = false, last = [];
   try {
-    for (let i = 0; i < 3; i++) {
-      if (i) await sleep(900);
+    for (let i = 0; i < 1; i++) {
       last = await send(cmd, 10000);
-      const raw = hexBody(last), h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+      let raw = hexBody(last), h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+      if (PEND_RE.test(raw) && !h) {
+        // Mode 04 clears DTCs. NRC 78 means the ECU is still processing it:
+        // wait for its response, but never send Mode 04 again automatically.
+        const late = await lateLines(30000);
+        if (late.length) last = last.concat(late);
+        raw = hexBody(last); h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+        if (PEND_RE.test(raw) && !h) return {ok: false, text: t('nrc_78') + ' — результат не подтверждён; повтор не выполнялся'};
+      }
       if (h.startsWith(okPref)) return {ok: true, text: 'OK'};
       const m = h.match(/7F[0-9A-F]{2}([0-9A-F]{2})/);
       if (m) return {ok: false, text: t('nrc_' + m[1]) + ' (NRC ' + m[1] + ')'};
       if (!PEND_RE.test(raw)) break;
-      if (!widened) { widened = true; try { await send('ATSTFF', 3000); } catch (e) { if (fatalErr(e)) throw e; } }
     }
     return {ok: false, text: t('clearNoAnswer') + (last.length ? ': ' + last.join(' ') : '')};
   } finally { if (widened) { try { await send('ATST64', 3000); } catch (e) {} } }
@@ -3100,17 +3113,42 @@ async function bmwCan() {
   add('Готово.');
 }
 function didMatch(by, refs) {
-  const hits = [];
-  for (const n of [1, 2, 4]) for (let i = 0; i + n <= by.length && i < 8; i += n) {
-    let u = 0; for (let k = 0; k < n; k++) u = u * 256 + by[i + k];
-    const sg = n < 4 && u >= 2 ** (8 * n - 1) ? u - 2 ** (8 * n) : u;
-    for (const raw of (sg === u ? [u] : [u, sg])) for (const k of [1, 0.1, 0.01, 0.001, 0.0625, 0.25, 0.5, 10, 100]) for (const off of [0, -40, -273.14]) {
-      const v = raw * k + off;
-      for (const r of refs) if (Math.abs(v - r.v) <= Math.max(Math.abs(r.v) * 0.003, k * 0.6, 0.05)) hits.push({s: r.n + ' = ' + +v.toFixed(2) + ' [' + n + 'Б@' + i + (raw !== u ? ' знак' : '') + ' ×' + k + (off ? ' ' + off : '') + ']', strong: r.strong});
+  const hits = [], seen = new Set();
+  const scales = [1, 0.1, 0.01, 0.001, 0.0625, 0.25, 0.5, 10, 100];
+  const offsets = [0, -40, -273.14];
+  const add = (r, value, desc) => {
+    if (!Number.isFinite(value)) return;
+    for (const k of scales) for (const off of offsets) {
+      const v = value * k + off;
+      if (Math.abs(v - r.v) <= Math.max(Math.abs(r.v) * 0.003, Math.abs(k) * 0.6, 0.05)) {
+        const label = r.n + ' = ' + +v.toFixed(3) + ' [' + desc + (k !== 1 ? ' ×' + k : '') + (off ? ' ' + off : '') + ']';
+        if (!seen.has(label)) { seen.add(label); hits.push({s: label, strong: false}); }
+      }
+    }
+  };
+  for (let i = 0; i < by.length && i < 32; i++) {
+    for (const n of [1, 2, 3, 4]) {
+      if (i + n > by.length) continue;
+      let be = 0; for (let j = 0; j < n; j++) be = be * 256 + by[i + j];
+      let le = 0; for (let j = n - 1; j >= 0; j--) le = le * 256 + by[i + j];
+      const signed = x => n < 4 && x >= 2 ** (8 * n - 1) ? x - 2 ** (8 * n) : x;
+      for (const r of refs) {
+        add(r, be, n + 'Б BE@' + i);
+        if (n > 1 && le !== be) add(r, le, n + 'Б LE@' + i);
+        const sb = signed(be); if (sb !== be) add(r, sb, n + 'Б signed-BE@' + i);
+        const sl = signed(le); if (n > 1 && sl !== le && sl !== sb) add(r, sl, n + 'Б signed-LE@' + i);
+      }
+    }
+    if (i + 4 <= by.length) {
+      const dv = new DataView(new Uint8Array(by.slice(i, i + 4)).buffer);
+      const fbe = dv.getFloat32(0, false), fle = dv.getFloat32(0, true);
+      for (const r of refs) { add(r, fbe, 'float32 BE@' + i); add(r, fle, 'float32 LE@' + i); }
     }
   }
-  const seen = new Set(); return hits.filter(h => !seen.has(h.s) && seen.add(h.s)).slice(0, 6);
+  // Matches are hypotheses, never confirmed parameter definitions.
+  return hits.slice(0, 10);
 }
+
 async function didScan() { // перебор 22 xxxx у блока, сравнение с эталонными значениями (только чтение)
   const req = ($('#dsReq').value || '7E0').trim().toUpperCase(), resp = ($('#dsResp').value || '7E8').trim().toUpperCase();
   const a = parseInt($('#dsFrom').value, 16), b = parseInt($('#dsTo').value, 16), o = $('#dsOut');
@@ -3123,8 +3161,15 @@ async function didScan() { // перебор 22 xxxx у блока, сравне
     const did = d.toString(16).toUpperCase().padStart(4, '0'); if (d % 16 === 0) status('DID ' + did);
     let r; try { r = await ud('22' + did, 2500); } catch (e) { if (fatalErr(e)) throw e; continue; }
     if (!r || !r.pos || !r.h || r.h.length <= 6) continue;
-    ans++; const by = (r.h.slice(6).match(/../g) || []).map(x => parseInt(x, 16)), hit = didMatch(by, refs);
-    o.textContent += (hit.some(h => h.strong) ? '★ ' : '') + did + ' = ' + r.h.slice(6, 6 + 32) + (hit.length ? '  ← ' + hit.map(h => h.s).join('; ') : '') + '\n';
+    ans++; const rawDid = r.h.slice(6), by = (rawDid.match(/../g) || []).map(x => parseInt(x, 16)), hit = didMatch(by, refs);
+    // Keep bounded raw observations so later sessions can compare stability;
+    // this is evidence collection, not an assertion that the DID is decoded.
+    try {
+      const key = 'didLearnV1', db = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = {ts: Date.now(), vin: car.vin || '', req, did, hex: rawDid, refs: refs.map(x => ({n:x.n,v:x.v}))};
+      db.push(item); localStorage.setItem(key, JSON.stringify(db.slice(-1200)));
+    } catch (e) { log('DID learn store: ' + errText(e)); }
+    o.textContent += did + ' = ' + rawDid.slice(0, 32) + (hit.length ? '  ← кандидат: ' + hit.map(h => h.s).join('; ') : '') + '\n';
   }
   o.textContent += 'Готово: ответили ' + ans + (stopScan ? ' (остановлено)' : '') + '. ★ — совпали значения с эталоном (не целые или ≥40).';
 }
@@ -3980,7 +4025,7 @@ async function readPids(g) {
   if (h.startsWith('41')) {
     let i = 2;
     while (i + 2 <= h.length) {
-      const pid = parseInt(h.substr(i, 2), 16), n = PIDLEN[pid];
+      const pid = parseInt(h.substr(i, 2), 16), first = parseInt(h.substr(i + 2, 2), 16), n = pidDataLen(pid, first);
       if (!n || !g.includes(pid) || i + 2 + n * 2 > h.length) break;
       out.push([pid, h.substr(i + 2, n * 2).match(/../g).map(x => parseInt(x, 16))]);
       i += 2 + n * 2;
@@ -4126,52 +4171,55 @@ const toAscii = h => (h.match(/../g) || []).map(x => parseInt(x, 16)).map(c => c
 const spaced = h => (h.match(/../g) || []).join(' ');
 const expOn = () => $('#expOn').checked;
 const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['10', '14', '18', '19', '1A', '21', '22', '3E']; // v70: 14 (clear) добавлен — лог BMW 1er показал блок, отвечавший 7F 14 78 несколько раз подряд перед реальным стиранием
+const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['19', '1A', '21', '22', '23', '24']; // Только повторяемые чтения; очистка 14 и изменение состояния не повторяются после NRC 78.
 // После 7F xx 78 блок «досчитывает»: повтор запроса каждые 0,8 с перезапускает расчёт (на Passat 12 повторов подряд не давали ответа), поэтому
 // сначала ждём запоздалый кадр (onData копит его в buf, пока нет активной команды), и лишь потом спрашиваем ещё раз (до 3 раз).
 async function lateLines(ms) {
-  const t0 = performance.now(); let pokes = 0;
+  // NRC 78 означает, что ЭБУ продолжает обрабатывать исходный запрос.
+  // Во время ожидания не отправляем 3E00/ATI: дополнительная команда может
+  // вмешаться в незавершённую транзакцию на некоторых блоках и клонах ELM.
+  const t0 = performance.now();
   while (performance.now() - t0 < ms) {
-    await sleep(150);
+    await sleep(100);
     const lines = buf.replace(/>/g, '').split(/[\r\n]+/).map(x => x.trim()).filter(Boolean);
-    if (hexBody(lines).replace(/7F[0-9A-F]{2}78/g, '')) { buf = ''; log('late: ' + lines.join(' | ')); return lines; }
-    // v37: клон ELM327 v1.5 отдаёт запоздавший кадр только вместе со следующей командой. Подталкиваем безвредным ATI, а не повторяем запрос (повтор перезапускает задачу в блоке)
-    if (pokes < 2 && performance.now() - t0 > (pokes + 1) * ms / 3) {
-      pokes++;
-      try {
-        const ls = await send('3E00', 2500); // v41: ATI ничего не вытолкнул (лог 18.11), а настоящий запрос — выталкивает; 3E00 безвреден
-        if (hexBody(ls).replace(/7F[0-9A-F]{2}78/g, '').replace(/7E00/g, '')) { log('late(3E00): ' + ls.join(' | ')); return ls.filter(l => !/^7E00$/.test(l.replace(/\s/g, ''))); }
-      } catch (e) { if (fatalErr(e)) throw e; }
-    }
+    const body = hexBody(lines).replace(/7F[0-9A-F]{2}78/g, '');
+    if (body) { buf = ''; log('late(passive): ' + lines.join(' | ')); return lines; }
   }
   return [];
 }
 // Запоздалый ответ не должен достаться следующей команде (на Passat ответ на 19 02 0C приходил на команду 03): сбрасываем его безвредной командой.
 async function flushLate() { await sleep(1500); try { await send('ATI', 2000); } catch (e) { if (fatalErr(e)) throw e; } }
 async function ud(hex, to = 6000) {
+  const service = String(hex || '').slice(0, 2).toUpperCase();
   let raw = await send(hex, to), pend = false;
   const stuck = r => { const h0 = hexBody(r); return PEND_RE.test(h0) && !h0.replace(/7F[0-9A-F]{2}78/g, ''); };
   if (stuck(raw)) {
     pend = true;
-    if (SAFE_RETRY.includes(hex.slice(0, 2))) {
-      let wide = false;
-      try {
-        for (let i = 0; i < 3 && stuck(raw); i++) {
-          if (!wide) { wide = true; try { await send('ATSTFF', 3000); } catch (e) { if (fatalErr(e)) throw e; } }
-          const late = await lateLines(i ? 5000 : 4000);
-          if (late.length) raw = raw.concat(late);
-          if (!stuck(raw)) break;
-          raw = await send(hex, Math.max(to, 4000));
+    // First wait for the original ECU transaction to finish. Do not send a new
+    // diagnostic request while the ECU has explicitly returned ResponsePending.
+    const waitMs = Math.min(30000, Math.max(5000, to * 3));
+    const late = await lateLines(waitMs);
+    if (late.length) raw = raw.concat(late);
+    if (stuck(raw) && SAFE_RETRY.includes(service)) {
+      // A retry is permitted only for read-only services and only after the
+      // passive wait expired. Never replay clear/write/routine/security requests.
+      for (let i = 0; i < 2 && stuck(raw); i++) {
+        raw = await send(hex, Math.max(to, 5000));
+        if (stuck(raw)) {
+          const more = await lateLines(Math.min(15000, Math.max(5000, to * 2)));
+          if (more.length) raw = raw.concat(more);
         }
-      } finally { if (wide) { try { await send('ATST64', 3000); } catch (e) {} } }
+      }
     }
-    if (stuck(raw)) await flushLate(); else pend = false;
+    if (!stuck(raw)) pend = false;
   }
   const h = hexBody(raw).replace(/7F[0-9A-F]{2}78/g, '');
-  const pos = h.startsWith((parseInt(hex.slice(0, 2), 16) + 0x40).toString(16).toUpperCase().padStart(2, '0'));
+  const positiveSid = (parseInt(service, 16) + 0x40).toString(16).toUpperCase().padStart(2, '0');
+  const pos = h.startsWith(positiveSid);
   const nrc = /^7F/.test(h) ? h.substr(4, 2) : null;
   return {raw, h, pos, nrc, pend, text: nrc ? t('nrc_' + nrc) : pos ? 'OK' : pend ? t('nrc_78') : (raw.join(' ') || t('fileEmpty'))};
 }
+
 function bmMod() {
   const req = hexNorm($('#bmReq').value), resp = hexNorm($('#bmResp').value);
   if (!/^([0-9A-F]{3}|[0-9A-F]{6})$/.test(req) || !/^([0-9A-F]{3}|[0-9A-F]{8})$/.test(resp)) { status(t('statusSpecifyModule')); return null; }
