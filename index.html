@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v75</title>
+<title>OBDnoPRO 02v74</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -458,7 +458,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v72</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v74</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -690,12 +690,6 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row" style="align-items:center"><input id="injIn" placeholder="Код с форсунки, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><span id="injInR" style="font-size:12px"></span></div>
   <div class="row" style="align-items:center"><select id="injCyl"><option value="1">цил.1</option><option value="2">цил.2</option><option value="3">цил.3</option><option value="4">цил.4</option></select><input id="injWr" placeholder="новый код, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><button id="bInjWr" type="button" class="sec">Записать (эксперимент)</button></div>
   <div class="row"><button id="bInjRs" type="button" class="sec">Вернуть прежний код</button><button id="bInjSd" type="button" class="sec">Seed ×3</button></div>
-  <div class="panel-note">Ключ из seed. Для этого Вито OM646: блок CR4_NFZ, уровень 1, seed 4 байта. В списке остальные блоки Mercedes из базы — у них другие константы.</div>
-  <div class="row"><input id="skQ" placeholder="фильтр блока: CR4, MED, CPC" style="flex:1;min-width:0"></div>
-  <div class="row"><select id="skEcu" style="flex:1;min-width:0"></select></div>
-  <div class="row"><input id="skSeed" placeholder="seed hex" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button id="skCalc" type="button" class="sec">Ключ</button></div>
-  <div class="row"><button id="skSend" type="button" class="sec">Запросить seed и отправить ключ</button></div>
-  <pre id="skOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <pre id="injOut" style="white-space:pre-wrap;font-size:12px"></pre>
   </details>
   <details id="bmwCanDet"><summary>BMW CAN: опрос блоков (6F1)</summary>
@@ -743,7 +737,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v73';
+const APP_VER = '02v74';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1458,9 +1452,9 @@ Object.assign(LANG.de, {drvCheck: 'In Hauptsuche einbeziehen (Antrieb)', drvChec
 Object.assign(LANG.de, {thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
 
-Object.assign(LANG.ru, {minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
-Object.assign(LANG.en, {minVLbl: 'Minimum voltage for clearing codes, V', holdOptLbl: 'Confirm clearing by holding the button', navLiftLbl: 'Raise the bottom bar (Bluefy), px'});
-Object.assign(LANG.de, {minVLbl: 'Mindestspannung zum Löschen, V', holdOptLbl: 'Löschen durch Halten der Taste bestätigen', navLiftLbl: 'Untere Leiste anheben (Bluefy), px'});
+Object.assign(LANG.ru, {metricThrRelB: 'Относительное положение дросселя B', metricRailAbs2: 'Абсолютное давление топливной рампы', minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
+Object.assign(LANG.en, {metricThrRelB: 'Relative throttle position B', metricRailAbs2: 'Fuel rail absolute pressure', minVLbl: 'Minimum voltage for clearing codes, V', holdOptLbl: 'Confirm clearing by holding the button', navLiftLbl: 'Raise the bottom bar (Bluefy), px'});
+Object.assign(LANG.de, {metricThrRelB: 'Relative Drosselklappenstellung B', metricRailAbs2: 'Absoluter Kraftstoff-Raildruck', minVLbl: 'Mindestspannung zum Löschen, V', holdOptLbl: 'Löschen durch Halten der Taste bestätigen', navLiftLbl: 'Untere Leiste anheben (Bluefy), px'});
 Object.assign(LANG.ru, {"subSetup": "Настройка", "subProfiles": "Профили", "subDict": "База ошибок", "subRemote": "Удалённый", "setupTitle": "Настройка диагностики", "bmwTitle": "Эксперименты (BMW)", "langTitle": "Язык", "moreActs": "Ещё: поделиться, CSV, лог", "makeReport": "Создать отчёт", "connHistTitle": "История подключений", "connHistNote": "Каждое подключение к адаптеру сохраняется автоматически: время, авто, протокол, последние значения, ошибки, блоки и действия. Хранятся последние 14 на автомобиль.", "connSaveAll": "Сохранить всё", "connShow": "Показать", "connShare": "Поделиться", "connDel": "Удалить", "connNone": "Подключений пока нет", "connFull": "Память заполнена. Сохранить все подключения в файл и удалить старые?", "connClrQ": "Удалить всю историю подключений?"});
 Object.assign(LANG.en, {"subSetup": "Setup", "subProfiles": "Profiles", "subDict": "DTC database", "subRemote": "Remote", "setupTitle": "Diagnostics setup", "bmwTitle": "Experiments (BMW)", "langTitle": "Language", "moreActs": "More: share, CSV, log", "makeReport": "Create report", "connHistTitle": "Connection history", "connHistNote": "Every adapter connection is saved automatically: time, car, protocol, last values, codes, modules and actions. Last 14 per car are kept.", "connSaveAll": "Save all", "connShow": "Show", "connShare": "Share", "connDel": "Delete", "connNone": "No connections yet", "connFull": "Storage is full. Save all connections to a file and delete the old ones?", "connClrQ": "Delete the whole connection history?"});
 Object.assign(LANG.de, {"subSetup": "Einrichtung", "subProfiles": "Profile", "subDict": "Fehlerdatenbank", "subRemote": "Fernzugriff", "setupTitle": "Diagnose-Einrichtung", "bmwTitle": "Experimente (BMW)", "langTitle": "Sprache", "moreActs": "Mehr: teilen, CSV, Log", "makeReport": "Bericht erstellen", "connHistTitle": "Verbindungsverlauf", "connHistNote": "Jede Adapterverbindung wird automatisch gespeichert: Zeit, Fahrzeug, Protokoll, letzte Werte, Codes, Module und Aktionen. Die letzten 14 pro Fahrzeug bleiben erhalten.", "connSaveAll": "Alles speichern", "connShow": "Anzeigen", "connShare": "Teilen", "connDel": "Löschen", "connNone": "Noch keine Verbindungen", "connFull": "Speicher voll. Alle Verbindungen in eine Datei sichern und alte löschen?", "connClrQ": "Gesamten Verbindungsverlauf löschen?"});
@@ -1568,9 +1562,11 @@ function buildMetrics() {
     M(0x1F, 'metricRunTime', 'unitSec', b => w(b, 0)),
     M(0x22, 'metricRailRel', 'unitKpa', b => w(b, 0) * 0.079),
     M(0x23, 'metricRail', 'unitKpa', b => w(b, 0) * 10),
+    M(0x2B, 'metricThrRelB', 'unitPct', b => b[0] * 100 / 255),
     M(0x2C, 'metricEgrCmd', 'unitPct', b => b[0] * 100 / 255),
     M(0x2D, 'metricEgrErr', 'unitPct', b => b[0] * 100 / 128 - 100),
     M(0x33, 'metricBaro', 'unitKpa', b => b[0]),
+    M(0x3A, 'metricRailAbs2', 'unitKpa', b => w(b, 0) * 10),
     M(0x3C, 'metricCat', 'unitC', b => w(b, 0) / 10 - 40),
     M(0x42, 'metricVolt', 'unitV', b => w(b, 0) / 1000),
     M(0x43, 'metricAbsLoad', 'unitPct', b => w(b, 0) * 100 / 255),
@@ -1652,11 +1648,16 @@ function buildMetrics() {
 buildMetrics();
 
 const PIDLEN = {0x01: 4, 0x04: 1, 0x05: 1, 0x0A: 1, 0x0B: 1, 0x0C: 2, 0x0D: 1, 0x0E: 1, 0x0F: 1, 0x10: 2, 0x11: 1, 0x1F: 2, 0x21: 2, 0x22: 2, 0x23: 2,
-  0x2C: 1, 0x2D: 1, 0x30: 1, 0x31: 2, 0x33: 1, 0x3C: 2, 0x42: 2, 0x43: 2, 0x46: 1, 0x4D: 2, 0x4E: 2, 0x59: 2, 0x5A: 1, 0x5C: 1, 0x5D: 2, 0x5E: 2, 0x62: 1,
+  0x2B: 1, 0x2C: 1, 0x2D: 1, 0x30: 1, 0x31: 2, 0x33: 1, 0x3A: 2, 0x3C: 2, 0x42: 2, 0x43: 2, 0x46: 1, 0x4D: 2, 0x4E: 2, 0x59: 2, 0x5A: 1, 0x5C: 1, 0x5D: 2, 0x5E: 2, 0x62: 1,
   0x73: 5, 0x78: 9, 0x7A: 7, 0x7C: 9, 0x06: 1, 0x07: 1, 0x08: 1, 0x09: 1, 0x14: 2, 0x24: 4, 0x2E: 1, 0x2F: 1, 0x44: 2, 0x45: 1, 0x49: 1, 0x4A: 1, 0x4C: 1,
   0x52: 1, 0x61: 1, 0x63: 2, 0x67: 3, 0x68: 3, 0x70: 10, 0x74: 5, 0x83: 9, 0xA6: 4,
   0x15: 2, 0x18: 2, 0x19: 2, 0x25: 4, 0x28: 4, 0x29: 4, 0x34: 4, 0x38: 4, 0x32: 2, 0x53: 2, 0x3D: 2, 0x3E: 2, 0x3F: 2, 0x47: 1, 0x48: 1, 0x4B: 1, 0x8D: 1,
   0x55: 2, 0x56: 2, 0x57: 2, 0x58: 2, 0x5B: 1, 0x66: 5, 0x6F: 3, 0x77: 5, 0x84: 1, 0x8E: 1, 0x9D: 4, 0x9E: 2, 0xA4: 4};
+// Variable-length PID records: PID 68 starts with a support bitmap; each set bit (A0..A5) adds one IAT byte.
+function pidDataLen(pid, firstByte) {
+  if (pid === 0x68) { let n = 1; for (let bit = 0; bit < 6; bit++) if (firstByte & (1 << bit)) n++; return n; }
+  return PIDLEN[pid] || 0;
+}
 const U = h => '0000' + h + '-0000-1000-8000-00805f9b34fb';
 const SERVICES = [U('fff0'), U('ffe0'), U('ffe5'), U('18f0'),
   'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455'];
@@ -2209,15 +2210,21 @@ async function clearAllCodes() {
   const cmd = wwh ? '14FFFF33' : '04', okPref = wwh ? '54' : '44';
   let widened = false, last = [];
   try {
-    for (let i = 0; i < 3; i++) {
-      if (i) await sleep(900);
+    for (let i = 0; i < 1; i++) {
       last = await send(cmd, 10000);
-      const raw = hexBody(last), h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+      let raw = hexBody(last), h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+      if (PEND_RE.test(raw) && !h) {
+        // Mode 04 clears DTCs. NRC 78 means the ECU is still processing it:
+        // wait for its response, but never send Mode 04 again automatically.
+        const late = await lateLines(30000);
+        if (late.length) last = last.concat(late);
+        raw = hexBody(last); h = raw.replace(/7F[0-9A-F]{2}78/g, '');
+        if (PEND_RE.test(raw) && !h) return {ok: false, text: t('nrc_78') + ' — результат не подтверждён; повтор не выполнялся'};
+      }
       if (h.startsWith(okPref)) return {ok: true, text: 'OK'};
       const m = h.match(/7F[0-9A-F]{2}([0-9A-F]{2})/);
       if (m) return {ok: false, text: t('nrc_' + m[1]) + ' (NRC ' + m[1] + ')'};
       if (!PEND_RE.test(raw)) break;
-      if (!widened) { widened = true; try { await send('ATSTFF', 3000); } catch (e) { if (fatalErr(e)) throw e; } }
     }
     return {ok: false, text: t('clearNoAnswer') + (last.length ? ': ' + last.join(' ') : '')};
   } finally { if (widened) { try { await send('ATST64', 3000); } catch (e) {} } }
@@ -3051,453 +3058,11 @@ async function mbInjWrite(cyl, hex) {
   if (!(await mbInit(add))) return;
   let r = []; try { r = await send('304' + (cyl - 1) + '08' + hex.replace(/ /g, ''), 8000); } catch (e) { if (fatalErr(e)) throw e; add('запись → ' + errText(e)); return; }
   add('запись → ' + (r.join(' | ') || '(пусто)'));
-  if (/7F ?30 ?33/.test(r.join(' ').toUpperCase())) add('ЭБУ требует SecurityAccess (27). Посчитайте ключ блоком CR4_NFZ ур.1 и отправьте его');
+  if (/7F ?30 ?33/.test(r.join(' ').toUpperCase())) add('ЭБУ требует SecurityAccess (27): алгоритм ещё не найден');
   const back = await mbInjRd(cyl - 1);
   add('чтение после записи: ' + (back || 'нет ответа') + (back === hex ? '  ✓ совпало' : '  ✗ НЕ совпало' + (back === old.hex ? ' (осталось прежнее значение)' : '')));
   try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
 }
-var SKDB=[
-{e:'ANC_205M',l:11,n:8,k:'dms',K:0xA891859C},
-{e:'ANC_205M',l:49,n:8,k:'dms',K:0x15011961},
-{e:'ANC_205M',l:51,n:8,k:'dms',K:0x07041977},
-{e:'ANC_205M',l:53,n:8,k:'dms',K:0x30071997},
-{e:'BC_213',l:11,n:8,k:'dms',K:0xF85BAC89},
-{e:'BC_MFA2',l:55,n:8,k:'refg',K:0xE845149C},
-{e:'BCMFA2SAR33',l:51,n:8,k:'dms',K:0x5B6D34C8},
-{e:'BCMFA2SAR35',l:53,n:8,k:'dms',K:0xE11A6E42},
-{e:'BMS20PT30',l:9,n:8,k:'dms',K:0xF958419A},
-{e:'BMS20PT30',l:9,n:8,k:'dms',K:0xF958419A},
-{e:'BMS20PT30',l:1,n:8,k:'dms',K:0x0146ACC0},
-{e:'BMS298',l:17,n:8,k:'dms',K:0x60243AEE},
-{e:'BMS298',l:1,n:8,k:"dmod",K:0x3ADE68B3,a:0x3C0F6138,c:0x5E63944B},
-{e:'BMS298',l:7,n:8,k:"dmod",K:0x896C473E,a:0x1C467AEE,c:0x4CED638A},
-{e:'CCGW420',l:11,n:8,k:'refg',K:0xC21BEF94},
-{e:'CCGW420',l:17,n:8,k:'refg',K:0xCEF734C3},
-{e:'CCGW420',l:57,n:8,k:'refg',K:0x7E05F957},
-{e:'CCGW420',l:59,n:8,k:'refg',K:0xC4BDE9CB},
-{e:'CCGW420',l:97,n:8,k:'refg',K:0x961FAF93},
-{e:'CEPC',l:9,n:8,k:'dms',K:0x9AE4AF83},
-{e:'CEPC253SA9A',l:9,n:8,k:'dms',K:0x9AE4AF83},
-{e:'CGW_Sec_231',l:1,n:8,k:'dms',K:0x2553F8DA},
-{e:'COB243_35',l:53,n:8,k:'dms',K:0x30071997},
-{e:'COM222',l:1,n:8,k:'dms',K:0x3DA91FCE},
-{e:'COM222',l:9,n:8,k:'dms',K:0x17121968},
-{e:'COM222',l:49,n:8,k:'dms',K:0x5498AF02},
-{e:'CPC_NG',l:11,n:4,k:'pt',i:[0, 3, 1, 3, 2, 1],j:[3, 1, 7, 5, 2, 0],X:[[227,40,142,198],[46,120,150,57],[230,21,136,148],[1,80,106,247],[137,230,72,234],[168,67,113,170],[241,157,39,52],[73,61,165,116]]},
-{e:'CPC_NG',l:17,n:4,k:'pt',i:[3, 1, 0, 2, 1, 2],j:[4, 2, 6, 7, 1, 5],X:[[226,4,232,137],[19,57,62,163],[234,133,20,56],[243,81,59,239],[163,122,39,50],[174,186,231,103],[20,136,239,245],[41,100,199,118]]},
-{e:'CPC_NG',l:9,n:8,k:'dms',K:0xEF5E7238},
-{e:'CPC_SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0xBE74FDED},
-{e:'CPC3',l:11,n:4,k:'pt',i:[0, 3, 1, 3, 2, 1],j:[3, 1, 7, 5, 2, 0],X:[[227,40,142,198],[46,120,150,57],[230,21,136,148],[1,80,106,247],[137,230,72,234],[168,67,113,170],[241,157,39,52],[73,61,165,116]]},
-{e:'CPC3',l:17,n:4,k:'pt',i:[0, 3, 1, 3, 1, 2],j:[4, 3, 6, 6, 7, 0],X:[[176,23,98,254],[237,17,94,175],[56,57,238,222],[231,184,26,77],[214,94,248,237],[235,78,171,20],[19,113,92,170],[206,127,58,83]]},
-{e:'CPC3',l:51,n:8,k:'dms',K:0xBE74FDED},
-{e:'CPC3',l:53,n:8,k:'dms',K:0x133E5D6F},
-{e:'CPC3',l:9,n:8,k:'dms',K:0xEF5E7238},
-{e:'CR3_UP',l:1,n:3,k:"xor",K:'9F5A68'},
-{e:'CR4_NFZ',l:1,n:4,k:"cr4",D:[0x79E06289,0x87782AAE,0x5E590E30,0xE710FA68,0x47ED1797,0x7728AEDA,0x6735DF87,0xAE5788DA],G:[0x8979E062,0xAE87782A,0x305E590E,0x68E710FA,0x9747ED17,0xDA7728AE,0x876735DF,0xDAAE5788]},
-{e:'CR4_NFZ',l:5,n:2,k:"esp"},
-{e:'CR41',l:9,n:8,k:'dms',K:0x78B9AC41},
-{e:'CR43',l:9,n:8,k:'dms',K:0x78B9AC41},
-{e:'CR43',l:11,n:4,k:'pt',i:[1, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[131,5,243,153],[180,113,156,128],[58,251,202,72],[49,9,204,31],[175,52,145,40],[222,225,112,57],[64,154,240,207],[248,3,17,177]]},
-{e:'CR61_sec',l:9,n:8,k:'dms',K:0x78B9AC41},
-{e:'CR61',l:5,n:4,k:'pt',i:[2, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[55,74,150,39],[152,203,162,217],[182,92,129,1],[70,71,225,74],[120,25,195,183],[99,144,78,140],[32,249,199,51],[209,6,82,160]]},
-{e:'CR61',l:11,n:4,k:'pt',i:[2, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[131,5,243,153],[180,113,156,128],[58,251,202,72],[49,9,204,31],[175,52,145,40],[222,225,112,57],[64,154,240,207],[248,3,17,177]]},
-{e:'CR6NFZ',l:1,n:4,k:'pt2',i:[1, 2, 1, 0, 1, 0],j:[5, 2, 7, 2, 7, 5],X:[[52,245,198,16],[163,153,209,1],[56,9,243,132],[55,207,168,73],[48,199,225,183],[190,39,180,249],[221,69,230,161],[114,133,186,162]]},
-{e:'CR6NFZ',l:5,n:8,k:'dms',K:0x18091976},
-{e:'CRCM238',l:55,n:8,k:'refg',K:0xE9519849},
-{e:'CRD2_NFZ',l:11,n:4,k:"delphi",D:[0xBC19C877,0x1602ABF1,0x97441633,0x51C8A711,0x07021321,0x09041985,0xCCBB16FC,0x19293055],G:[0x77BC19C8,0xF11602AB,0x33974416,0x1151C8A7,0x21070213,0x85090419,0xFCCCBB16,0xF0510F99]},
-{e:'CRD3NFZ',l:11,n:4,k:"delphi",D:[0xBC19C877,0x1602ABF1,0x97441633,0x51C8A711,0x07021321,0x09041985,0xCCBB16FC,0x19293055],G:[0x77BC19C8,0xF11602AB,0x33974416,0x1151C8A7,0x21070213,0x85090419,0xFCCCBB16,0x55192930]},
-{e:'CRD3',l:1,n:4,k:"pt3"},
-{e:'CRD3S2SEC9A',l:9,n:8,k:'dms',K:0x3F9C71A5},
-{e:'CRR2',l:9,n:8,k:'dms',K:0x40EDCEE2},
-{e:'DCB167',l:9,n:8,k:'refg',K:0x57FD05E7},
-{e:'DCDC222PI',l:9,n:8,k:'dms',K:0x84535E23},
-{e:'DCDC298',l:49,n:8,k:'dms',K:0x15011961},
-{e:'DCDC48_222',l:11,n:8,k:'dms',K:0xE5CCDF90},
-{e:'DLM463',l:55,n:8,k:'refg',K:0xA49F591C},
-{e:'DMFL_1',l:55,n:8,k:'refg',K:0xC263581B},
-{e:'DMXX222_MOPF_Sec',l:55,n:8,k:'refg',K:0xE88512E6},
-{e:'DRUV_NG298',l:49,n:8,k:'dms',K:0x15011961},
-{e:'DRVU_NG_33',l:51,n:8,k:'dms',K:0xBE74FDED},
-{e:'DRVU_NG_35',l:53,n:8,k:'dms',K:0x133E5D6F},
-{e:'DRVU_NG298',l:51,n:8,k:'dms',K:0x07041977},
-{e:'DRVU_NG298',l:53,n:8,k:'dms',K:0x30071997},
-{e:'DSM222',l:5,n:8,k:'dms',K:0x130612B1},
-{e:'DSM222',l:1,n:8,k:'dms',K:0x2112170A},
-{e:'Dummy',l:51,n:8,k:'dms',K:0xF0212838},
-{e:'Dummy',l:53,n:8,k:'dms',K:0xE3922699},
-{e:'DummyZkb',l:17,n:8,k:'dms',K:0x701A8F2F},
-{e:'DummyZkb',l:11,n:8,k:'dms',K:0xD4CE66E4},
-{e:'EARS167',l:11,n:8,k:'refg',K:0xB3687D8B},
-{e:'EARS167',l:17,n:8,k:'refg',K:0xB3687D83},
-{e:'EARS167_F_B_G',l:11,n:8,k:'refg',K:0xDEDE947A},
-{e:'EBB290',l:7,n:8,k:'dms',K:0x4BBFF26D},
-{e:'EBB290',l:9,n:8,k:'dms',K:0x08839FE8},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x0870913D},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EMS719A',l:9,n:8,k:'dms',K:0x23A7D1B5},
-{e:'EPS_167_179',l:1,n:8,k:'dms',K:0x76802922},
-{e:'EPS_167_179',l:7,n:8,k:'dms',K:0x64414779},
-{e:'EPS_167_179',l:9,n:8,k:'dms',K:0xE1FFE100},
-{e:'EPS_167_33',l:51,n:8,k:'dms',K:0x19082184},
-{e:'EPS_167_35',l:53,n:8,k:'dms',K:0x59894C5F},
-{e:'EPS_MFA2',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EPS_MFA2SA12SA78SA9A',l:1,n:8,k:'refg',K:0x84BAF09C},
-{e:'EPS_MFA2SA12SA78SA9A',l:7,n:8,k:'refg',K:0x08CC63A7},
-{e:'EPS_MFA2SA12SA78SA9A',l:9,n:8,k:'refg',K:0xA7BC2F9D},
-{e:'EPS205_ZF',l:1,n:8,k:'dms',K:0x15A74609},
-{e:'eps222tk',l:7,n:8,k:'dms',K:0x08300120},
-{e:'eps222tk',l:7,n:8,k:'dms',K:0xFFFFFFFF},
-{e:'EPT10EM01',l:55,n:8,k:'refg',K:0xE8192E85},
-{e:'EPT10EM01',l:49,n:8,k:'refg',K:0x61763775},
-{e:'EPT10EM03',l:55,n:8,k:'refg',K:0x1EDEE0F5},
-{e:'EPT10EM03',l:49,n:8,k:'refg',K:0xBC556803},
-{e:'EPT10EM0x',l:11,n:8,k:'refg',K:0xA8CAD180},
-{e:'ESP_167_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
-{e:'ESP_167_35',l:53,n:8,k:'dms',K:0x1AADF7C7},
-{e:'ESP_177_31',l:49,n:8,k:'dms',K:0x0870913D},
-{e:'ESP_177_33',l:51,n:8,k:'dms',K:0x7236D5A1},
-{e:'ESP_177_35',l:53,n:8,k:'dms',K:0xBAA75254},
-{e:'ESP_177_9',l:9,n:8,k:'dms',K:0x5FCA7BA3},
-{e:'ESP_177AMG_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'ESP_MFA2_33',l:51,n:8,k:'refg',K:0x07041977},
-{e:'ESP_MFA2_33',l:53,n:8,k:'refg',K:0x30071997},
-{e:'ESP167',l:1,n:8,k:"dmod",K:0xC45E230A,a:0x25,c:0x2771},
-{e:'ESP17712',l:1,n:8,k:'dms',K:0x8F8CA340},
-{e:'ESP17712',l:7,n:8,k:'dms',K:0x024F79EF},
-{e:'ESP17712',l:9,n:8,k:'dms',K:0x5FCA7BA3},
-{e:'ESP17712',l:49,n:8,k:'dms',K:0x0870913D},
-{e:'ESP190_AMG',l:9,n:8,k:'dms',K:0xD45D233F},
-{e:'ESP205',l:1,n:8,k:"dmod",K:0xC45E230A,a:0x25,c:0x2771},
-{e:'ESP205',l:7,n:8,k:"dmod",K:0xC45E230A,a:0x22,c:0x2648},
-{e:'ESP205_DGR',l:7,n:8,k:"dmod",K:0x97867564,a:0x17,c:0x8462},
-{e:'ESP205_EOL',l:1,n:8,k:"dmod",K:0x13243546,a:0x22,c:0x2648},
-{e:'ESP205_SCN',l:9,n:8,k:"dmod",K:0xD45D233F,a:0xB27C85A154,c:0xA6371},
-{e:'ESP213_0x35',l:53,n:8,k:'dms',K:0x1AADF7C7},
-{e:'ESP290_AMG',l:9,n:8,k:'dms',K:0x5FCA7BA3},
-{e:'ESP461',l:5,n:8,k:'dms',K:0x37AF46CA},
-{e:'ESP9_212',l:5,n:8,k:'dms',K:0xD45D233F},
-{e:'ESPC_167_01_37_3D',l:55,n:8,k:'dms',K:0xFF459876},
-{e:'ESPC_167_01_37_3D',l:1,n:8,k:'dms',K:0x05071986},
-{e:'ESPC_167_01_37_3D',l:61,n:8,k:'dms',K:0xF546587D},
-{e:'ESPC_167_09_0B',l:11,n:8,k:'dms',K:0x54879632},
-{e:'ESPC_167_09_0B',l:9,n:8,k:'dms',K:0xCD549876},
-{e:'ESPC_167_11',l:17,n:8,k:'refg',K:0xFFFFFFFF},
-{e:'ESPC_167_7',l:7,n:8,k:'dms',K:0x1234ABCD},
-{e:'ESPC167',l:1,n:8,k:'dms',K:0x05071986},
-{e:'ESPC167',l:55,n:8,k:'dms',K:0xFF459876},
-{e:'ESPC167',l:61,n:8,k:'dms',K:0xF546587D},
-{e:'ESS205',l:17,n:8,k:'dms',K:0x1F93CE27},
-{e:'ESS205',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EZS167',l:49,n:8,k:'dms',K:0x15011961},
-{e:'EZS167',l:97,n:8,k:'refg',K:0xDFD7B434},
-{e:'EZS167',l:1,n:8,k:'refg',K:0x3348550F},
-{e:'EZS167',l:59,n:8,k:'refg',K:0xA0E43FD1},
-{e:'EZS167',l:57,n:8,k:'refg',K:0x3C229A54},
-{e:'EZS213',l:55,n:8,k:'dms',K:0xE89419C9},
-{e:'EZS213',l:57,n:8,k:'refg',K:0x870D2296},
-{e:'EZS213',l:59,n:8,k:'refg',K:0x7B477309},
-{e:'FCW177_33',l:51,n:8,k:'refg',K:0x1AE02DB6},
-{e:'FCW177_35',l:53,n:8,k:'refg',K:0xACFED665},
-{e:'FCW177_37_Revg',l:55,n:8,k:'refg',K:0xC0CDC8C5},
-{e:'FCW205',l:55,n:8,k:'refg',K:0xC0CDC8C5},
-{e:'FCW205',l:51,n:8,k:'refg',K:0x1AE02DB6},
-{e:'FCW205',l:53,n:8,k:'refg',K:0xACFED665},
-{e:'FCW213',l:1,n:8,k:'dms',K:0x44545232},
-{e:'FCW213',l:51,n:8,k:'dms',K:0x8E52D61B},
-{e:'FCW213',l:53,n:8,k:'dms',K:0x2A8FC037},
-{e:'FMS253CH2',l:9,n:8,k:'dms',K:0x70F33301},
-{e:'FMS253CH2',l:7,n:8,k:'dms',K:0x1A9E0FBF},
-{e:'FSCM_EC',l:1,n:8,k:'dms',K:0xFA28E9AB},
-{e:'FSCM_GEN4',l:11,n:8,k:'dms',K:0xFA28E9AB},
-{e:'FSCM_GEN4',l:17,n:8,k:'dms',K:0x471452EE},
-{e:'FSCM_GEN5',l:1,n:8,k:'refg',K:0x9374AFD6},
-{e:'FSCM_GEN5',l:55,n:8,k:'refg',K:0xC8519C9E},
-{e:'FSCM_GEN5',l:11,n:8,k:'refg',K:0x9057B71A},
-{e:'FSCM_GEN5',l:17,n:8,k:'refg',K:0x8B014327},
-{e:'HAL290',l:1,n:8,k:'dms',K:0xC0B1CAD7},
-{e:'HVAC177',l:11,n:8,k:'dms',K:0xF5A39B44},
-{e:'HVAC222',l:11,n:8,k:'dms',K:0xF5A39B44},
-{e:'IC177',l:17,n:8,k:'refg',K:0xB3687D83},
-{e:'IC177',l:17,n:8,k:'refg',K:0xEA85C49B},
-{e:'IC177',l:1,n:8,k:'refg',K:0x8BCA826F},
-{e:'IC177',l:11,n:8,k:'refg',K:0xC2628D5C},
-{e:'IC213',l:17,n:8,k:'dms',K:0x12345678},
-{e:'IC213',l:17,n:8,k:'dms',K:0x645A65D3},
-{e:'IC213',l:17,n:8,k:'dms',K:0x21B4ABBA},
-{e:'IC213',l:17,n:8,k:'dms',K:0x12345678},
-{e:'IC213',l:17,n:8,k:'dms',K:0xF04A1023},
-{e:'IC222',l:17,n:8,k:'dms',K:0x12345678},
-{e:'IC222',l:17,n:8,k:'dms',K:0x84A7F399},
-{e:'IC222',l:17,n:8,k:'dms',K:0xAF8A3FE9},
-{e:'IC222',l:17,n:8,k:'dms',K:0x16088F1D},
-{e:'IDC213_37',l:55,n:8,k:'dms',K:0xB95F985C},
-{e:'IDC213_SAR_33_104',l:51,n:8,k:'dms',K:0x97532468},
-{e:'IDC213_SAR_33_106',l:51,n:8,k:'dms',K:0x97532468},
-{e:'IDC213_SAR_33_108',l:51,n:8,k:'dms',K:0x97532468},
-{e:'IDC213_SAR_35_104',l:53,n:8,k:'dms',K:0x68972453},
-{e:'IDC213_SAR_35_106',l:53,n:8,k:'dms',K:0x68972453},
-{e:'IDC213_SAR_35_108',l:53,n:8,k:'dms',K:0x68972453},
-{e:'IMMR177',l:55,n:8,k:'refg',K:0xC0CDC8C5},
-{e:'inv20em01',l:17,n:8,k:'dms',K:0x67AB23CD},
-{e:'inv20em01',l:11,n:8,k:'dms',K:0x76BA32DC},
-{e:'INVDCDC30EM01',l:17,n:8,k:'dms',K:0xFFFFFFFF},
-{e:'KI906',l:5,n:8,k:'dms',K:0x87654321},
-{e:'IC907',l:17,n:8,k:'dms',K:0x12345678},
-{e:'IC907',l:17,n:8,k:'refg',K:0x2B972AC5},
-{e:'IC907',l:17,n:8,k:'dms',K:0x7C06B37E},
-{e:'IC907',l:17,n:8,k:'dms',K:0xA0595CC2},
-{e:'LeTubeSec',l:9,n:8,k:'dms',K:0xF0E1D2C3},
-{e:'LGM463',l:49,n:8,k:'dms',K:0x15011961},
-{e:'LGM463',l:51,n:8,k:'dms',K:0x07041977},
-{e:'LGM463',l:53,n:8,k:'dms',K:0x30071997},
-{e:'LIB48_177',l:49,n:8,k:'dms',K:0x15011961},
-{e:'LIB48_177',l:51,n:8,k:'dms',K:0x07041977},
-{e:'LIB48_177',l:53,n:8,k:'dms',K:0x30071997},
-{e:'LRR213',l:1,n:8,k:'dms',K:0x44545232},
-{e:'ME1778',l:9,n:8,k:'dms',K:0x26B379FA},
-{e:'ME309A',l:9,n:8,k:'dms',K:0xCDB08E59},
-{e:'ME31',l:9,n:8,k:'dms',K:0xAC889792},
-{e:'med177',l:9,n:8,k:'dms',K:0xAE79601B},
-{e:'MED177_HPP',l:9,n:8,k:'dms',K:0xF12585DE},
-{e:'med177_multi',l:9,n:8,k:'dms',K:0xAE79601B},
-{e:'med177_multi',l:1,n:8,k:'dms',K:0xAD679A2F},
-{e:'med177_multi',l:5,n:8,k:'dms',K:0x3FB60474},
-{e:'MED177',l:11,n:4,k:'pt',i:[3, 0, 2, 1, 2, 1],j:[7, 0, 5, 3, 7, 2],X:[[114,174,136,174],[170,226,34,188],[152,90,235,97],[30,122,1,9],[82,106,172,22],[129,174,53,74],[234,70,78,174],[64,238,49,78]]},
-{e:'MED1775',l:11,n:4,k:'pt',i:[3, 1, 0, 1, 1, 2],j:[7, 7, 6, 3, 0, 2],X:[[67,149,151,165],[82,186,58,194],[62,248,65,34],[19,234,152,113],[63,225,207,70],[36,51,130,57],[90,81,167,195],[213,222,67,81]]},
-{e:'MED1775',l:9,n:8,k:'dms',K:0x35A9C476},
-{e:'MED1775',l:5,n:4,k:'pt',i:[2, 3, 1, 0, 0, 1],j:[7, 0, 1, 4, 2, 3],X:[[35,86,163,67],[195,213,33,1],[166,113,119,146],[10,182,95,242],[86,41,56,71],[218,91,57,132],[192,209,37,104],[228,34,163,241]]},
-{e:'MED40',l:5,n:4,k:'pt',i:[3, 0, 2, 3, 1, 0],j:[1, 2, 1, 2, 0, 7],X:[[101,4,106,174],[186,238,234,174],[48,112,49,96],[112,48,7,3],[174,236,225,150],[4,54,74,254],[54,2,32,42],[234,234,227,150]]},
-{e:'MED40',l:11,n:4,k:'pt',i:[3, 3, 2, 2, 3, 0],j:[0, 7, 4, 1, 0, 7],X:[[68,234,150,229],[186,66,238,174],[100,234,234,133],[225,170,96,117],[23,222,188,81],[172,234,100,202],[238,105,236,147],[100,234,96,225]]},
-{e:'MED40',l:1,n:8,k:'dms',K:0xCAE2941A},
-{e:'MED40',l:5,n:8,k:'dms',K:0xEEAD873F},
-{e:'MED40',l:9,n:8,k:'dms',K:0xBE93AC2D},
-{e:'MED40ab',l:9,n:8,k:'dms',K:0xBE93AC2D},
-{e:'MED419A',l:9,n:8,k:'dms',K:0xAE5B3C6F},
-{e:'MMPC213',l:1,n:8,k:'dms',K:0x4B783117},
-{e:'MMPC213',l:51,n:8,k:'dms',K:0x1B3BF2AA},
-{e:'MMPC213',l:53,n:8,k:'dms',K:0xF854B4A6},
-{e:'MMR213_SecAccess',l:1,n:8,k:'dms',K:0x11022014},
-{e:'MMR213XX',l:55,n:8,k:'refg',K:0x8279B7BB},
-{e:'MPU167Fx',l:7,n:8,k:'refg',K:0xB3687D87},
-{e:'MPU167Fx',l:9,n:8,k:'refg',K:0xB3687D89},
-{e:'MPU167Fx',l:11,n:8,k:'refg',K:0xB3687D8B},
-{e:'MPU167Fx',l:17,n:8,k:'refg',K:0xB3687D83},
-{e:'MPU167Fx',l:97,n:8,k:'refg',K:0xB3687D8D},
-{e:'MPU167Fx',l:101,n:8,k:'refg',K:0xB3687D8F},
-{e:'MRD19A',l:9,n:8,k:'dms',K:0x40EDCEE2},
-{e:'MRD1',l:11,n:4,k:'pt',i:[0, 2, 3, 1, 3, 3],j:[7, 2, 5, 6, 3, 6],X:[[169,93,163,151],[200,33,120,118],[44,183,106,186],[62,146,130,249],[210,107,102,49],[50,84,246,252],[92,210,13,131],[164,97,205,37]]},
-{e:'MRD1',l:17,n:4,k:'pt',i:[1, 3, 2, 2, 0, 3],j:[0, 4, 5, 3, 7, 6],X:[[92,25,57,127],[155,115,176,103],[8,54,38,40],[58,230,184,154],[101,209,27,24],[79,106,208,177],[38,53,192,59],[68,36,113,31]]},
-{e:'MRG1',l:17,n:4,k:'pt',i:[2, 0, 2, 3, 1, 0],j:[4, 3, 5, 1, 0, 3],X:[[170,234,1,119],[121,32,97,58],[194,122,188,210],[122,37,82,20],[174,252,194,122],[43,221,231,145],[120,171,26,55],[74,185,18,126]]},
-{e:'MRG1',l:11,n:4,k:'pt',i:[2, 3, 0, 1, 2, 0],j:[3, 4, 6, 2, 5, 7],X:[[57,132,74,234],[173,117,250,128],[23,190,72,172],[70,33,235,161],[2,90,44,161],[228,30,103,47],[161,14,173,117],[87,237,112,190]]},
-{e:'MRG19A',l:9,n:8,k:'dms',K:0x688AE250},
-{e:'MRG1AMGR4',l:9,n:8,k:'dms',K:0x52D5496B},
-{e:'MRG1AMGR4',l:11,n:4,k:'pt',i:[2, 3, 1, 0, 0, 2],j:[3, 6, 4, 3, 1, 3],X:[[167,181,84,50],[119,73,2,154],[36,30,229,187],[93,76,126,197],[243,232,37,74],[126,70,84,24],[239,180,218,85],[136,41,51,95]]},
-{e:'MRG1AMGR4',l:17,n:4,k:'pt',i:[0, 2, 2, 3, 1, 1],j:[5, 3, 0, 2, 6, 3],X:[[53,103,53,69],[21,55,56,74],[78,3,103,21],[169,55,218,100],[254,54,228,168],[121,52,35,69],[97,132,159,174],[235,84,180,81]]},
-{e:'OBL222',l:17,n:8,k:'dms',K:0x01061979},
-{e:'OBL222',l:1,n:8,k:'dms',K:0x14122011},
-{e:'OBL222_7KW',l:1,n:8,k:'dms',K:0x14122011},
-{e:'OCM177',l:11,n:8,k:'refg',K:0xE16D5F34},
-{e:'ORC_172',l:1,n:8,k:'dms',K:0xCF7563BC},
-{e:'ORC177',l:1,n:8,k:'refg',K:0x09137453},
-{e:'ORC213Sec',l:1,n:8,k:'dms',K:0xCF7563BC},
-{e:'PARKMAN213',l:1,n:8,k:'dms',K:0x1C0207D6},
-{e:'PARKMAN213',l:51,n:8,k:'dms',K:0xD517F04A},
-{e:'PARKMAN213',l:53,n:8,k:'dms',K:0xCA6207B8},
-{e:'PXL177',l:9,n:8,k:'dms',K:0x08071990},
-{e:'PXL213',l:9,n:8,k:'dms',K:0x08071990},
-{e:'RBS222',l:1,n:8,k:"dmod",K:0x13243546,a:0x22,c:0x2648},
-{e:'RBS222',l:11,n:8,k:"dmod",K:0xD45D238E,a:0xB27C85A154,c:0xA6371},
-{e:'READSAR33',l:51,n:8,k:'dms',K:0xD569C20A},
-{e:'REMOVESAR35',l:53,n:8,k:'dms',K:0x7E33532E},
-{e:'RVC177',l:1,n:8,k:'dms',K:0x018DFAB0},
-{e:'RVC222',l:17,n:8,k:'dms',K:0xC821B08B},
-{e:'SAMF_172_sec',l:1,n:8,k:'dms',K:0xE4CFB448},
-{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
-{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
-{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x7236D5A1},
-{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
-{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
-{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
-{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x1AADF7C7},
-{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0xBAA75254},
-{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
-{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
-{e:'SAR_SEC_ACESS_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
-{e:'scrcm3',l:1,n:8,k:'dms',K:0xA017E167},
-{e:'SCU_TSSRM_31',l:49,n:8,k:'dms',K:0x15011961},
-{e:'SCU_TSSRM_33',l:51,n:8,k:'dms',K:0x07041977},
-{e:'SCU_TSSRM_35',l:53,n:8,k:'dms',K:0x30071997},
-{e:'SDTR213',l:55,n:8,k:'dms',K:0xE986FB73},
-{e:'SDTR213',l:1,n:8,k:'dms',K:0x44545232},
-{e:'SDTR213',l:55,n:8,k:'dms',K:0xE986FB73},
-{e:'SDTR213_SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x8E52D61B},
-{e:'SDTR213_SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x2A8FC037},
-{e:'SMPC213',l:1,n:8,k:'dms',K:0x4B7D3117},
-{e:'SMPC213',l:51,n:8,k:'dms',K:0x1B3BF2AA},
-{e:'SMPC213',l:53,n:8,k:'dms',K:0xF854B4A6},
-{e:'SPC213',l:61,n:8,k:'dms',K:0x87341645},
-{e:'TCM7DCT300',l:55,n:8,k:'dms',K:0x4A695168},
-{e:'TCM7DCT300_48',l:55,n:8,k:'dms',K:0x4A695168},
-{e:'TCM7FDCT',l:11,n:8,k:'dms',K:0x45766544},
-{e:'TCM7FDCT',l:5,n:8,k:'dms',K:0xA35E67DF},
-{e:'TCU252CH2',l:17,n:8,k:'dms',K:0xB3687D83},
-{e:'TCU252CH2',l:9,n:8,k:'dms',K:0x70324196},
-{e:'TCU252CH2',l:7,n:8,k:'dms',K:0x3164AE28},
-{e:'TEL55',l:49,n:8,k:'dms',K:0x15011961},
-{e:'TEL55',l:51,n:8,k:'dms',K:0x07041977},
-{e:'TEL55',l:53,n:8,k:'dms',K:0x30071997},
-{e:'TM205',l:11,n:8,k:'refg',K:0xA080B2FA},
-{e:'TM205',l:1,n:8,k:'dms',K:0x79EAB480},
-{e:'TPM222',l:17,n:8,k:'dms',K:0x6F6F6F6F},
-{e:'UDCM',l:9,n:8,k:'dms',K:0x9A7BEA35},
-{e:'UDCM',l:11,n:4,k:'pt',i:[1, 0, 3, 2, 3, 0],j:[2, 6, 7, 0, 3, 5],X:[[85,250,195,145],[31,123,52,18],[132,146,187,101],[78,171,41,63],[87,211,116,241],[236,39,73,129],[205,26,57,190],[161,46,172,88]]},
-{e:'UDCM',l:17,n:4,k:'pt',i:[3, 1, 0, 3, 2, 0],j:[7, 1, 6, 4, 3, 0],X:[[127,145,39,172],[49,55,227,197],[159,28,211,176],[68,168,69,124],[81,38,138,123],[204,233,50,83],[152,36,19,110],[117,181,205,103]]},
-{e:'UDCM2',l:9,n:8,k:'refg',K:0x79753819},
-{e:'UDCM2',l:11,n:8,k:'refg',K:0x9C7EA44F},
-{e:'VGSNAG3',l:17,n:8,k:'dms',K:0x26791543},
-{e:'VGSNAG3',l:9,n:8,k:'dms',K:0x33582589},
-{e:'VGS4NAG2',l:9,n:8,k:'dms',K:0x26791543},
-{e:'VGS4NAG2',l:5,n:8,k:'dms',K:0x33582589},
-{e:'VGS4NAG2',l:17,n:4,k:'pt',i:[2, 2, 1, 0, 3, 3],j:[2, 7, 4, 1, 0, 6],X:[[171,3,92,121],[49,53,211,43],[68,21,189,245],[38,100,72,82],[98,141,227,32],[16,31,92,41],[51,190,230,159],[247,36,4,14]]},
-];
-function u32(x){ return x>>>0; }
-function hexU(v, n){ return u32(v).toString(16).toUpperCase().padStart(n*2, "0"); }
-function parseHex(s){ return s.replace(/[^0-9a-fA-F]/g, "").toUpperCase(); }
-
-const PT3T = [0x45D145D1,0x406E47C6,0x5450C446,0x51EFC651,0x47CE507A,0x4271526D,0x3121A3DA,0x349EA1CD,0x0CECABBF,0x0953A9A8,0x105B10DF,0x15E412C8,0x3E1D91A6,0x3BA293B1,0xA316122F,0xA6A91038,0x545044C6,0x51EF46D1,0x45D1C551,0x406EC746,0x3121235A,0x349E214D,0x47CED0FA,0x4271D2ED,0x105B905F,0x15E49248,0x0CEC2B3F,0x09532928,0xA31692AF,0xA6A990B8,0x3E1D1126,0x3BA21331,0xC4CE5450,0xA54D2082,0xD54FD5C7,0xD3A2D322,0xC6D141FB,0xA7523529,0xB03EB25B,0xB6D3B4BE,0xD921E349,0x884CB829,0x442A60C0,0x94FB0349,0xEBD0D950,0xBABD8230,0xF7676230,0x27B601B9,0xD54F5547,0xD3A253A2,0xC4CED4D0,0xA54DA002,0xB03E32DB,0xB6D3343E,0xC6D1C17B,0xA752B5A9,0x442AE040,0x94FB83C9,0xD92163C9,0x884C38A9,0xF767E2B0,0x27B68139,0xEBD059D0,0xBABD02B0,0xE3BF18F8,0xDDA62A01,0x9550EB58,0xAB49D9A1,0xE1A00D53,0xDFB93FAA,0xF0218CC4,0xCE38BE3D,0xA1CAE9CA,0x9FD3DB33,0x3CC16A43,0x02D858BA,0x933BD3D3,0xAD22E12A,0x8F8C68B3,0xB1955A4A,0x95506BD8,0xAB495921,0xE3BF9878,0xDDA6AA81,0xF0210C44,0xCE383EBD,0xE1A08DD3,0xDFB9BF2A,0x3CC1EAC3,0x02D8D83A,0xA1CA694A,0x9FD35BB3,0x8F8CE833,0xB195DACA,0x933B5353,0xAD2261AA,0x5A4815E4,0x5CB8A6A1,0x4BC99473,0x4D392736,0x5857004F,0x5EA7B30A,0x2EB8F3EF,0x284840AA,0x103A4AD8,0x16CAF99D,0x0C8DF1B8,0x0A7D42FD,0x22CB70C1,0x243BC384,0xBFC0F348,0xB930400D,0x4BC914F3,0x4D39A7B6,0x5A489564,0x5CB82621,0x2EB8736F,0x2848C02A,0x585780CF,0x5EA7338A,0x0C8D7138,0x0A7DC27D,0x103ACA58,0x16CA791D,0xBFC073C8,0xB930C08D,0x22CBF041,0x243B4304];
-const PT3B = [3,7,10,11,15,19,30];
-
-function wrap64(x){ return BigInt.asUintN(64, x); }
-function muladd(a, s, c){ return wrap64(wrap64(a) * wrap64(s) + wrap64(c)); }
-
-function cr4key(seed, D, G){
-  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
-  const d = ((b3>>>6)&1) | (((b1>>>4)&1)<<1) | ((((b0^b2)>>>1)&1)<<2);
-  const inter = u32(seed ^ D[d]);
-  const g = (((inter>>>24)>>>4)&1) | (((b3>>>1)&1)<<1) | (((b1>>>6)&1)<<2);
-  return u32(inter ^ G[g]);
-}
-function ptkey(seed, rec){
-  const ii = rec.i, jj = rec.j, M = rec.X;
-  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
-  const ws = [b3, b2, b1, b0];
-  const y = ws[ii[0]] ^ ws[ii[1]];
-  const di = ((y>>>jj[2])&1) | (((ws[ii[3]]>>>jj[1])&1)<<1) | (((ws[ii[2]]>>>jj[0])&1)<<2);
-  const row = M[di];
-  const dVal = u32(row[0]*16777216 + row[1]*65536 + row[2]*256 + row[3]);
-  const inter = u32(seed ^ dVal);
-  const gbyte = (inter >>> (8*ii[5])) & 255;
-  const gi = ((gbyte>>>jj[5])&1) | (((y>>>jj[4])&1)<<1) | (((ws[ii[4]]>>>jj[3])&1)<<2);
-  const gr = M[gi];
-  const gVal = rec.k === "pt2"
-    ? u32(gr[1]*16777216 + gr[2]*65536 + gr[3]*256 + gr[0])
-    : u32(gr[3]*16777216 + gr[0]*65536 + gr[1]*256 + gr[2]);
-  return u32(inter ^ gVal);
-}
-function delphikey(seed, D, G){
-  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
-  const ws = [b3, b2, b1, b0];
-  const y = ws[1] ^ ws[0];
-  const di = ((ws[3]>>>6)&1) | (((ws[2]>>>3)&1)<<1) | (((y>>>3)&1)<<2);
-  const inter = u32(seed ^ D[di]);
-  const gb = (inter>>>8)&255;
-  const gi = ((ws[1]>>>3)&1) | (((y>>>7)&1)<<1) | (((gb>>>2)&1)<<2);
-  return u32(inter ^ G[gi]);
-}
-function pt3key(seed){
-  let r = 0;
-  for (let i = 0; i < 7; i++) if ((seed>>>PT3B[i])&1) r |= 1<<i;
-  return u32(seed ^ (seed & 0x40088C88) ^ PT3T[r]);
-}
-function espkey(seed){ return (4 * ((seed>>>3) ^ seed) ^ seed) & 0xFFFF; }
-function dmskey(hi, lo, K, a, c, a2, c2){
-  const i1 = muladd(a, hi, c);
-  const i2 = muladd(a2 === undefined ? a : a2, lo, c2 === undefined ? c : c2);
-  return Number((i1 ^ i2 ^ wrap64(K)) & 0xFFFFFFFFn);
-}
-function xorkey(seedHex, kHex){
-  const s = parseHex(seedHex), k = parseHex(kHex);
-  let o = "";
-  for (let i = 0; i < s.length; i += 2) {
-    o += (parseInt(s.substr(i,2),16) ^ parseInt(k.substr(i,2),16)).toString(16).toUpperCase().padStart(2,"0");
-  }
-  return o;
-}
-
-function skCompute(rec, seedHex){
-  const h = parseHex(seedHex);
-  if (h.length !== rec.n * 2) throw new Error("нужно " + rec.n + " байт, сейчас " + (h.length/2));
-  if (rec.k === "cr4") return hexU(cr4key(parseInt(h,16), rec.D, rec.G), 4);
-  if (rec.k === "esp") return hexU(espkey(parseInt(h,16)), 2);
-  if (rec.k === "pt" || rec.k === "pt2") return hexU(ptkey(parseInt(h,16), rec), 4);
-  if (rec.k === "delphi") return hexU(delphikey(parseInt(h,16), rec.D, rec.G), 4);
-  if (rec.k === "pt3") return hexU(pt3key(parseInt(h,16)), 4);
-  if (rec.k === "xor") return xorkey(h, rec.K);
-  const hi = BigInt("0x" + h.slice(0,8)), lo = BigInt("0x" + h.slice(8,16));
-  if (rec.k === "dms") return hexU(dmskey(hi, lo, rec.K, 1103515245n, 12345n), 4);
-  if (rec.k === "refg") return hexU(dmskey(hi, lo, rec.K, 3040238857n, 2094854071n, 4126034881n, 3555108353n), 4);
-  if (rec.k === "dmod") return hexU(dmskey(hi, lo, rec.K, BigInt(rec.a), BigInt(rec.c)), 4);
-  throw new Error(rec.k);
-}
-
-
-function skFill(q){
-  const sel = $('#skEcu'); if (!sel) return;
-  const cur = sel.value;
-  const f = (q || '').trim().toUpperCase();
-  sel.innerHTML = '';
-  SKDB.forEach((r, i) => {
-    const label = r.e + '  ур.' + r.l + '  ' + r.n + 'Б  ' + r.k;
-    if (f && label.toUpperCase().indexOf(f) < 0) return;
-    const o = document.createElement('option');
-    o.value = String(i); o.textContent = label;
-    sel.appendChild(o);
-  });
-  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
-  else {
-    const v = [...sel.options].find(o => /CR4_NFZ\s+ур\.1\b/.test(o.textContent));
-    if (v) sel.value = v.value;
-  }
-}
-function skRec(){ return SKDB[+$('#skEcu').value]; }
-function skShow(){
-  const o = $('#skOut'), rec = skRec();
-  try {
-    const key = skCompute(rec, $('#skSeed').value);
-    o.textContent = rec.e + ' уровень ' + rec.l + ' (' + rec.k + ')\nseed ' + parseHex($('#skSeed').value) + '\nkey  ' + key;
-    return key;
-  } catch (e) { o.textContent = String(e.message || e); return null; }
-}
-async function mbSendKey(){
-  const o = $('#skOut'), add = s => { o.textContent += s + '\n'; };
-  const rec = skRec();
-  o.textContent = rec.e + ' ур.' + rec.l + '\n';
-  if (!(await mbInit(add))) return;
-  let r = [];
-  try { r = await send('2701', 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
-  add('27 01 → ' + (r.join(' | ') || '(пусто)'));
-  const hex = r.join('').replace(/\s/g, '').toUpperCase();
-  const m = hex.match(/6701([0-9A-F]+)/);
-  if (!m) { add('В ответе нет 67 01. Вставьте seed вручную.'); return; }
-  let seed = m[1];
-  if (seed.length > rec.n * 2) seed = seed.slice(0, rec.n * 2);
-  $('#skSeed').value = seed;
-  let key;
-  try { key = skCompute(rec, seed); } catch (e) { add(e.message || e); return; }
-  add('seed ' + seed + '\nkey  ' + key);
-  try {
-    const rr = await send('2702' + key, 5000);
-    add('27 02 → ' + (rr.join(' | ') || '(пусто)'));
-    if (/6702/.test(rr.join('').replace(/\s/g, '').toUpperCase())) add('доступ открыт');
-    else if (/7F27/.test(rr.join('').replace(/\s/g, '').toUpperCase())) add('ЭБУ отверг ключ');
-  } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); }
-  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
-}
-
 async function mbSeed() {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Seed (27 01) ×3, ключ не отправляется\n';
   if (!(await mbInit(add))) return;
@@ -3548,17 +3113,42 @@ async function bmwCan() {
   add('Готово.');
 }
 function didMatch(by, refs) {
-  const hits = [];
-  for (const n of [1, 2, 4]) for (let i = 0; i + n <= by.length && i < 8; i += n) {
-    let u = 0; for (let k = 0; k < n; k++) u = u * 256 + by[i + k];
-    const sg = n < 4 && u >= 2 ** (8 * n - 1) ? u - 2 ** (8 * n) : u;
-    for (const raw of (sg === u ? [u] : [u, sg])) for (const k of [1, 0.1, 0.01, 0.001, 0.0625, 0.25, 0.5, 10, 100]) for (const off of [0, -40, -273.14]) {
-      const v = raw * k + off;
-      for (const r of refs) if (Math.abs(v - r.v) <= Math.max(Math.abs(r.v) * 0.003, k * 0.6, 0.05)) hits.push({s: r.n + ' = ' + +v.toFixed(2) + ' [' + n + 'Б@' + i + (raw !== u ? ' знак' : '') + ' ×' + k + (off ? ' ' + off : '') + ']', strong: r.strong});
+  const hits = [], seen = new Set();
+  const scales = [1, 0.1, 0.01, 0.001, 0.0625, 0.25, 0.5, 10, 100];
+  const offsets = [0, -40, -273.14];
+  const add = (r, value, desc) => {
+    if (!Number.isFinite(value)) return;
+    for (const k of scales) for (const off of offsets) {
+      const v = value * k + off;
+      if (Math.abs(v - r.v) <= Math.max(Math.abs(r.v) * 0.003, Math.abs(k) * 0.6, 0.05)) {
+        const label = r.n + ' = ' + +v.toFixed(3) + ' [' + desc + (k !== 1 ? ' ×' + k : '') + (off ? ' ' + off : '') + ']';
+        if (!seen.has(label)) { seen.add(label); hits.push({s: label, strong: false}); }
+      }
+    }
+  };
+  for (let i = 0; i < by.length && i < 32; i++) {
+    for (const n of [1, 2, 3, 4]) {
+      if (i + n > by.length) continue;
+      let be = 0; for (let j = 0; j < n; j++) be = be * 256 + by[i + j];
+      let le = 0; for (let j = n - 1; j >= 0; j--) le = le * 256 + by[i + j];
+      const signed = x => n < 4 && x >= 2 ** (8 * n - 1) ? x - 2 ** (8 * n) : x;
+      for (const r of refs) {
+        add(r, be, n + 'Б BE@' + i);
+        if (n > 1 && le !== be) add(r, le, n + 'Б LE@' + i);
+        const sb = signed(be); if (sb !== be) add(r, sb, n + 'Б signed-BE@' + i);
+        const sl = signed(le); if (n > 1 && sl !== le && sl !== sb) add(r, sl, n + 'Б signed-LE@' + i);
+      }
+    }
+    if (i + 4 <= by.length) {
+      const dv = new DataView(new Uint8Array(by.slice(i, i + 4)).buffer);
+      const fbe = dv.getFloat32(0, false), fle = dv.getFloat32(0, true);
+      for (const r of refs) { add(r, fbe, 'float32 BE@' + i); add(r, fle, 'float32 LE@' + i); }
     }
   }
-  const seen = new Set(); return hits.filter(h => !seen.has(h.s) && seen.add(h.s)).slice(0, 6);
+  // Matches are hypotheses, never confirmed parameter definitions.
+  return hits.slice(0, 10);
 }
+
 async function didScan() { // перебор 22 xxxx у блока, сравнение с эталонными значениями (только чтение)
   const req = ($('#dsReq').value || '7E0').trim().toUpperCase(), resp = ($('#dsResp').value || '7E8').trim().toUpperCase();
   const a = parseInt($('#dsFrom').value, 16), b = parseInt($('#dsTo').value, 16), o = $('#dsOut');
@@ -3571,8 +3161,15 @@ async function didScan() { // перебор 22 xxxx у блока, сравне
     const did = d.toString(16).toUpperCase().padStart(4, '0'); if (d % 16 === 0) status('DID ' + did);
     let r; try { r = await ud('22' + did, 2500); } catch (e) { if (fatalErr(e)) throw e; continue; }
     if (!r || !r.pos || !r.h || r.h.length <= 6) continue;
-    ans++; const by = (r.h.slice(6).match(/../g) || []).map(x => parseInt(x, 16)), hit = didMatch(by, refs);
-    o.textContent += (hit.some(h => h.strong) ? '★ ' : '') + did + ' = ' + r.h.slice(6, 6 + 32) + (hit.length ? '  ← ' + hit.map(h => h.s).join('; ') : '') + '\n';
+    ans++; const rawDid = r.h.slice(6), by = (rawDid.match(/../g) || []).map(x => parseInt(x, 16)), hit = didMatch(by, refs);
+    // Keep bounded raw observations so later sessions can compare stability;
+    // this is evidence collection, not an assertion that the DID is decoded.
+    try {
+      const key = 'didLearnV1', db = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = {ts: Date.now(), vin: car.vin || '', req, did, hex: rawDid, refs: refs.map(x => ({n:x.n,v:x.v}))};
+      db.push(item); localStorage.setItem(key, JSON.stringify(db.slice(-1200)));
+    } catch (e) { log('DID learn store: ' + errText(e)); }
+    o.textContent += did + ' = ' + rawDid.slice(0, 32) + (hit.length ? '  ← кандидат: ' + hit.map(h => h.s).join('; ') : '') + '\n';
   }
   o.textContent += 'Готово: ответили ' + ans + (stopScan ? ' (остановлено)' : '') + '. ★ — совпали значения с эталоном (не целые или ≥40).';
 }
@@ -4428,7 +4025,7 @@ async function readPids(g) {
   if (h.startsWith('41')) {
     let i = 2;
     while (i + 2 <= h.length) {
-      const pid = parseInt(h.substr(i, 2), 16), n = PIDLEN[pid];
+      const pid = parseInt(h.substr(i, 2), 16), first = parseInt(h.substr(i + 2, 2), 16), n = pidDataLen(pid, first);
       if (!n || !g.includes(pid) || i + 2 + n * 2 > h.length) break;
       out.push([pid, h.substr(i + 2, n * 2).match(/../g).map(x => parseInt(x, 16))]);
       i += 2 + n * 2;
@@ -4574,52 +4171,55 @@ const toAscii = h => (h.match(/../g) || []).map(x => parseInt(x, 16)).map(c => c
 const spaced = h => (h.match(/../g) || []).join(' ');
 const expOn = () => $('#expOn').checked;
 const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['10', '14', '18', '19', '1A', '21', '22', '3E']; // v70: 14 (clear) добавлен — лог BMW 1er показал блок, отвечавший 7F 14 78 несколько раз подряд перед реальным стиранием
+const PEND_RE = /7F[0-9A-F]{2}78/, SAFE_RETRY = ['19', '1A', '21', '22', '23', '24']; // Только повторяемые чтения; очистка 14 и изменение состояния не повторяются после NRC 78.
 // После 7F xx 78 блок «досчитывает»: повтор запроса каждые 0,8 с перезапускает расчёт (на Passat 12 повторов подряд не давали ответа), поэтому
 // сначала ждём запоздалый кадр (onData копит его в buf, пока нет активной команды), и лишь потом спрашиваем ещё раз (до 3 раз).
 async function lateLines(ms) {
-  const t0 = performance.now(); let pokes = 0;
+  // NRC 78 означает, что ЭБУ продолжает обрабатывать исходный запрос.
+  // Во время ожидания не отправляем 3E00/ATI: дополнительная команда может
+  // вмешаться в незавершённую транзакцию на некоторых блоках и клонах ELM.
+  const t0 = performance.now();
   while (performance.now() - t0 < ms) {
-    await sleep(150);
+    await sleep(100);
     const lines = buf.replace(/>/g, '').split(/[\r\n]+/).map(x => x.trim()).filter(Boolean);
-    if (hexBody(lines).replace(/7F[0-9A-F]{2}78/g, '')) { buf = ''; log('late: ' + lines.join(' | ')); return lines; }
-    // v37: клон ELM327 v1.5 отдаёт запоздавший кадр только вместе со следующей командой. Подталкиваем безвредным ATI, а не повторяем запрос (повтор перезапускает задачу в блоке)
-    if (pokes < 2 && performance.now() - t0 > (pokes + 1) * ms / 3) {
-      pokes++;
-      try {
-        const ls = await send('3E00', 2500); // v41: ATI ничего не вытолкнул (лог 18.11), а настоящий запрос — выталкивает; 3E00 безвреден
-        if (hexBody(ls).replace(/7F[0-9A-F]{2}78/g, '').replace(/7E00/g, '')) { log('late(3E00): ' + ls.join(' | ')); return ls.filter(l => !/^7E00$/.test(l.replace(/\s/g, ''))); }
-      } catch (e) { if (fatalErr(e)) throw e; }
-    }
+    const body = hexBody(lines).replace(/7F[0-9A-F]{2}78/g, '');
+    if (body) { buf = ''; log('late(passive): ' + lines.join(' | ')); return lines; }
   }
   return [];
 }
 // Запоздалый ответ не должен достаться следующей команде (на Passat ответ на 19 02 0C приходил на команду 03): сбрасываем его безвредной командой.
 async function flushLate() { await sleep(1500); try { await send('ATI', 2000); } catch (e) { if (fatalErr(e)) throw e; } }
 async function ud(hex, to = 6000) {
+  const service = String(hex || '').slice(0, 2).toUpperCase();
   let raw = await send(hex, to), pend = false;
   const stuck = r => { const h0 = hexBody(r); return PEND_RE.test(h0) && !h0.replace(/7F[0-9A-F]{2}78/g, ''); };
   if (stuck(raw)) {
     pend = true;
-    if (SAFE_RETRY.includes(hex.slice(0, 2))) {
-      let wide = false;
-      try {
-        for (let i = 0; i < 3 && stuck(raw); i++) {
-          if (!wide) { wide = true; try { await send('ATSTFF', 3000); } catch (e) { if (fatalErr(e)) throw e; } }
-          const late = await lateLines(i ? 5000 : 4000);
-          if (late.length) raw = raw.concat(late);
-          if (!stuck(raw)) break;
-          raw = await send(hex, Math.max(to, 4000));
+    // First wait for the original ECU transaction to finish. Do not send a new
+    // diagnostic request while the ECU has explicitly returned ResponsePending.
+    const waitMs = Math.min(30000, Math.max(5000, to * 3));
+    const late = await lateLines(waitMs);
+    if (late.length) raw = raw.concat(late);
+    if (stuck(raw) && SAFE_RETRY.includes(service)) {
+      // A retry is permitted only for read-only services and only after the
+      // passive wait expired. Never replay clear/write/routine/security requests.
+      for (let i = 0; i < 2 && stuck(raw); i++) {
+        raw = await send(hex, Math.max(to, 5000));
+        if (stuck(raw)) {
+          const more = await lateLines(Math.min(15000, Math.max(5000, to * 2)));
+          if (more.length) raw = raw.concat(more);
         }
-      } finally { if (wide) { try { await send('ATST64', 3000); } catch (e) {} } }
+      }
     }
-    if (stuck(raw)) await flushLate(); else pend = false;
+    if (!stuck(raw)) pend = false;
   }
   const h = hexBody(raw).replace(/7F[0-9A-F]{2}78/g, '');
-  const pos = h.startsWith((parseInt(hex.slice(0, 2), 16) + 0x40).toString(16).toUpperCase().padStart(2, '0'));
+  const positiveSid = (parseInt(service, 16) + 0x40).toString(16).toUpperCase().padStart(2, '0');
+  const pos = h.startsWith(positiveSid);
   const nrc = /^7F/.test(h) ? h.substr(4, 2) : null;
   return {raw, h, pos, nrc, pend, text: nrc ? t('nrc_' + nrc) : pos ? 'OK' : pend ? t('nrc_78') : (raw.join(' ') || t('fileEmpty'))};
 }
+
 function bmMod() {
   const req = hexNorm($('#bmReq').value), resp = hexNorm($('#bmResp').value);
   if (!/^([0-9A-F]{3}|[0-9A-F]{6})$/.test(req) || !/^([0-9A-F]{3}|[0-9A-F]{8})$/.test(resp)) { status(t('statusSpecifyModule')); return null; }
@@ -5950,11 +5550,6 @@ $('#injIn').oninput = e => { const v = e.target.value.trim(), r = injEncode(v); 
 $('#bInjWr').onclick = () => { const e = injEncode($('#injWr').value), c = +$('#injCyl').value; if (e.err) { $('#injOut').textContent = '✗ ' + e.err; return; } runAct(async () => { await mbInjWrite(c, e.hex); }, false, 'Mercedes KWP запись'); };
 $('#bInjRs').onclick = () => { const c = +$('#injCyl').value, old = injRes.find(r => r.cyl === c); if (!old) { $('#injOut').textContent = 'Нет бэкапа: сначала прочитайте коды'; return; } runAct(async () => { await mbInjWrite(c, old.hex); }, false, 'Mercedes KWP откат'); };
 $('#bInjSd').onclick = () => runAct(async () => { await mbSeed(); }, false, 'Mercedes seed');
-$('#skQ').oninput = () => skFill($('#skQ').value);
-skFill('CR4_NFZ');
-$('#skCalc').onclick = () => skShow();
-$('#skSend').onclick = () => runAct(async () => { await mbSendKey(); }, false, 'Mercedes key');
-
 $('#bInjSave').onclick = () => { if (!injRes.length) return; shareText('injectors-' + (car.vin || 'novin') + '.txt', ['# Форсунки ' + new Date().toISOString() + ' ' + APP_VER, 'VIN ' + (car.vin || '-')].concat(injRes.map(r => 'цил.' + r.cyl + ' ' + (r.code || '?') + ' ' + r.hex)).join('\n') + '\n'); };
 $('#dsGo').onclick = () => runAct(async () => { await didScan(); }, false, 'DID scan');
 $('#dsStop').onclick = () => { stopScan = true; };
