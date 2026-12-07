@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v74</title>
+<title>OBDnoPRO 02v75</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -458,7 +458,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v74</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v75</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -690,6 +690,13 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row" style="align-items:center"><input id="injIn" placeholder="Код с форсунки, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><span id="injInR" style="font-size:12px"></span></div>
   <div class="row" style="align-items:center"><select id="injCyl"><option value="1">цил.1</option><option value="2">цил.2</option><option value="3">цил.3</option><option value="4">цил.4</option></select><input id="injWr" placeholder="новый код, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><button id="bInjWr" type="button" class="sec">Записать (эксперимент)</button></div>
   <div class="row"><button id="bInjRs" type="button" class="sec">Вернуть прежний код</button><button id="bInjSd" type="button" class="sec">Seed ×3</button></div>
+
+  <div class="panel-note">SecurityAccess: база содержит 306 профилей из подключённого набора. Расчёт ключа доступен для анализа; соответствие конкретному ECU/ПО нужно подтверждать. Автоматический запрос seed и отправка ключа включены только для CR4_NFZ, уровень 1, 4 байта, с текущей KWP-инициализацией блока 12. Для остальных профилей автоматическая отправка отключена.</div>
+  <div class="row"><input id="skQ" placeholder="фильтр профиля: CR4, CPC, MED…" style="flex:1;min-width:0"></div>
+  <div class="row"><select id="skEcu" style="flex:1;min-width:0"></select></div>
+  <div class="row"><input id="skSeed" placeholder="seed HEX" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button id="skCalc" type="button" class="sec">Рассчитать ключ</button></div>
+  <div class="row"><button id="skSend" type="button" class="sec">CR4 L1: запросить seed и отправить ключ</button></div>
+  <pre id="skOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <pre id="injOut" style="white-space:pre-wrap;font-size:12px"></pre>
   </details>
   <details id="bmwCanDet"><summary>BMW CAN: опрос блоков (6F1)</summary>
@@ -737,7 +744,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v74';
+const APP_VER = '02v75';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -3063,6 +3070,469 @@ async function mbInjWrite(cyl, hex) {
   add('чтение после записи: ' + (back || 'нет ответа') + (back === hex ? '  ✓ совпало' : '  ✗ НЕ совпало' + (back === old.hex ? ' (осталось прежнее значение)' : '')));
   try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
 }
+
+// SecurityAccess calculation core. Imported profile data is reference material, not proof of ECU compatibility.
+var SKDB=[
+{e:'ANC_205M',l:11,n:8,k:'dms',K:0xA891859C},
+{e:'ANC_205M',l:49,n:8,k:'dms',K:0x15011961},
+{e:'ANC_205M',l:51,n:8,k:'dms',K:0x07041977},
+{e:'ANC_205M',l:53,n:8,k:'dms',K:0x30071997},
+{e:'BC_213',l:11,n:8,k:'dms',K:0xF85BAC89},
+{e:'BC_MFA2',l:55,n:8,k:'refg',K:0xE845149C},
+{e:'BCMFA2SAR33',l:51,n:8,k:'dms',K:0x5B6D34C8},
+{e:'BCMFA2SAR35',l:53,n:8,k:'dms',K:0xE11A6E42},
+{e:'BMS20PT30',l:9,n:8,k:'dms',K:0xF958419A},
+{e:'BMS20PT30',l:9,n:8,k:'dms',K:0xF958419A},
+{e:'BMS20PT30',l:1,n:8,k:'dms',K:0x0146ACC0},
+{e:'BMS298',l:17,n:8,k:'dms',K:0x60243AEE},
+{e:'BMS298',l:1,n:8,k:"dmod",K:0x3ADE68B3,a:0x3C0F6138,c:0x5E63944B},
+{e:'BMS298',l:7,n:8,k:"dmod",K:0x896C473E,a:0x1C467AEE,c:0x4CED638A},
+{e:'CCGW420',l:11,n:8,k:'refg',K:0xC21BEF94},
+{e:'CCGW420',l:17,n:8,k:'refg',K:0xCEF734C3},
+{e:'CCGW420',l:57,n:8,k:'refg',K:0x7E05F957},
+{e:'CCGW420',l:59,n:8,k:'refg',K:0xC4BDE9CB},
+{e:'CCGW420',l:97,n:8,k:'refg',K:0x961FAF93},
+{e:'CEPC',l:9,n:8,k:'dms',K:0x9AE4AF83},
+{e:'CEPC253SA9A',l:9,n:8,k:'dms',K:0x9AE4AF83},
+{e:'CGW_Sec_231',l:1,n:8,k:'dms',K:0x2553F8DA},
+{e:'COB243_35',l:53,n:8,k:'dms',K:0x30071997},
+{e:'COM222',l:1,n:8,k:'dms',K:0x3DA91FCE},
+{e:'COM222',l:9,n:8,k:'dms',K:0x17121968},
+{e:'COM222',l:49,n:8,k:'dms',K:0x5498AF02},
+{e:'CPC_NG',l:11,n:4,k:'pt',i:[0, 3, 1, 3, 2, 1],j:[3, 1, 7, 5, 2, 0],X:[[227,40,142,198],[46,120,150,57],[230,21,136,148],[1,80,106,247],[137,230,72,234],[168,67,113,170],[241,157,39,52],[73,61,165,116]]},
+{e:'CPC_NG',l:17,n:4,k:'pt',i:[3, 1, 0, 2, 1, 2],j:[4, 2, 6, 7, 1, 5],X:[[226,4,232,137],[19,57,62,163],[234,133,20,56],[243,81,59,239],[163,122,39,50],[174,186,231,103],[20,136,239,245],[41,100,199,118]]},
+{e:'CPC_NG',l:9,n:8,k:'dms',K:0xEF5E7238},
+{e:'CPC_SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0xBE74FDED},
+{e:'CPC3',l:11,n:4,k:'pt',i:[0, 3, 1, 3, 2, 1],j:[3, 1, 7, 5, 2, 0],X:[[227,40,142,198],[46,120,150,57],[230,21,136,148],[1,80,106,247],[137,230,72,234],[168,67,113,170],[241,157,39,52],[73,61,165,116]]},
+{e:'CPC3',l:17,n:4,k:'pt',i:[0, 3, 1, 3, 1, 2],j:[4, 3, 6, 6, 7, 0],X:[[176,23,98,254],[237,17,94,175],[56,57,238,222],[231,184,26,77],[214,94,248,237],[235,78,171,20],[19,113,92,170],[206,127,58,83]]},
+{e:'CPC3',l:51,n:8,k:'dms',K:0xBE74FDED},
+{e:'CPC3',l:53,n:8,k:'dms',K:0x133E5D6F},
+{e:'CPC3',l:9,n:8,k:'dms',K:0xEF5E7238},
+{e:'CR3_UP',l:1,n:3,k:"xor",K:'9F5A68'},
+{e:'CR4_NFZ',l:1,n:4,k:"cr4",D:[0x79E06289,0x87782AAE,0x5E590E30,0xE710FA68,0x47ED1797,0x7728AEDA,0x6735DF87,0xAE5788DA],G:[0x8979E062,0xAE87782A,0x305E590E,0x68E710FA,0x9747ED17,0xDA7728AE,0x876735DF,0xDAAE5788]},
+{e:'CR4_NFZ',l:5,n:2,k:"esp"},
+{e:'CR41',l:9,n:8,k:'dms',K:0x78B9AC41},
+{e:'CR43',l:9,n:8,k:'dms',K:0x78B9AC41},
+{e:'CR43',l:11,n:4,k:'pt',i:[1, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[131,5,243,153],[180,113,156,128],[58,251,202,72],[49,9,204,31],[175,52,145,40],[222,225,112,57],[64,154,240,207],[248,3,17,177]]},
+{e:'CR61_sec',l:9,n:8,k:'dms',K:0x78B9AC41},
+{e:'CR61',l:5,n:4,k:'pt',i:[2, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[55,74,150,39],[152,203,162,217],[182,92,129,1],[70,71,225,74],[120,25,195,183],[99,144,78,140],[32,249,199,51],[209,6,82,160]]},
+{e:'CR61',l:11,n:4,k:'pt',i:[2, 3, 2, 1, 2, 2],j:[5, 2, 7, 2, 7, 5],X:[[131,5,243,153],[180,113,156,128],[58,251,202,72],[49,9,204,31],[175,52,145,40],[222,225,112,57],[64,154,240,207],[248,3,17,177]]},
+{e:'CR6NFZ',l:1,n:4,k:'pt2',i:[1, 2, 1, 0, 1, 0],j:[5, 2, 7, 2, 7, 5],X:[[52,245,198,16],[163,153,209,1],[56,9,243,132],[55,207,168,73],[48,199,225,183],[190,39,180,249],[221,69,230,161],[114,133,186,162]]},
+{e:'CR6NFZ',l:5,n:8,k:'dms',K:0x18091976},
+{e:'CRCM238',l:55,n:8,k:'refg',K:0xE9519849},
+{e:'CRD2_NFZ',l:11,n:4,k:"delphi",D:[0xBC19C877,0x1602ABF1,0x97441633,0x51C8A711,0x07021321,0x09041985,0xCCBB16FC,0x19293055],G:[0x77BC19C8,0xF11602AB,0x33974416,0x1151C8A7,0x21070213,0x85090419,0xFCCCBB16,0xF0510F99]},
+{e:'CRD3NFZ',l:11,n:4,k:"delphi",D:[0xBC19C877,0x1602ABF1,0x97441633,0x51C8A711,0x07021321,0x09041985,0xCCBB16FC,0x19293055],G:[0x77BC19C8,0xF11602AB,0x33974416,0x1151C8A7,0x21070213,0x85090419,0xFCCCBB16,0x55192930]},
+{e:'CRD3',l:1,n:4,k:"pt3"},
+{e:'CRD3S2SEC9A',l:9,n:8,k:'dms',K:0x3F9C71A5},
+{e:'CRR2',l:9,n:8,k:'dms',K:0x40EDCEE2},
+{e:'DCB167',l:9,n:8,k:'refg',K:0x57FD05E7},
+{e:'DCDC222PI',l:9,n:8,k:'dms',K:0x84535E23},
+{e:'DCDC298',l:49,n:8,k:'dms',K:0x15011961},
+{e:'DCDC48_222',l:11,n:8,k:'dms',K:0xE5CCDF90},
+{e:'DLM463',l:55,n:8,k:'refg',K:0xA49F591C},
+{e:'DMFL_1',l:55,n:8,k:'refg',K:0xC263581B},
+{e:'DMXX222_MOPF_Sec',l:55,n:8,k:'refg',K:0xE88512E6},
+{e:'DRUV_NG298',l:49,n:8,k:'dms',K:0x15011961},
+{e:'DRVU_NG_33',l:51,n:8,k:'dms',K:0xBE74FDED},
+{e:'DRVU_NG_35',l:53,n:8,k:'dms',K:0x133E5D6F},
+{e:'DRVU_NG298',l:51,n:8,k:'dms',K:0x07041977},
+{e:'DRVU_NG298',l:53,n:8,k:'dms',K:0x30071997},
+{e:'DSM222',l:5,n:8,k:'dms',K:0x130612B1},
+{e:'DSM222',l:1,n:8,k:'dms',K:0x2112170A},
+{e:'Dummy',l:51,n:8,k:'dms',K:0xF0212838},
+{e:'Dummy',l:53,n:8,k:'dms',K:0xE3922699},
+{e:'DummyZkb',l:17,n:8,k:'dms',K:0x701A8F2F},
+{e:'DummyZkb',l:11,n:8,k:'dms',K:0xD4CE66E4},
+{e:'EARS167',l:11,n:8,k:'refg',K:0xB3687D8B},
+{e:'EARS167',l:17,n:8,k:'refg',K:0xB3687D83},
+{e:'EARS167_F_B_G',l:11,n:8,k:'refg',K:0xDEDE947A},
+{e:'EBB290',l:7,n:8,k:'dms',K:0x4BBFF26D},
+{e:'EBB290',l:9,n:8,k:'dms',K:0x08839FE8},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x0870913D},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EE_DATA_SEC_ACCESS_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EMS719A',l:9,n:8,k:'dms',K:0x23A7D1B5},
+{e:'EPS_167_179',l:1,n:8,k:'dms',K:0x76802922},
+{e:'EPS_167_179',l:7,n:8,k:'dms',K:0x64414779},
+{e:'EPS_167_179',l:9,n:8,k:'dms',K:0xE1FFE100},
+{e:'EPS_167_33',l:51,n:8,k:'dms',K:0x19082184},
+{e:'EPS_167_35',l:53,n:8,k:'dms',K:0x59894C5F},
+{e:'EPS_MFA2',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EPS_MFA2SA12SA78SA9A',l:1,n:8,k:'refg',K:0x84BAF09C},
+{e:'EPS_MFA2SA12SA78SA9A',l:7,n:8,k:'refg',K:0x08CC63A7},
+{e:'EPS_MFA2SA12SA78SA9A',l:9,n:8,k:'refg',K:0xA7BC2F9D},
+{e:'EPS205_ZF',l:1,n:8,k:'dms',K:0x15A74609},
+{e:'eps222tk',l:7,n:8,k:'dms',K:0x08300120},
+{e:'eps222tk',l:7,n:8,k:'dms',K:0xFFFFFFFF},
+{e:'EPT10EM01',l:55,n:8,k:'refg',K:0xE8192E85},
+{e:'EPT10EM01',l:49,n:8,k:'refg',K:0x61763775},
+{e:'EPT10EM03',l:55,n:8,k:'refg',K:0x1EDEE0F5},
+{e:'EPT10EM03',l:49,n:8,k:'refg',K:0xBC556803},
+{e:'EPT10EM0x',l:11,n:8,k:'refg',K:0xA8CAD180},
+{e:'ESP_167_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
+{e:'ESP_167_35',l:53,n:8,k:'dms',K:0x1AADF7C7},
+{e:'ESP_177_31',l:49,n:8,k:'dms',K:0x0870913D},
+{e:'ESP_177_33',l:51,n:8,k:'dms',K:0x7236D5A1},
+{e:'ESP_177_35',l:53,n:8,k:'dms',K:0xBAA75254},
+{e:'ESP_177_9',l:9,n:8,k:'dms',K:0x5FCA7BA3},
+{e:'ESP_177AMG_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'ESP_MFA2_33',l:51,n:8,k:'refg',K:0x07041977},
+{e:'ESP_MFA2_33',l:53,n:8,k:'refg',K:0x30071997},
+{e:'ESP167',l:1,n:8,k:"dmod",K:0xC45E230A,a:0x25,c:0x2771},
+{e:'ESP17712',l:1,n:8,k:'dms',K:0x8F8CA340},
+{e:'ESP17712',l:7,n:8,k:'dms',K:0x024F79EF},
+{e:'ESP17712',l:9,n:8,k:'dms',K:0x5FCA7BA3},
+{e:'ESP17712',l:49,n:8,k:'dms',K:0x0870913D},
+{e:'ESP190_AMG',l:9,n:8,k:'dms',K:0xD45D233F},
+{e:'ESP205',l:1,n:8,k:"dmod",K:0xC45E230A,a:0x25,c:0x2771},
+{e:'ESP205',l:7,n:8,k:"dmod",K:0xC45E230A,a:0x22,c:0x2648},
+{e:'ESP205_DGR',l:7,n:8,k:"dmod",K:0x97867564,a:0x17,c:0x8462},
+{e:'ESP205_EOL',l:1,n:8,k:"dmod",K:0x13243546,a:0x22,c:0x2648},
+{e:'ESP205_SCN',l:9,n:8,k:"dmod",K:0xD45D233F,a:0xB27C85A154,c:0xA6371},
+{e:'ESP213_0x35',l:53,n:8,k:'dms',K:0x1AADF7C7},
+{e:'ESP290_AMG',l:9,n:8,k:'dms',K:0x5FCA7BA3},
+{e:'ESP461',l:5,n:8,k:'dms',K:0x37AF46CA},
+{e:'ESP9_212',l:5,n:8,k:'dms',K:0xD45D233F},
+{e:'ESPC_167_01_37_3D',l:55,n:8,k:'dms',K:0xFF459876},
+{e:'ESPC_167_01_37_3D',l:1,n:8,k:'dms',K:0x05071986},
+{e:'ESPC_167_01_37_3D',l:61,n:8,k:'dms',K:0xF546587D},
+{e:'ESPC_167_09_0B',l:11,n:8,k:'dms',K:0x54879632},
+{e:'ESPC_167_09_0B',l:9,n:8,k:'dms',K:0xCD549876},
+{e:'ESPC_167_11',l:17,n:8,k:'refg',K:0xFFFFFFFF},
+{e:'ESPC_167_7',l:7,n:8,k:'dms',K:0x1234ABCD},
+{e:'ESPC167',l:1,n:8,k:'dms',K:0x05071986},
+{e:'ESPC167',l:55,n:8,k:'dms',K:0xFF459876},
+{e:'ESPC167',l:61,n:8,k:'dms',K:0xF546587D},
+{e:'ESS205',l:17,n:8,k:'dms',K:0x1F93CE27},
+{e:'ESS205',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EZS167',l:49,n:8,k:'dms',K:0x15011961},
+{e:'EZS167',l:97,n:8,k:'refg',K:0xDFD7B434},
+{e:'EZS167',l:1,n:8,k:'refg',K:0x3348550F},
+{e:'EZS167',l:59,n:8,k:'refg',K:0xA0E43FD1},
+{e:'EZS167',l:57,n:8,k:'refg',K:0x3C229A54},
+{e:'EZS213',l:55,n:8,k:'dms',K:0xE89419C9},
+{e:'EZS213',l:57,n:8,k:'refg',K:0x870D2296},
+{e:'EZS213',l:59,n:8,k:'refg',K:0x7B477309},
+{e:'FCW177_33',l:51,n:8,k:'refg',K:0x1AE02DB6},
+{e:'FCW177_35',l:53,n:8,k:'refg',K:0xACFED665},
+{e:'FCW177_37_Revg',l:55,n:8,k:'refg',K:0xC0CDC8C5},
+{e:'FCW205',l:55,n:8,k:'refg',K:0xC0CDC8C5},
+{e:'FCW205',l:51,n:8,k:'refg',K:0x1AE02DB6},
+{e:'FCW205',l:53,n:8,k:'refg',K:0xACFED665},
+{e:'FCW213',l:1,n:8,k:'dms',K:0x44545232},
+{e:'FCW213',l:51,n:8,k:'dms',K:0x8E52D61B},
+{e:'FCW213',l:53,n:8,k:'dms',K:0x2A8FC037},
+{e:'FMS253CH2',l:9,n:8,k:'dms',K:0x70F33301},
+{e:'FMS253CH2',l:7,n:8,k:'dms',K:0x1A9E0FBF},
+{e:'FSCM_EC',l:1,n:8,k:'dms',K:0xFA28E9AB},
+{e:'FSCM_GEN4',l:11,n:8,k:'dms',K:0xFA28E9AB},
+{e:'FSCM_GEN4',l:17,n:8,k:'dms',K:0x471452EE},
+{e:'FSCM_GEN5',l:1,n:8,k:'refg',K:0x9374AFD6},
+{e:'FSCM_GEN5',l:55,n:8,k:'refg',K:0xC8519C9E},
+{e:'FSCM_GEN5',l:11,n:8,k:'refg',K:0x9057B71A},
+{e:'FSCM_GEN5',l:17,n:8,k:'refg',K:0x8B014327},
+{e:'HAL290',l:1,n:8,k:'dms',K:0xC0B1CAD7},
+{e:'HVAC177',l:11,n:8,k:'dms',K:0xF5A39B44},
+{e:'HVAC222',l:11,n:8,k:'dms',K:0xF5A39B44},
+{e:'IC177',l:17,n:8,k:'refg',K:0xB3687D83},
+{e:'IC177',l:17,n:8,k:'refg',K:0xEA85C49B},
+{e:'IC177',l:1,n:8,k:'refg',K:0x8BCA826F},
+{e:'IC177',l:11,n:8,k:'refg',K:0xC2628D5C},
+{e:'IC213',l:17,n:8,k:'dms',K:0x12345678},
+{e:'IC213',l:17,n:8,k:'dms',K:0x645A65D3},
+{e:'IC213',l:17,n:8,k:'dms',K:0x21B4ABBA},
+{e:'IC213',l:17,n:8,k:'dms',K:0x12345678},
+{e:'IC213',l:17,n:8,k:'dms',K:0xF04A1023},
+{e:'IC222',l:17,n:8,k:'dms',K:0x12345678},
+{e:'IC222',l:17,n:8,k:'dms',K:0x84A7F399},
+{e:'IC222',l:17,n:8,k:'dms',K:0xAF8A3FE9},
+{e:'IC222',l:17,n:8,k:'dms',K:0x16088F1D},
+{e:'IDC213_37',l:55,n:8,k:'dms',K:0xB95F985C},
+{e:'IDC213_SAR_33_104',l:51,n:8,k:'dms',K:0x97532468},
+{e:'IDC213_SAR_33_106',l:51,n:8,k:'dms',K:0x97532468},
+{e:'IDC213_SAR_33_108',l:51,n:8,k:'dms',K:0x97532468},
+{e:'IDC213_SAR_35_104',l:53,n:8,k:'dms',K:0x68972453},
+{e:'IDC213_SAR_35_106',l:53,n:8,k:'dms',K:0x68972453},
+{e:'IDC213_SAR_35_108',l:53,n:8,k:'dms',K:0x68972453},
+{e:'IMMR177',l:55,n:8,k:'refg',K:0xC0CDC8C5},
+{e:'inv20em01',l:17,n:8,k:'dms',K:0x67AB23CD},
+{e:'inv20em01',l:11,n:8,k:'dms',K:0x76BA32DC},
+{e:'INVDCDC30EM01',l:17,n:8,k:'dms',K:0xFFFFFFFF},
+{e:'KI906',l:5,n:8,k:'dms',K:0x87654321},
+{e:'IC907',l:17,n:8,k:'dms',K:0x12345678},
+{e:'IC907',l:17,n:8,k:'refg',K:0x2B972AC5},
+{e:'IC907',l:17,n:8,k:'dms',K:0x7C06B37E},
+{e:'IC907',l:17,n:8,k:'dms',K:0xA0595CC2},
+{e:'LeTubeSec',l:9,n:8,k:'dms',K:0xF0E1D2C3},
+{e:'LGM463',l:49,n:8,k:'dms',K:0x15011961},
+{e:'LGM463',l:51,n:8,k:'dms',K:0x07041977},
+{e:'LGM463',l:53,n:8,k:'dms',K:0x30071997},
+{e:'LIB48_177',l:49,n:8,k:'dms',K:0x15011961},
+{e:'LIB48_177',l:51,n:8,k:'dms',K:0x07041977},
+{e:'LIB48_177',l:53,n:8,k:'dms',K:0x30071997},
+{e:'LRR213',l:1,n:8,k:'dms',K:0x44545232},
+{e:'ME1778',l:9,n:8,k:'dms',K:0x26B379FA},
+{e:'ME309A',l:9,n:8,k:'dms',K:0xCDB08E59},
+{e:'ME31',l:9,n:8,k:'dms',K:0xAC889792},
+{e:'med177',l:9,n:8,k:'dms',K:0xAE79601B},
+{e:'MED177_HPP',l:9,n:8,k:'dms',K:0xF12585DE},
+{e:'med177_multi',l:9,n:8,k:'dms',K:0xAE79601B},
+{e:'med177_multi',l:1,n:8,k:'dms',K:0xAD679A2F},
+{e:'med177_multi',l:5,n:8,k:'dms',K:0x3FB60474},
+{e:'MED177',l:11,n:4,k:'pt',i:[3, 0, 2, 1, 2, 1],j:[7, 0, 5, 3, 7, 2],X:[[114,174,136,174],[170,226,34,188],[152,90,235,97],[30,122,1,9],[82,106,172,22],[129,174,53,74],[234,70,78,174],[64,238,49,78]]},
+{e:'MED1775',l:11,n:4,k:'pt',i:[3, 1, 0, 1, 1, 2],j:[7, 7, 6, 3, 0, 2],X:[[67,149,151,165],[82,186,58,194],[62,248,65,34],[19,234,152,113],[63,225,207,70],[36,51,130,57],[90,81,167,195],[213,222,67,81]]},
+{e:'MED1775',l:9,n:8,k:'dms',K:0x35A9C476},
+{e:'MED1775',l:5,n:4,k:'pt',i:[2, 3, 1, 0, 0, 1],j:[7, 0, 1, 4, 2, 3],X:[[35,86,163,67],[195,213,33,1],[166,113,119,146],[10,182,95,242],[86,41,56,71],[218,91,57,132],[192,209,37,104],[228,34,163,241]]},
+{e:'MED40',l:5,n:4,k:'pt',i:[3, 0, 2, 3, 1, 0],j:[1, 2, 1, 2, 0, 7],X:[[101,4,106,174],[186,238,234,174],[48,112,49,96],[112,48,7,3],[174,236,225,150],[4,54,74,254],[54,2,32,42],[234,234,227,150]]},
+{e:'MED40',l:11,n:4,k:'pt',i:[3, 3, 2, 2, 3, 0],j:[0, 7, 4, 1, 0, 7],X:[[68,234,150,229],[186,66,238,174],[100,234,234,133],[225,170,96,117],[23,222,188,81],[172,234,100,202],[238,105,236,147],[100,234,96,225]]},
+{e:'MED40',l:1,n:8,k:'dms',K:0xCAE2941A},
+{e:'MED40',l:5,n:8,k:'dms',K:0xEEAD873F},
+{e:'MED40',l:9,n:8,k:'dms',K:0xBE93AC2D},
+{e:'MED40ab',l:9,n:8,k:'dms',K:0xBE93AC2D},
+{e:'MED419A',l:9,n:8,k:'dms',K:0xAE5B3C6F},
+{e:'MMPC213',l:1,n:8,k:'dms',K:0x4B783117},
+{e:'MMPC213',l:51,n:8,k:'dms',K:0x1B3BF2AA},
+{e:'MMPC213',l:53,n:8,k:'dms',K:0xF854B4A6},
+{e:'MMR213_SecAccess',l:1,n:8,k:'dms',K:0x11022014},
+{e:'MMR213XX',l:55,n:8,k:'refg',K:0x8279B7BB},
+{e:'MPU167Fx',l:7,n:8,k:'refg',K:0xB3687D87},
+{e:'MPU167Fx',l:9,n:8,k:'refg',K:0xB3687D89},
+{e:'MPU167Fx',l:11,n:8,k:'refg',K:0xB3687D8B},
+{e:'MPU167Fx',l:17,n:8,k:'refg',K:0xB3687D83},
+{e:'MPU167Fx',l:97,n:8,k:'refg',K:0xB3687D8D},
+{e:'MPU167Fx',l:101,n:8,k:'refg',K:0xB3687D8F},
+{e:'MRD19A',l:9,n:8,k:'dms',K:0x40EDCEE2},
+{e:'MRD1',l:11,n:4,k:'pt',i:[0, 2, 3, 1, 3, 3],j:[7, 2, 5, 6, 3, 6],X:[[169,93,163,151],[200,33,120,118],[44,183,106,186],[62,146,130,249],[210,107,102,49],[50,84,246,252],[92,210,13,131],[164,97,205,37]]},
+{e:'MRD1',l:17,n:4,k:'pt',i:[1, 3, 2, 2, 0, 3],j:[0, 4, 5, 3, 7, 6],X:[[92,25,57,127],[155,115,176,103],[8,54,38,40],[58,230,184,154],[101,209,27,24],[79,106,208,177],[38,53,192,59],[68,36,113,31]]},
+{e:'MRG1',l:17,n:4,k:'pt',i:[2, 0, 2, 3, 1, 0],j:[4, 3, 5, 1, 0, 3],X:[[170,234,1,119],[121,32,97,58],[194,122,188,210],[122,37,82,20],[174,252,194,122],[43,221,231,145],[120,171,26,55],[74,185,18,126]]},
+{e:'MRG1',l:11,n:4,k:'pt',i:[2, 3, 0, 1, 2, 0],j:[3, 4, 6, 2, 5, 7],X:[[57,132,74,234],[173,117,250,128],[23,190,72,172],[70,33,235,161],[2,90,44,161],[228,30,103,47],[161,14,173,117],[87,237,112,190]]},
+{e:'MRG19A',l:9,n:8,k:'dms',K:0x688AE250},
+{e:'MRG1AMGR4',l:9,n:8,k:'dms',K:0x52D5496B},
+{e:'MRG1AMGR4',l:11,n:4,k:'pt',i:[2, 3, 1, 0, 0, 2],j:[3, 6, 4, 3, 1, 3],X:[[167,181,84,50],[119,73,2,154],[36,30,229,187],[93,76,126,197],[243,232,37,74],[126,70,84,24],[239,180,218,85],[136,41,51,95]]},
+{e:'MRG1AMGR4',l:17,n:4,k:'pt',i:[0, 2, 2, 3, 1, 1],j:[5, 3, 0, 2, 6, 3],X:[[53,103,53,69],[21,55,56,74],[78,3,103,21],[169,55,218,100],[254,54,228,168],[121,52,35,69],[97,132,159,174],[235,84,180,81]]},
+{e:'OBL222',l:17,n:8,k:'dms',K:0x01061979},
+{e:'OBL222',l:1,n:8,k:'dms',K:0x14122011},
+{e:'OBL222_7KW',l:1,n:8,k:'dms',K:0x14122011},
+{e:'OCM177',l:11,n:8,k:'refg',K:0xE16D5F34},
+{e:'ORC_172',l:1,n:8,k:'dms',K:0xCF7563BC},
+{e:'ORC177',l:1,n:8,k:'refg',K:0x09137453},
+{e:'ORC213Sec',l:1,n:8,k:'dms',K:0xCF7563BC},
+{e:'PARKMAN213',l:1,n:8,k:'dms',K:0x1C0207D6},
+{e:'PARKMAN213',l:51,n:8,k:'dms',K:0xD517F04A},
+{e:'PARKMAN213',l:53,n:8,k:'dms',K:0xCA6207B8},
+{e:'PXL177',l:9,n:8,k:'dms',K:0x08071990},
+{e:'PXL213',l:9,n:8,k:'dms',K:0x08071990},
+{e:'RBS222',l:1,n:8,k:"dmod",K:0x13243546,a:0x22,c:0x2648},
+{e:'RBS222',l:11,n:8,k:"dmod",K:0xD45D238E,a:0xB27C85A154,c:0xA6371},
+{e:'READSAR33',l:51,n:8,k:'dms',K:0xD569C20A},
+{e:'REMOVESAR35',l:53,n:8,k:'dms',K:0x7E33532E},
+{e:'RVC177',l:1,n:8,k:'dms',K:0x018DFAB0},
+{e:'RVC222',l:17,n:8,k:'dms',K:0xC821B08B},
+{e:'SAMF_172_sec',l:1,n:8,k:'dms',K:0xE4CFB448},
+{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
+{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
+{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x7236D5A1},
+{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
+{e:'SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x07041977},
+{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
+{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x1AADF7C7},
+{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0xBAA75254},
+{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
+{e:'SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x30071997},
+{e:'SAR_SEC_ACESS_33',l:51,n:8,k:'dms',K:0x63CB0F4A},
+{e:'scrcm3',l:1,n:8,k:'dms',K:0xA017E167},
+{e:'SCU_TSSRM_31',l:49,n:8,k:'dms',K:0x15011961},
+{e:'SCU_TSSRM_33',l:51,n:8,k:'dms',K:0x07041977},
+{e:'SCU_TSSRM_35',l:53,n:8,k:'dms',K:0x30071997},
+{e:'SDTR213',l:55,n:8,k:'dms',K:0xE986FB73},
+{e:'SDTR213',l:1,n:8,k:'dms',K:0x44545232},
+{e:'SDTR213',l:55,n:8,k:'dms',K:0xE986FB73},
+{e:'SDTR213_SAR_SEC_ACCESS_33',l:51,n:8,k:'dms',K:0x8E52D61B},
+{e:'SDTR213_SAR_SEC_ACCESS_35',l:53,n:8,k:'dms',K:0x2A8FC037},
+{e:'SMPC213',l:1,n:8,k:'dms',K:0x4B7D3117},
+{e:'SMPC213',l:51,n:8,k:'dms',K:0x1B3BF2AA},
+{e:'SMPC213',l:53,n:8,k:'dms',K:0xF854B4A6},
+{e:'SPC213',l:61,n:8,k:'dms',K:0x87341645},
+{e:'TCM7DCT300',l:55,n:8,k:'dms',K:0x4A695168},
+{e:'TCM7DCT300_48',l:55,n:8,k:'dms',K:0x4A695168},
+{e:'TCM7FDCT',l:11,n:8,k:'dms',K:0x45766544},
+{e:'TCM7FDCT',l:5,n:8,k:'dms',K:0xA35E67DF},
+{e:'TCU252CH2',l:17,n:8,k:'dms',K:0xB3687D83},
+{e:'TCU252CH2',l:9,n:8,k:'dms',K:0x70324196},
+{e:'TCU252CH2',l:7,n:8,k:'dms',K:0x3164AE28},
+{e:'TEL55',l:49,n:8,k:'dms',K:0x15011961},
+{e:'TEL55',l:51,n:8,k:'dms',K:0x07041977},
+{e:'TEL55',l:53,n:8,k:'dms',K:0x30071997},
+{e:'TM205',l:11,n:8,k:'refg',K:0xA080B2FA},
+{e:'TM205',l:1,n:8,k:'dms',K:0x79EAB480},
+{e:'TPM222',l:17,n:8,k:'dms',K:0x6F6F6F6F},
+{e:'UDCM',l:9,n:8,k:'dms',K:0x9A7BEA35},
+{e:'UDCM',l:11,n:4,k:'pt',i:[1, 0, 3, 2, 3, 0],j:[2, 6, 7, 0, 3, 5],X:[[85,250,195,145],[31,123,52,18],[132,146,187,101],[78,171,41,63],[87,211,116,241],[236,39,73,129],[205,26,57,190],[161,46,172,88]]},
+{e:'UDCM',l:17,n:4,k:'pt',i:[3, 1, 0, 3, 2, 0],j:[7, 1, 6, 4, 3, 0],X:[[127,145,39,172],[49,55,227,197],[159,28,211,176],[68,168,69,124],[81,38,138,123],[204,233,50,83],[152,36,19,110],[117,181,205,103]]},
+{e:'UDCM2',l:9,n:8,k:'refg',K:0x79753819},
+{e:'UDCM2',l:11,n:8,k:'refg',K:0x9C7EA44F},
+{e:'VGSNAG3',l:17,n:8,k:'dms',K:0x26791543},
+{e:'VGSNAG3',l:9,n:8,k:'dms',K:0x33582589},
+{e:'VGS4NAG2',l:9,n:8,k:'dms',K:0x26791543},
+{e:'VGS4NAG2',l:5,n:8,k:'dms',K:0x33582589},
+{e:'VGS4NAG2',l:17,n:4,k:'pt',i:[2, 2, 1, 0, 3, 3],j:[2, 7, 4, 1, 0, 6],X:[[171,3,92,121],[49,53,211,43],[68,21,189,245],[38,100,72,82],[98,141,227,32],[16,31,92,41],[51,190,230,159],[247,36,4,14]]},
+];
+function u32(x){ return x>>>0; }
+function hexU(v, n){ return u32(v).toString(16).toUpperCase().padStart(n*2, "0"); }
+function parseHex(s){
+  const h = String(s == null ? '' : s).replace(/[\s:,_-]/g, '').toUpperCase();
+  if (!h || !/^[0-9A-F]+$/.test(h) || h.length % 2) throw new Error('seed должен содержать только HEX-байты');
+  return h;
+}
+
+const PT3T = [0x45D145D1,0x406E47C6,0x5450C446,0x51EFC651,0x47CE507A,0x4271526D,0x3121A3DA,0x349EA1CD,0x0CECABBF,0x0953A9A8,0x105B10DF,0x15E412C8,0x3E1D91A6,0x3BA293B1,0xA316122F,0xA6A91038,0x545044C6,0x51EF46D1,0x45D1C551,0x406EC746,0x3121235A,0x349E214D,0x47CED0FA,0x4271D2ED,0x105B905F,0x15E49248,0x0CEC2B3F,0x09532928,0xA31692AF,0xA6A990B8,0x3E1D1126,0x3BA21331,0xC4CE5450,0xA54D2082,0xD54FD5C7,0xD3A2D322,0xC6D141FB,0xA7523529,0xB03EB25B,0xB6D3B4BE,0xD921E349,0x884CB829,0x442A60C0,0x94FB0349,0xEBD0D950,0xBABD8230,0xF7676230,0x27B601B9,0xD54F5547,0xD3A253A2,0xC4CED4D0,0xA54DA002,0xB03E32DB,0xB6D3343E,0xC6D1C17B,0xA752B5A9,0x442AE040,0x94FB83C9,0xD92163C9,0x884C38A9,0xF767E2B0,0x27B68139,0xEBD059D0,0xBABD02B0,0xE3BF18F8,0xDDA62A01,0x9550EB58,0xAB49D9A1,0xE1A00D53,0xDFB93FAA,0xF0218CC4,0xCE38BE3D,0xA1CAE9CA,0x9FD3DB33,0x3CC16A43,0x02D858BA,0x933BD3D3,0xAD22E12A,0x8F8C68B3,0xB1955A4A,0x95506BD8,0xAB495921,0xE3BF9878,0xDDA6AA81,0xF0210C44,0xCE383EBD,0xE1A08DD3,0xDFB9BF2A,0x3CC1EAC3,0x02D8D83A,0xA1CA694A,0x9FD35BB3,0x8F8CE833,0xB195DACA,0x933B5353,0xAD2261AA,0x5A4815E4,0x5CB8A6A1,0x4BC99473,0x4D392736,0x5857004F,0x5EA7B30A,0x2EB8F3EF,0x284840AA,0x103A4AD8,0x16CAF99D,0x0C8DF1B8,0x0A7D42FD,0x22CB70C1,0x243BC384,0xBFC0F348,0xB930400D,0x4BC914F3,0x4D39A7B6,0x5A489564,0x5CB82621,0x2EB8736F,0x2848C02A,0x585780CF,0x5EA7338A,0x0C8D7138,0x0A7DC27D,0x103ACA58,0x16CA791D,0xBFC073C8,0xB930C08D,0x22CBF041,0x243B4304];
+const PT3B = [3,7,10,11,15,19,30];
+
+function wrap64(x){ return BigInt.asUintN(64, BigInt(x)); }
+function muladd(a, s, c){ return wrap64(wrap64(a) * wrap64(s) + wrap64(c)); }
+
+function cr4key(seed, D, G){
+  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
+  const d = ((b3>>>6)&1) | (((b1>>>4)&1)<<1) | ((((b0^b2)>>>1)&1)<<2);
+  const inter = u32(seed ^ D[d]);
+  const g = (((inter>>>24)>>>4)&1) | (((b3>>>1)&1)<<1) | (((b1>>>6)&1)<<2);
+  return u32(inter ^ G[g]);
+}
+function ptkey(seed, rec){
+  const ii = rec.i, jj = rec.j, M = rec.X;
+  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
+  const ws = [b3, b2, b1, b0];
+  const y = ws[ii[0]] ^ ws[ii[1]];
+  const di = ((y>>>jj[2])&1) | (((ws[ii[3]]>>>jj[1])&1)<<1) | (((ws[ii[2]]>>>jj[0])&1)<<2);
+  const row = M[di];
+  const dVal = u32(row[0]*16777216 + row[1]*65536 + row[2]*256 + row[3]);
+  const inter = u32(seed ^ dVal);
+  const gbyte = (inter >>> (8*ii[5])) & 255;
+  const gi = ((gbyte>>>jj[5])&1) | (((y>>>jj[4])&1)<<1) | (((ws[ii[4]]>>>jj[3])&1)<<2);
+  const gr = M[gi];
+  const gVal = rec.k === "pt2"
+    ? u32(gr[1]*16777216 + gr[2]*65536 + gr[3]*256 + gr[0])
+    : u32(gr[3]*16777216 + gr[0]*65536 + gr[1]*256 + gr[2]);
+  return u32(inter ^ gVal);
+}
+function delphikey(seed, D, G){
+  const b0 = seed>>>24, b1 = (seed>>>16)&255, b2 = (seed>>>8)&255, b3 = seed&255;
+  const ws = [b3, b2, b1, b0];
+  const y = ws[1] ^ ws[0];
+  const di = ((ws[3]>>>6)&1) | (((ws[2]>>>3)&1)<<1) | (((y>>>3)&1)<<2);
+  const inter = u32(seed ^ D[di]);
+  const gb = (inter>>>8)&255;
+  const gi = ((ws[1]>>>3)&1) | (((y>>>7)&1)<<1) | (((gb>>>2)&1)<<2);
+  return u32(inter ^ G[gi]);
+}
+function pt3key(seed){
+  let r = 0;
+  for (let i = 0; i < 7; i++) if ((seed>>>PT3B[i])&1) r |= 1<<i;
+  return u32(seed ^ (seed & 0x40088C88) ^ PT3T[r]);
+}
+function espkey(seed){ return (4 * ((seed>>>3) ^ seed) ^ seed) & 0xFFFF; }
+function dmskey(hi, lo, K, a, c, a2, c2){
+  const i1 = muladd(a, hi, c);
+  const i2 = muladd(a2 === undefined ? a : a2, lo, c2 === undefined ? c : c2);
+  return Number((i1 ^ i2 ^ wrap64(K)) & 0xFFFFFFFFn);
+}
+function xorkey(seedHex, kHex){
+  const s = parseHex(seedHex), k = parseHex(kHex);
+  let o = "";
+  for (let i = 0; i < s.length; i += 2) {
+    o += (parseInt(s.substr(i,2),16) ^ parseInt(k.substr(i,2),16)).toString(16).toUpperCase().padStart(2,"0");
+  }
+  return o;
+}
+
+function skCompute(rec, seedHex){
+  if (!rec) throw new Error('Сначала выберите профиль ЭБУ');
+  const h = parseHex(seedHex);
+  if (h.length !== rec.n * 2) throw new Error('Для ' + rec.e + ' требуется seed ' + rec.n + ' байт; получено ' + (h.length/2));
+  if (rec.k === 'cr4') return hexU(cr4key(parseInt(h,16), rec.D, rec.G), 4);
+  if (rec.k === 'esp') return hexU(espkey(parseInt(h,16)), 2);
+  if (rec.k === 'pt' || rec.k === 'pt2') return hexU(ptkey(parseInt(h,16), rec), 4);
+  if (rec.k === 'delphi') return hexU(delphikey(parseInt(h,16), rec.D, rec.G), 4);
+  if (rec.k === 'pt3') return hexU(pt3key(parseInt(h,16)), 4);
+  if (rec.k === 'xor') return xorkey(h, rec.K);
+  if (h.length !== 16) throw new Error('Этот алгоритм ожидает seed 8 байт');
+  const hi = BigInt('0x' + h.slice(0,8)), lo = BigInt('0x' + h.slice(8,16));
+  if (rec.k === 'dms') return hexU(dmskey(hi, lo, rec.K, 1103515245n, 12345n), 4);
+  if (rec.k === 'refg') return hexU(dmskey(hi, lo, rec.K, 3040238857n, 2094854071n, 4126034881n, 3555108353n), 4);
+  if (rec.k === 'dmod') return hexU(dmskey(hi, lo, rec.K, BigInt(rec.a), BigInt(rec.c)), 4);
+  throw new Error('Неизвестный тип алгоритма: ' + rec.k);
+}
+
+
+
+function skFill(q){
+  const sel = $('#skEcu'); if (!sel) return;
+  const cur = sel.value;
+  const f = String(q || '').trim().toUpperCase();
+  sel.innerHTML = '';
+  SKDB.forEach((r, i) => {
+    const label = r.e + '  ур.' + r.l + '  ' + r.n + 'Б  ' + r.k;
+    if (f && !label.toUpperCase().includes(f)) return;
+    const o = document.createElement('option'); o.value = String(i); o.textContent = label; sel.appendChild(o);
+  });
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  else {
+    const v = [...sel.options].find(o => /CR4_NFZ\s+ур\.1\b/.test(o.textContent));
+    if (v) sel.value = v.value;
+  }
+  const rec = skRec();
+  const send = $('#skSend');
+  if (send) send.disabled = !(rec && rec.e === 'CR4_NFZ' && rec.l === 1 && rec.n === 4 && rec.k === 'cr4');
+}
+function skRec(){ const el = $('#skEcu'); return el && el.value !== '' ? SKDB[+el.value] : null; }
+function skShow(){
+  const o = $('#skOut'), rec = skRec();
+  try {
+    const seed = parseHex($('#skSeed').value);
+    const key = skCompute(rec, seed);
+    o.textContent = rec.e + ' / уровень ' + rec.l + ' (' + rec.k + ')\nseed ' + seed + '\nkey  ' + key + '\n\nПрофиль рассчитан локально. Совпадение с конкретным ECU ещё не подтверждено.';
+    return key;
+  } catch (e) { o.textContent = String(e.message || e); return null; }
+}
+let mbSecUnlocked = false;
+async function mbSendKey(){
+  const o = $('#skOut'), add = s => { o.textContent += s + '\n'; };
+  const rec = skRec();
+  if (!(rec && rec.e === 'CR4_NFZ' && rec.l === 1 && rec.n === 4 && rec.k === 'cr4')) {
+    o.textContent = 'Автоматическая отправка разрешена только для профиля CR4_NFZ, уровень 1, seed 4 байта.'; return;
+  }
+  if (!confirm('Запросить seed у блока 12 по KWP и отправить рассчитанный ключ CR4_NFZ, уровень 1?\nПродолжайте только если идентификация ECU подтверждает CR4_NFZ.')) return;
+  mbSecUnlocked = false;
+  o.textContent = 'CR4_NFZ / уровень 1\n';
+  if (!(await mbInit(add))) return;
+  let r = [];
+  try { r = await send('2701', 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
+  const raw = r.join('').replace(/\s/g, '').toUpperCase();
+  add('27 01 → ' + (r.join(' | ') || '(пусто)'));
+  const m = raw.match(/6701([0-9A-F]{8})/);
+  if (!m) { add('Нет положительного ответа 67 01 с seed 4 байта. Ключ не отправлялся.'); return; }
+  const seed = m[1]; $('#skSeed').value = seed;
+  let key;
+  try { key = skCompute(rec, seed); } catch (e) { add(e.message || e); return; }
+  add('seed ' + seed + '\nkey  ' + key);
+  if (!confirm('Проверить отправку ключа?\nECU: CR4_NFZ / L1\nSeed: ' + seed + '\nKey: ' + key + '\nОтправить 27 02?')) return;
+  let rr = [];
+  try { rr = await send('2702' + key, 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
+  const resp = rr.join('').replace(/\s/g, '').toUpperCase();
+  add('27 02 → ' + (rr.join(' | ') || '(пусто)'));
+  if (resp.includes('6702')) {
+    mbSecUnlocked = true;
+    add('SecurityAccess подтверждён. Сессия оставлена активной. Теперь нажмите «Прочитать коды форсунок» — повторная KWP-инициализация будет пропущена.');
+  } else if (/7F27(35|36|37)/.test(resp)) {
+    add('ECU отклонил ключ или действует ограничение попыток/задержка. Не повторяйте запрос вслепую.');
+  } else if (resp.includes('7F27')) add('ECU отклонил SecurityAccess. Не повторяйте запрос без проверки идентификатора и профиля.');
+  else add('Нет подтверждения 67 02. Доступ не считается открытым.');
+  // Не отправляем 82 здесь: это может завершить диагностическую связь до чтения данных.
+}
+
 async function mbSeed() {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Seed (27 01) ×3, ключ не отправляется\n';
   if (!(await mbInit(add))) return;
@@ -3071,7 +3541,8 @@ async function mbSeed() {
 }
 async function mbInj() {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Mercedes KWP2000, блок 12, только чтение\n'; injRes = [];
-  for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return; } }
+  if (mbSecUnlocked) { mbSecUnlocked = false; add('Используется уже открытая SecurityAccess-сессия CR4_NFZ.'); }
+  else { for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return; } } }
   for (let n = 0; n < 4; n++) {
     let r = []; try { r = await send('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; add('цил.' + (n + 1) + ' → ' + errText(e)); continue; }
     const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})'));
@@ -5550,6 +6021,11 @@ $('#injIn').oninput = e => { const v = e.target.value.trim(), r = injEncode(v); 
 $('#bInjWr').onclick = () => { const e = injEncode($('#injWr').value), c = +$('#injCyl').value; if (e.err) { $('#injOut').textContent = '✗ ' + e.err; return; } runAct(async () => { await mbInjWrite(c, e.hex); }, false, 'Mercedes KWP запись'); };
 $('#bInjRs').onclick = () => { const c = +$('#injCyl').value, old = injRes.find(r => r.cyl === c); if (!old) { $('#injOut').textContent = 'Нет бэкапа: сначала прочитайте коды'; return; } runAct(async () => { await mbInjWrite(c, old.hex); }, false, 'Mercedes KWP откат'); };
 $('#bInjSd').onclick = () => runAct(async () => { await mbSeed(); }, false, 'Mercedes seed');
+$('#skQ').oninput = () => skFill($('#skQ').value);
+skFill('CR4_NFZ');
+$('#skCalc').onclick = () => skShow();
+$('#skEcu').onchange = () => { skFill($('#skQ').value); $('#skOut').textContent = ''; };
+$('#skSend').onclick = () => runAct(async () => { await mbSendKey(); }, false, 'CR4 SecurityAccess');
 $('#bInjSave').onclick = () => { if (!injRes.length) return; shareText('injectors-' + (car.vin || 'novin') + '.txt', ['# Форсунки ' + new Date().toISOString() + ' ' + APP_VER, 'VIN ' + (car.vin || '-')].concat(injRes.map(r => 'цил.' + r.cyl + ' ' + (r.code || '?') + ' ' + r.hex)).join('\n') + '\n'); };
 $('#dsGo').onclick = () => runAct(async () => { await didScan(); }, false, 'DID scan');
 $('#dsStop').onclick = () => { stopScan = true; };
