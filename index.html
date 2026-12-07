@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v75</title>
+<title>OBDnoPRO 02v76</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -458,7 +458,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v75</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v76</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -570,6 +570,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 Зола масляная г=34.9
 Граница заполнения г=80
 Разность давлений DPF гПа=-5</textarea>
+  <div class="row"><button id="dsExport" type="button" class="sec">Экспорт накопленных DID (JSON)</button><button id="dsClear" type="button" class="sec">Очистить накопленные</button><span id="dsLearnCount" class="panel-note">Наблюдений: 0</span></div>
   <pre id="dsOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <div class="panel-note" data-i18n="stLegend"></div>
   <h2 data-i18n="blockTitle">Блок</h2>
@@ -598,7 +599,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="panel-note" data-i18n="serviceNote">Процедуры из ваших профилей, сгруппированные по назначению: сервисные сбросы, прокачка, тесты исполнительных механизмов, адаптации. Готовых процедур под конкретные машины в приложении нет: их добавляют вы по документации.</div>
   <div id="svcMenu"></div>
   <details id="expDet" style="margin-top:calc(18*var(--u))"><summary style="color:var(--danger);font-weight:600" data-i18n="exp">⚠ Экспериментально</summary>
-    <div class="warn" data-i18n="expWarn">Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Ключ доступа (27) приложение не вычисляет; готовый кадр отправить можно, защищённые блоки без верного ключа ответят отказом. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.</div>
+    <div class="warn" data-i18n="expWarn">Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Seed/Key (27) поддерживается ограниченно: автоматический сценарий только для CR4_NFZ Level 1; остальные профили доступны лишь в калькуляторе и требуют проверки ЭБУ/ПО. Неверный ключ может вызвать блокировку попыток. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.</div>
     <label style="display:block;margin:calc(8*var(--u)) 0"><input type="checkbox" id="expOn"> <span data-i18n="expAccept">Я понимаю риск, включить экспериментальные функции</span></label>
     <div id="expBox" style="display:none">
       <h2 data-i18n="writeTitle">Запись параметра (2E)</h2>
@@ -608,7 +609,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
       <div class="panel-note" data-i18n="writeNote">Длина нового значения должна совпадать с текущей. Откат: кнопка «↩ записать» у сохранённой копии.</div>
       <h2 data-i18n="chainTitle">Цепочка команд (UDS)</h2>
       <textarea id="chTxt" data-i18n="chainPh" placeholder="По команде в строке, hex. Например:&#10;1003&#10;3E00"></textarea>
-      <div class="row" style="margin-top:calc(6*var(--u))"><button id="chS1" class="sec">10 03</button><button id="chS2" class="sec">3E 00</button><button id="chS3" class="sec">27 01 (seed)</button></div>
+      <div class="row" style="margin-top:calc(6*var(--u))"><button id="chS1" class="sec">10 03</button><button id="chS2" class="sec">3E 00</button></div><div class="panel-note">SecurityAccess (27) запускается только через отдельный подтверждённый профиль; ручная отправка через цепочку заблокирована.</div>
       <div class="row"><button id="chGo" class="danger" data-i18n="chainGo">Выполнить цепочку</button></div>
       <h2 data-i18n="saveChain">Сохранить цепочку как процедуру</h2>
       <div class="row"><input id="spName" data-i18n="chainNamePh" placeholder="Название, напр. Сброс сервиса масла"><select id="spCat"><option value="service" data-i18n="catService">Сервисный сброс</option><option value="fuel" data-i18n="catFuel">Прокачка / топливо</option><option value="actuator" data-i18n="catActuator">Тест исполнительных</option><option value="adapt" data-i18n="catAdapt">Адаптации</option><option value="other" data-i18n="catOther">Прочее</option></select></div>
@@ -744,7 +745,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v75';
+const APP_VER = '02v76';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -754,7 +755,7 @@ document.getElementById('appVersion').textContent = APP_VER;
 const LANG_BASE = {
   noiseSum: 'Bus / power-supply codes (U10xx–U14xx): {n}', gwBtn: 'VAG gateway probe (read-only)', gwTask: 'Gateway probe', gwTitle: 'Gateway 710: component list search (22 04xx)', gwNeedCan11: 'Gateway probe needs CAN 11-bit. This car: {p}', gwNoResp: 'Gateway 710 did not answer 22 F197.', gwSummary: 'Done. Positive DIDs: {h}. Negative responses: {n}. Send this log.',
   modAbout: 'About module', modIdentTitle: 'Identification', modErrTitle: 'Errors', modClose: 'Close', modIdentBtn: 'Read identification', modNoIdent: 'Identification not read yet', modSys: 'System', modAddr: 'Address',
-  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing and authentication (29, 34–38, 3D) are blocked, the app does not compute the seed/key (27), a ready-made frame can be sent.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO ' + APP_VER + '. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
+  lang: 'en', rpmWarn: 'RPM warning zone, rpm', reportWwhNote: 'WWH-OBD: fault codes via UDS 19; modes 03/07/09/0A, freeze frame and readiness monitors are not available.', tabHelp: 'Help', helpTitle: 'Help', helpProtoText: 'Protocol support (ELM327 over BLE)\n• Standard OBD-II (modes 01, 02, 03, 04, 07, 09, 0A): CAN 11-bit and 29-bit (500 kbit/s), ISO 9141-2. Confirmed by logs: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: supported by the adapter, not verified in the app.\n• Module scan: CAN 11-bit (addresses 700–7FF) and CAN 29-bit (18DA<ECU>F1). Experimental K-Line/KWP scan (BMW-oriented addresses) when the link is ISO 9141 / KWP2000 — read-only, not K-Bus/I-Bus.\n• Module diagnostics (UDS over CAN): fault codes (19), identification and parameters (22), keep-alive (3E). Writing (2E) and risky commands need confirmation and a voltage check. Flashing services (29, 34–38, 3D) are blocked. Limited SecurityAccess (27) is implemented: automatic Seed/Key is enabled only for CR4_NFZ Level 1; other profiles are calculation-only and require ECU/software verification.\n• WWH-OBD (ISO 27145, e.g. newer Mercedes): live data via UDS 22 F4xx, codes via 19 42, detected automatically; not verified on a vehicle.\n• Not supported: K-Bus/I-Bus body modules, CAN FD, DoIP.\n• Use the Protocol probe (Settings tab) to collect module replies for analysis: send the log.', helpAbout: 'OBDnoPRO ' + APP_VER + '. Data is stored in this browser only; remote view connects devices directly.', uiScale: 'Interface scale', uiScaleAuto: 'Auto', scanNeedCan11: 'Module scan works on CAN only (11 and 29 bit). This vehicle: {p}', statusScanningKline: 'K-Line/KWP scan (experimental)… up to 2–3 min, do not close the page.', klineScanNote: 'K-Line scan finished: {n} module(s). Experimental — only units answering on diagnostic K-Line (not K-Bus/I-Bus).', klineScanEmpty: 'No modules answered on K-Line. Typical causes: adapter does not support KWP headers, ignition off, or modules sit on K-Bus/I-Bus (not reachable via ELM327).', modRead: 'Read codes', modUnknown: 'Module', modClean: 'no codes', modCodes: 'codes: {n}', modNoResp: 'no response', modMore: 'More', modSelect: 'Select', tilesMore: 'More parameters', guMode: 'Head unit mode', clrMoving: 'Allow clearing codes while moving (this device only)', guAuto: 'Auto', guOn: 'On', guOff: 'Off', hNoData: 'The module did not answer. Check that the ignition is on.', hCanErr: 'CAN bus error. Check the connector and ignition.', hUnable: 'Cannot reach the control unit. Turn the ignition on and try again.', hBusInit: 'K-Line connection failed. Wait a few seconds and try again.', hNoResp: 'The adapter did not answer ({c}).', probeBtn: 'Protocol probe (read-only)', probeTask: 'Protocol probe', probeNeedCan: 'Probe needs a CAN protocol. This vehicle: {p}', udsOtherSum: 'Other supported codes, no fault ({n})', statusKlineWait: 'Waiting for the ECU session to close ({s} s)…', batteryBlock: 'Battery voltage cannot be verified: operation blocked.', udsRawNote: 'raw UDS code (format depends on the ECU)', profTitle: 'Profile', profNamePh: 'Your name (shown to the other side)', profId: 'Your ID: {id}', trustTitle: 'Trusted devices', trustNone: 'No trusted devices yet.', rmAuth: 'Verifying identity…', rmBadProof: 'Identity check failed', rmAskConn: '"{n}" ({id}) wants to connect. Allow?', rmAskHost: 'Connect to "{n}" ({id})?', rmRemember: 'Trust "{n}" next time (no prompt)?', rmWithWho: 'Connected: {n} ({id})', rmNoCrypto: 'Profiles need a secure context (https)', rmDeclined: 'Connection declined', connect: 'Connect adapter', demo: 'Demo', stop: 'Stop', refresh: '↻ Refresh link', rmTurnPh: 'TURN (optional): turn:host:3478|user|password', rmTitle: 'Remote view',
   rmNote: 'Direct encrypted (WebRTC) connection between two browsers; a public PeerJS server is used only to set it up. The viewer sees live data and can read codes; clearing codes needs confirmation from the car owner.',
   rmHost: 'Share (I am in the car)', rmView: 'Watch (I am at the computer)', rmOff: 'Disconnect',
   rmCopy: 'Copy', rmShare: 'Send', rmGo: 'Continue',
@@ -825,7 +826,7 @@ const LANG_BASE = {
   example: 'Example', delete: 'Delete', addFromText: 'Add from text', prPh: 'Paste profile JSON',
   serviceMenu: 'Service Menu', serviceNote: 'Procedures from your profiles, grouped by purpose: service resets, bleed, actuator tests, adaptations. There are no built-in procedures for specific vehicles: you add them from documentation.',
   exp: '⚠ Experimental',
-  expWarn: 'Writing parameters and service procedures can damage a module or reset settings. Only with a charged battery or charger, ignition on, adapter plugged in. Before writing, the app reads and saves the current value. The app does not compute the seed/key (27); a ready-made frame can be sent, protected modules refuse a wrong key. Flashing (services 34–38, 3D, 29) is blocked. You are responsible for the consequences.',
+  expWarn: 'Writing parameters and service procedures can damage a module or reset settings. Only with a charged battery or charger, ignition on, adapter plugged in. Before writing, the app reads and saves the current value. Limited Seed/Key (27) support: automatic CR4_NFZ Level 1 only; other profiles are calculator-only and require ECU/software verification. A wrong key may trigger a lockout. Flashing (services 34–38, 3D, 29) is blocked. You are responsible for the consequences.',
   expAccept: 'I understand the risk, enable experimental functions',
   writeTitle: 'Parameter write (2E)', didPh: 'DID, e.g. 0600', valuePh: 'new value (hex)',
   extSession: 'extended session (10 03) before write', writeGo: 'Write (with copy and verify)',
@@ -861,7 +862,7 @@ const LANG_BASE = {
   noCopies: 'No copies yet.', copySaved: 'copy saved', notRead: 'not read',
   writeCancelled: 'Write cancelled', writeNoNeed: 'Value already set. No write needed.',
   writeVerified: '✔ written and verified', writeMismatch: '⚠ value mismatch, check module. Previous value in copies.',
-  securityRequired: 'Security access (seed/key) required: not implemented in app.',
+  securityRequired: 'Security access (seed/key) required. Automatic flow is limited to verified CR4_NFZ Level 1.',
   was: 'was', now: 'now', newVal: 'New', currentVal: 'Current', writePrompt: 'Type WRITE to proceed',
   chainPrompt: 'Type EXECUTE to run', chainStopped: 'Stopped: non-positive response.',
   invalidCmd: 'Invalid command: ', blockedFlash: 'Command {c} blocked: flashing via app is prohibited.',
@@ -974,7 +975,7 @@ const LANG_BASE = {
 const LANG_RU = {
   noiseSum: 'Ошибки шины и питания (U10xx–U14xx): {n}', gwBtn: 'Зонд шлюза VAG (только чтение)', gwTask: 'Зонд шлюза', gwTitle: 'Шлюз 710: поиск списка компонентов (22 04xx)', gwNeedCan11: 'Зонд шлюза нужен для CAN 11 бит. У этой машины: {p}', gwNoResp: 'Шлюз 710 не ответил на 22 F197.', gwSummary: 'Готово. Положительные DID: {h}. Отрицательных ответов: {n}. Пришлите этот лог.',
   modAbout: 'О блоке', modIdentTitle: 'Идентификация', modErrTitle: 'Ошибки', modClose: 'Закрыть', modIdentBtn: 'Считать идентификацию', modNoIdent: 'Идентификация ещё не считана', modSys: 'Система', modAddr: 'Адрес',
-  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка и авторизация (29, 34–38, 3D) заблокированы, ключ доступа (27) приложение не вычисляет, готовый кадр отправить можно.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO ' + APP_VER + '. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
+  lang: 'ru', rpmWarn: 'Красная зона оборотов, об/мин', reportWwhNote: 'WWH-OBD: ошибки читаются через UDS 19; режимы 03/07/09/0A, стоп-кадр и мониторы готовности недоступны.', tabHelp: 'Справка', helpTitle: 'Справка', helpProtoText: 'Поддержка протоколов (ELM327 по BLE)\n• Стандартный OBD-II (режимы 01, 02, 03, 04, 07, 09, 0A): CAN 11 бит и 29 бит (500 кбит/с), ISO 9141-2. Подтверждено логами: BMW E46, MINI, smart, VW Golf, Peugeot, Fiat 500.\n• ISO 14230 (KWP2000), J1850 PWM/VPW: поддерживаются адаптером, в приложении не проверялись.\n• Поиск блоков: CAN 11 бит (адреса 700–7FF) и CAN 29 бит (18DA<блок>F1). Экспериментальный скан K-Line/KWP (адреса в стиле BMW) при связи ISO 9141 / KWP2000 — только чтение, не K-Bus/I-Bus.\n• Диагностика блоков (UDS по CAN): ошибки (19), идентификация и параметры (22), поддержка связи (3E). Запись (2E) и опасные команды — только с подтверждением и проверкой напряжения. Прошивка (29, 34–38, 3D) заблокирована. SecurityAccess (27) реализован ограниченно: автоматический Seed/Key доступен только для CR4_NFZ Level 1; остальные профили — только калькулятор и требуют проверки точного ЭБУ/ПО.\n• WWH-OBD (ISO 27145, например новые Mercedes): данные через UDS 22 F4xx, коды через 19 42, определяется автоматически; на машине не проверено.\n• Не поддерживается: кузовные блоки на K-Bus/I-Bus, KWP/TP 2.0 по CAN (старые модули VAG), CAN FD, DoIP.\n• «Зонд протокола» (вкладка «Настройки») собирает ответы блока для анализа: пришлите лог.', helpAbout: 'OBDnoPRO ' + APP_VER + '. Данные хранятся только в браузере этого устройства; удалённый просмотр соединяет устройства напрямую.', uiScale: 'Масштаб интерфейса', uiScaleAuto: 'Авто', scanNeedCan11: 'Поиск блоков работает только на CAN (11 и 29 бит). У этой машины: {p}', statusScanningKline: 'Скан K-Line/KWP (эксперимент)… до 2–3 мин, страницу не закрывайте.', klineScanNote: 'Скан K-Line завершён: блоков {n}. Эксперимент — только блоки, отвечающие по диагностической K-Line (не K-Bus/I-Bus).', klineScanEmpty: 'Ни один блок не ответил по K-Line. Частые причины: адаптер не умеет заголовки KWP, выключено зажигание, или блоки сидят на K-Bus/I-Bus (через ELM327 недоступны).', modRead: 'Читать коды', modUnknown: 'Блок', modClean: 'ошибок нет', modCodes: 'ошибок: {n}', modNoResp: 'нет ответа', modMore: 'Ещё', modSelect: 'Выбрать', tilesMore: 'Ещё параметры', guMode: 'Режим ГУ', clrMoving: 'Разрешить стирание кодов в движении (только на этом устройстве)', guAuto: 'Авто', guOn: 'Вкл', guOff: 'Выкл', hNoData: 'Блок не ответил. Проверьте, что зажигание включено.', hCanErr: 'Ошибка шины CAN. Проверьте разъём и зажигание.', hUnable: 'Не удаётся связаться с блоком управления. Включите зажигание и повторите.', hBusInit: 'Не удалось установить связь по K-Line. Подождите несколько секунд и повторите.', hNoResp: 'Адаптер не ответил ({c}).', probeBtn: 'Зонд протокола (только чтение)', probeTask: 'Зонд протокола', probeNeedCan: 'Зонд нужен для CAN-протоколов. У этой машины: {p}', udsOtherSum: 'Прочие поддерживаемые коды без отказа ({n})', statusKlineWait: 'Ждём завершения сеанса блока ({s} с)…', batteryBlock: 'Напряжение не удалось проверить: операция заблокирована.', udsRawNote: 'сырой UDS-код (формат зависит от блока)', profTitle: 'Профиль', profNamePh: 'Ваше имя (видит вторая сторона)', profId: 'Ваш ID: {id}', trustTitle: 'Доверенные устройства', trustNone: 'Доверенных пока нет.', rmAuth: 'Проверка личности…', rmBadProof: 'Не удалось подтвердить личность', rmAskConn: '«{n}» ({id}) хочет подключиться. Разрешить?', rmAskHost: 'Подключиться к «{n}» ({id})?', rmRemember: 'Доверять «{n}» в дальнейшем (без вопроса)?', rmWithWho: 'Подключено: {n} ({id})', rmNoCrypto: 'Для профилей нужен защищённый контекст (https)', rmDeclined: 'Подключение отклонено', connect: 'Подключить адаптер', demo: 'Демо', stop: 'Остановить', refresh: '↻ Обновить связь', rmTurnPh: 'TURN (необязательно): turn:host:3478|логин|пароль',
   rmTitle: 'Удалённый просмотр',
   rmNote: 'Прямое шифрованное (WebRTC) соединение между браузерами; публичный сервер PeerJS нужен только для установки связи. Наблюдатель видит параметры и читает коды; стирание кодов — только с подтверждения владельца.',
   rmHost: 'Раздать (я в машине)', rmView: 'Наблюдать (я за компьютером)', rmOff: 'Отключить',
@@ -1046,7 +1047,7 @@ const LANG_RU = {
   example: 'Пример', delete: 'Удалить', addFromText: 'Добавить из текста', prPh: 'Вставьте JSON профиля',
   serviceMenu: 'Сервисное меню', serviceNote: 'Процедуры из ваших профилей, сгруппированные по назначению: сервисные сбросы, прокачка, тесты исполнительных механизмов, адаптации. Готовых процедур под конкретные машины в приложении нет: их добавляют вы по документации.',
   exp: '⚠ Экспериментально',
-  expWarn: 'Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Ключ доступа (27) приложение не вычисляет; готовый кадр отправить можно, защищённые блоки без верного ключа ответят отказом. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.',
+  expWarn: 'Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Seed/Key (27) поддерживается ограниченно: автоматический сценарий только для CR4_NFZ Level 1; остальные профили доступны лишь в калькуляторе и требуют проверки ЭБУ/ПО. Неверный ключ может вызвать блокировку попыток. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.',
   expAccept: 'Я понимаю риск, включить экспериментальные функции',
   writeTitle: 'Запись параметра (2E)', didPh: 'DID, напр. 0600', valuePh: 'новое значение (hex)',
   extSession: 'расширенная сессия (10 03) перед записью', writeGo: 'Записать (с копией и проверкой)',
@@ -1082,7 +1083,7 @@ const LANG_RU = {
   noCopies: 'Копий пока нет.', copySaved: 'копия сохранена', notRead: 'не прочитано',
   writeCancelled: 'Запись отменена', writeNoNeed: 'Значение уже такое. Запись не нужна.',
   writeVerified: '✔ записано и проверено', writeMismatch: '⚠ значение не совпало, проверьте блок. Прежнее значение в копиях.',
-  securityRequired: 'Требуется доступ seed/key: не реализовано в приложении.',
+  securityRequired: 'Требуется доступ Seed/Key. Автоматический сценарий ограничен CR4_NFZ Level 1; для остальных профилей автоматическая отправка не реализована.',
   was: 'было', now: 'стало', newVal: 'Новое', currentVal: 'Текущее', writePrompt: 'Введите WRITE для продолжения',
   chainPrompt: 'Введите EXECUTE для запуска', chainStopped: 'Остановлено: отрицательный ответ.',
   invalidCmd: 'Неверная команда: ', blockedFlash: 'Команда {c} заблокирована: прошивка через приложение запрещена.',
@@ -1265,7 +1266,7 @@ const LANG_DE = {
   example: 'Beispiel', delete: 'Löschen', addFromText: 'Aus Text hinzufügen', prPh: 'Profil-JSON einfügen',
   serviceMenu: 'Service-Menü', serviceNote: 'Prozeduren aus Ihren Profilen, gruppiert nach Zweck: Service-Resets, Entlüften, Stellgliedtests, Adaptionen. Es gibt keine eingebauten Prozeduren für bestimmte Fahrzeuge: Sie fügen sie aus der Dokumentation hinzu.',
   exp: '⚠ Experimentell',
-  expWarn: 'Parameter schreiben und Service-Prozeduren können ein Modul beschädigen oder Einstellungen zurücksetzen. Nur mit geladener Batterie oder Ladegerät, Zündung an, Adapter nicht abziehen. Vor dem Schreiben liest und speichert die App den aktuellen Wert. Den Seed/Key (27) berechnet die App nicht; ein fertiges Frame kann gesendet werden, geschützte Module lehnen falsche Schlüssel ab. Flashen (Dienste 34–38, 3D, 29) ist blockiert. Sie tragen die Verantwortung.',
+  expWarn: 'Parameter schreiben und Service-Prozeduren können ein Modul beschädigen oder Einstellungen zurücksetzen. Nur mit geladener Batterie oder Ladegerät, Zündung an, Adapter nicht abziehen. Vor dem Schreiben liest und speichert die App den aktuellen Wert. Seed/Key (27) wird eingeschränkt unterstützt: automatischer Ablauf nur für CR4_NFZ Level 1; andere Profile sind nur im Rechner verfügbar und müssen für das genaue Steuergerät/die Software geprüft werden. Ein falscher Schlüssel kann eine Sperrzeit auslösen. Flashen (Dienste 34–38, 3D, 29) ist blockiert. Sie tragen die Verantwortung.',
   expAccept: 'Ich verstehe das Risiko, experimentelle Funktionen aktivieren',
   writeTitle: 'Parameter schreiben (2E)', didPh: 'DID, z. B. 0600', valuePh: 'neuer Wert (hex)',
   extSession: 'erweiterte Sitzung (10 03) vor dem Schreiben', writeGo: 'Schreiben (mit Kopie und Prüfung)',
@@ -1301,7 +1302,7 @@ const LANG_DE = {
   noCopies: 'Noch keine Kopien.', copySaved: 'Kopie gespeichert', notRead: 'nicht gelesen',
   writeCancelled: 'Schreiben abgebrochen', writeNoNeed: 'Wert bereits gesetzt. Kein Schreiben nötig.',
   writeVerified: '✔ geschrieben und geprüft', writeMismatch: '⚠ Wert weicht ab, Modul prüfen. Vorheriger Wert in Kopien.',
-  securityRequired: 'Seed/Key-Zugang erforderlich: in der App nicht implementiert.',
+  securityRequired: 'Seed/Key-Zugang erforderlich. Der automatische Ablauf ist auf CR4_NFZ Level 1 begrenzt; andere Profile werden nicht automatisch gesendet.',
   was: 'war', now: 'jetzt', newVal: 'Neu', currentVal: 'Aktuell', writePrompt: 'WRITE eingeben zum Fortfahren',
   chainPrompt: 'EXECUTE eingeben zum Starten', chainStopped: 'Gestoppt: negative Antwort.',
   invalidCmd: 'Ungültiger Befehl: ', blockedFlash: 'Befehl {c} blockiert: Flashen über die App ist verboten.',
@@ -1708,6 +1709,19 @@ function onData(e) {
 // v64 CORE: ELM327 is a single-command transport. Never allow overlapping
 // writes/response waiters; invalidate queued work whenever the GATT session changes.
 let txQueue = Promise.resolve(), txEpoch = 0, txTicket = 0;
+// Narrow command scopes: allow only the app's explicit SecurityAccess and
+// known KWP injector-read requests while READ-ONLY remains enabled.
+let securityAccessScope = 0, kwpReadScope = 0;
+async function securitySend(cmd, to = 5000) {
+  securityAccessScope++;
+  try { return await send(cmd, to); }
+  finally { securityAccessScope--; }
+}
+async function kwpReadSend(cmd, to = 5000) {
+  kwpReadScope++;
+  try { return await send(cmd, to); }
+  finally { kwpReadScope--; }
+}
 function invalidateTransport(reason) {
   txEpoch++;
   buf = '';
@@ -1785,6 +1799,31 @@ async function send(cmd, to = 5000) {
     log('safety: blocked service ' + hc);
     if (!demo) auditAdd(Object.assign(rec, {blocked: 1, res: 'BLOCKED'}));
     throw new Error('obd:blocked service ' + hc.slice(0, 2));
+  }
+  // Service 27 is not generally exposed. Only the dedicated, confirmed CR4_NFZ
+  // flow may send 27 01 or a 4-byte 27 02 key. This narrow path is permitted
+  // in READ-ONLY because it unlocks the explicitly requested diagnostic read;
+  // writes/routines remain subject to their own gates.
+  if (cls === 'security') {
+    if (!securityAccessScope || !(hc === '2701' || /^2702[0-9A-F]{8}$/.test(hc))) {
+      log('safety: SecurityAccess outside validated flow blocked: ' + hc);
+      throw new Error('obd:SecurityAccess is restricted to the validated CR4_NFZ flow');
+    }
+    if (!expOn()) throw new Error('obd:enable experimental functions for SecurityAccess');
+    let sr, se;
+    try { sr = await sendRaw(cmd, to); } catch (e) { se = e; }
+    if (!demo) auditAdd(Object.assign(rec, {res: se ? 'ERR ' + errText(se) : (sr || []).join(' ').slice(0, 100), security: 1}));
+    if (se) throw se;
+    return sr;
+  }
+  // Known KWP local-identifier reads only: 30 40..43 01. The service number
+  // is otherwise treated as experimental (including 30 4N 08 writes).
+  if (kwpReadScope && (/^304[0-3]01$/.test(hc) || hc === '82')) {
+    let kr, ke;
+    try { kr = await sendRaw(cmd, to); } catch (e) { ke = e; }
+    if (!demo) auditAdd(Object.assign(rec, {res: ke ? 'ERR ' + errText(ke) : (kr || []).join(' ').slice(0, 100), scopedRead: 1}));
+    if (ke) throw ke;
+    return kr;
   }
   // Experimental services require explicit opt-in regardless of the caller.
   if (cls === 'exp' && !expOn()) {
@@ -2288,7 +2327,7 @@ async function clearAllMods() {
         await udsSetup(m);
         const cr = await clearAny(m), r = cr.r;
         if (cr.ok) { res = (r.pos ? 'OK' : t('nrc_78')) + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : ''); if (!r.pos) await sleep(2500); a = await countCodes(m); if (a >= 0) setModStat(m.req, a); }
-        else res = r.nrc ? r.text + ' (NRC ' + r.nrc + ')' : r.text;
+        else res = cr.pending ? r.text + ' — результат не подтверждён; проверка не выполнялась' : r.nrc ? r.text + ' (NRC ' + r.nrc + ')' : r.text;
       } catch (e) { if (fatalErr(e)) throw e; res = errText(e); }
       lines.push(nm(m) + ' [' + m.req + ']: ' + (b >= 0 ? b : '?') + ' → ' + (a >= 0 ? a : '?') + ' · ' + res);
     }
@@ -2308,7 +2347,8 @@ async function clearUdsLeftAuto() {
     try {
       b = await countCodes(m); await udsSetup(m);
       const r = await ud('14FFFFFF', 10000);
-      if (r.pos || r.pend) { res = r.pos ? 'OK' : t('nrc_78'); if (!r.pos) await sleep(2500); a = await countCodes(m); }
+      if (r.pos) { res = 'OK'; a = await countCodes(m); }
+      else if (r.pend) res = t('nrc_78') + ' — результат не подтверждён; повторная проверка не выполнялась';
       else res = r.nrc ? r.text + ' (NRC ' + r.nrc + ')' : r.text;
     } catch (e) { if (fatalErr(e)) throw e; res = errText(e); }
     lines.push(m.req + ': ' + (b >= 0 ? b : '?') + ' → ' + (a >= 0 ? a : '?') + ' · ' + res);
@@ -2442,10 +2482,15 @@ function modDialog(m, idx, title) {
     if (!(await holdConfirm(t('clearModulePrompt', {m: title, r: m.req}) + (isAirMod(m) ? '\n\n' + t('airClearWarn') : '')))) return;
     runAct(async () => {
       outSel = '#mde' + idx;
-      let msg = '';
-      try { if (!(await clearGate())) { msg = t('batteryBlock'); throw new Error('gate'); } await udsSetup(m); const cr = await clearAny(m); msg = t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : ''); if (cr.ok && !cr.r.pos) await sleep(2500); }
-      catch (e) { if (fatalErr(e)) throw e; if (e.message !== 'gate') msg = errText(e); }
-      await udsDTC(m, '0C');
+      let msg = '', clearPending = false;
+      try {
+        if (!(await clearGate())) { msg = t('batteryBlock'); throw new Error('gate'); }
+        await udsSetup(m);
+        const cr = await clearAny(m); clearPending = !!cr.pending;
+        msg = t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '');
+        if (clearPending) msg += ' — предыдущая команда не завершена; результат не подтверждён, новых запросов к ЭБУ не отправляю';
+      } catch (e) { if (fatalErr(e)) throw e; if (e.message !== 'gate') msg = errText(e); }
+      if (!clearPending) await udsDTC(m, '0C');
       const o = $(outSel); if (o) o.insertBefore(document.createTextNode(msg + '\n'), o.firstChild);
     }, true, t('clearBlockDtc') + ' ' + m.req);
   };
@@ -2885,28 +2930,39 @@ const isAirMod = m => /air.?bag|^air$|\bsrs\b|crash|restraint|подуш/i.test(
 // Единое стирание: UDS 14 FFFFFF; если блок не UDS (NRC 11/12/13) или нужна сессия (7F/80) — KWP 14 FF 00 (Mercedes и др.)
 const kwpClr = new Set(); // v61: modules that answered only to KWP 14 FF 00 (skip the UDS 14 FF FF FF that gives NO DATA)
 async function clearAny(m) {
-  // v72: сперва расширенная сессия — часть блоков без неё отвечает 22 (conditionsNotCorrect) вместо честного 7F/80
-  await ud('1003', 3000).catch(() => {});
+  // NRC 0x78 is not success. If the ECU has not sent a final positive reply,
+  // do not switch services, retry a clear, or query the ECU again in this flow.
+  const result = (r, kind) => ({ok: !!r.pos, pending: !!r.pend, r, kind});
+  const session = await ud('1003', 3000).catch(() => null);
+  if (session && session.pend) return result(session, 'session');
   const kwpTry = async () => {
     const k = await ud('14FF00', 10000);
     log('KWP ' + m.req + ' clear 14 FF 00: ' + (k.raw && k.raw.length ? k.raw.join(' | ') : 'no answer'));
-    if (k.pos || k.pend) kwpClr.add(m.req);
-    return {ok: k.pos || k.pend, r: k, kind: 'KWP'};
+    if (k.pos) kwpClr.add(m.req);
+    return result(k, 'KWP');
   };
   if (kwpClr.has(m.req)) return await kwpTry();
   let r = await ud('14FFFFFF', 10000);
-  if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'};
-  if (/^DA/.test(m.req)) return {ok: false, r};
-  // v62: блок двигателя отвечает 7F 14 11, а режим 04 работает (Crafter 2E, лог Launch: 7F 04 78 → 44)
+  if (r.pos || r.pend) return result(r, 'UDS');
+  if (/^DA/.test(m.req)) return result(r, 'UDS');
+  // v62: some engine ECUs expose clearing only through OBD Mode 04.
   if (/^7E[0-7]$/.test(m.req) && (r.nrc === '11' || !r.h)) {
     const k = await ud('04', 10000);
     log('OBD ' + m.req + ' clear 04: ' + (k.raw && k.raw.length ? k.raw.join(' | ') : 'no answer'));
-    if (k.pos || k.pend) return {ok: true, r: k, kind: 'OBD 04'};
+    if (k.pos || k.pend) return result(k, 'OBD 04');
   }
-  if (['7F', '80'].includes(r.nrc)) { await kwpSession(m); r = await ud('14FFFFFF', 10000); if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'}; }
-  if (r.nrc === '22') { await sleep(1500); r = await ud('14FFFFFF', 10000); if (r.pos || r.pend) return {ok: true, r, kind: 'UDS'}; } // v72: «условия не те» часто означает «попробуй ещё раз» — одна повторная попытка
+  if (['7F', '80'].includes(r.nrc)) {
+    await kwpSession(m);
+    r = await ud('14FFFFFF', 10000);
+    if (r.pos || r.pend) return result(r, 'UDS');
+  }
+  if (r.nrc === '22') {
+    await sleep(1500);
+    r = await ud('14FFFFFF', 10000);
+    if (r.pos || r.pend) return result(r, 'UDS');
+  }
   if (!r.h || ['11', '12', '13', '7F', '80'].includes(r.nrc)) return await kwpTry();
-  return {ok: false, r};
+  return result(r, 'UDS');
 }
 // v62: топливный насос VW Crafter 2E. Подтверждено логом Launch на одном блоке (CKTB, EV_ECM20TDI01103L997403J):
 // 31 01 030D 04 → (7F 31 78) → 71 01 030D; статус DID 0102: 00 нет, C0 работает; стоп 31 02 030D → 71 02. ~41 с. Назначение байта 04 не расшифровано.
@@ -3053,8 +3109,8 @@ async function mbInit(add) {
   for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return false; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return false; } }
   return true;
 }
-async function mbInjRd(n) { let r = []; try { r = await send('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; return null; } const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})')); return m ? m[2].match(/../g).join(' ') : null; }
-// v71: ЭКСПЕРИМЕНТ — запись кода форсунки 30 4N 08: бэкап (в памяти и localStorage), подтверждение, обязательное чтение после записи. SecurityAccess (27) не реализован: если ЭБУ потребует, придёт 7F 30 33.
+async function mbInjRd(n) { let r = []; try { r = await kwpReadSend('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; return null; } const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})')); return m ? m[2].match(/../g).join(' ') : null; }
+// v71: ЭКСПЕРИМЕНТ — запись кода форсунки 30 4N 08: бэкап (в памяти и localStorage), подтверждение, обязательное чтение после записи. SecurityAccess (27) реализован ограниченно; для записи требуется отдельный подтверждённый доступ и все штатные защитные проверки.
 async function mbInjWrite(cyl, hex) {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; };
   const old = injRes.find(r => r.cyl === cyl);
@@ -3062,13 +3118,14 @@ async function mbInjWrite(cyl, hex) {
   try { localStorage.setItem('injBackup', JSON.stringify({t: Date.now(), vin: car.vin || '', res: injRes})); } catch (e) {}
   if (!confirm('Записать в цилиндр ' + cyl + ' байты ' + hex + '?\nСейчас там: ' + (old.code || '?') + ' (' + old.hex + ').\nЭто меняет настройки подачи в ЭБУ. Бэкап сохранён.')) return;
   add('— запись цил.' + cyl + ': ' + old.hex + ' → ' + hex);
-  if (!(await mbInit(add))) return;
+  if (mbSecUnlocked) { mbSecUnlocked = false; add('Используется уже открытая SecurityAccess-сессия CR4_NFZ; повторная инициализация пропущена.'); }
+  else if (!(await mbInit(add))) return;
   let r = []; try { r = await send('304' + (cyl - 1) + '08' + hex.replace(/ /g, ''), 8000); } catch (e) { if (fatalErr(e)) throw e; add('запись → ' + errText(e)); return; }
   add('запись → ' + (r.join(' | ') || '(пусто)'));
-  if (/7F ?30 ?33/.test(r.join(' ').toUpperCase())) add('ЭБУ требует SecurityAccess (27): алгоритм ещё не найден');
+  if (/7F ?30 ?33/.test(r.join(' ').toUpperCase())) add('ЭБУ требует SecurityAccess (27): сначала подтвердите точный профиль и уровень доступа');
   const back = await mbInjRd(cyl - 1);
   add('чтение после записи: ' + (back || 'нет ответа') + (back === hex ? '  ✓ совпало' : '  ✗ НЕ совпало' + (back === old.hex ? ' (осталось прежнее значение)' : '')));
-  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+  try { await kwpReadSend('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
 }
 
 // SecurityAccess calculation core. Imported profile data is reference material, not proof of ECU compatibility.
@@ -3509,7 +3566,7 @@ async function mbSendKey(){
   o.textContent = 'CR4_NFZ / уровень 1\n';
   if (!(await mbInit(add))) return;
   let r = [];
-  try { r = await send('2701', 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
+  try { r = await securitySend('2701', 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
   const raw = r.join('').replace(/\s/g, '').toUpperCase();
   add('27 01 → ' + (r.join(' | ') || '(пусто)'));
   const m = raw.match(/6701([0-9A-F]{8})/);
@@ -3520,7 +3577,7 @@ async function mbSendKey(){
   add('seed ' + seed + '\nkey  ' + key);
   if (!confirm('Проверить отправку ключа?\nECU: CR4_NFZ / L1\nSeed: ' + seed + '\nKey: ' + key + '\nОтправить 27 02?')) return;
   let rr = [];
-  try { rr = await send('2702' + key, 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
+  try { rr = await securitySend('2702' + key, 5000); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); return; }
   const resp = rr.join('').replace(/\s/g, '').toUpperCase();
   add('27 02 → ' + (rr.join(' | ') || '(пусто)'));
   if (resp.includes('6702')) {
@@ -3535,22 +3592,23 @@ async function mbSendKey(){
 
 async function mbSeed() {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Seed (27 01) ×3, ключ не отправляется\n';
+  mbSecUnlocked = false;
   if (!(await mbInit(add))) return;
-  for (let i = 0; i < 3; i++) { try { const r = await send('2701', 5000); add('27 01 → ' + (r.join(' | ') || '(пусто)')); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); } await sleep(500); }
-  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+  for (let i = 0; i < 3; i++) { try { const r = await securitySend('2701', 5000); add('27 01 → ' + (r.join(' | ') || '(пусто)')); } catch (e) { if (fatalErr(e)) throw e; add(errText(e)); } await sleep(500); }
+  try { await kwpReadSend('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
 }
 async function mbInj() {
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; }; o.textContent = 'Mercedes KWP2000, блок 12, только чтение\n'; injRes = [];
   if (mbSecUnlocked) { mbSecUnlocked = false; add('Используется уже открытая SecurityAccess-сессия CR4_NFZ.'); }
   else { for (const c of ['ATSP5', 'ATH1', 'ATSH8112F3', 'ATST64', 'ATFI']) { try { const r = await send(c, 12000); add(c + ' → ' + (r.join(' ') || '(пусто)')); if (c === 'ATFI' && /UNABLE|ERROR|NO DATA/.test(r.join(' '))) { add('Блок не ответил на быструю инициализацию'); return; } } catch (e) { if (fatalErr(e)) throw e; add(c + ' → ' + errText(e)); return; } } }
   for (let n = 0; n < 4; n++) {
-    let r = []; try { r = await send('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; add('цил.' + (n + 1) + ' → ' + errText(e)); continue; }
+    let r = []; try { r = await kwpReadSend('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; add('цил.' + (n + 1) + ' → ' + errText(e)); continue; }
     const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})'));
     if (!m) { add('цил.' + (n + 1) + ': нет ответа (' + (r.join(' | ') || 'пусто') + ')'); continue; }
     const b = m[2].match(/../g).map(x => parseInt(x, 16)), code = injDecode(b), hx = b.map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(' ');
     injRes.push({cyl: n + 1, code, hex: hx}); add('цил.' + (n + 1) + ': ' + (code || '? структура нарушена') + '  (' + hx + ')');
   }
-  try { await send('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
+  try { await kwpReadSend('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
   add(injRes.length ? 'Готово. «Сохранить бэкап» запишет коды в файл.' : 'Коды не прочитаны.');
 }
 // v70: BMW CAN (тестер 6F1, ATCEA = адрес блока, ответ 6xx F1 PCI данные). Только чтение: 1A 80, 18 02 FF FF.
@@ -3620,9 +3678,44 @@ function didMatch(by, refs) {
   return hits.slice(0, 10);
 }
 
+function didLearnRows() {
+  try {
+    const v2 = JSON.parse(localStorage.getItem('didLearnV2') || 'null');
+    if (Array.isArray(v2)) return v2;
+    const v1 = JSON.parse(localStorage.getItem('didLearnV1') || '[]');
+    const migrated = Array.isArray(v1) ? v1.map(x => ({
+      key: [x.vin || '', x.req || '', x.resp || '', x.proto || '', x.did || '', x.hex || ''].join('|'),
+      firstTs: x.ts || Date.now(), lastTs: x.ts || Date.now(), count: 1,
+      vin: x.vin || '', req: x.req || '', resp: x.resp || '', module: x.req || '',
+      protocol: x.proto || '', did: x.did || '', hex: x.hex || '', ecuInfo: [], refs: x.refs || []
+    })) : [];
+    localStorage.setItem('didLearnV2', JSON.stringify(migrated.slice(-1200)));
+    return migrated.slice(-1200);
+  } catch (e) { return []; }
+}
+function didLearnUI() {
+  const el = $('#dsLearnCount'); if (!el) return;
+  const rows = didLearnRows();
+  const sightings = rows.reduce((n, x) => n + (x.count || 1), 0);
+  el.textContent = 'DID: ' + rows.length + ' уникальных · ' + sightings + ' наблюдений';
+}
+function didLearnExport() {
+  const rows = didLearnRows();
+  if (!rows.length) { alert('Нет накопленных DID-наблюдений.'); return; }
+  shareText('OBDnoPRO-DID-evidence.json', JSON.stringify({format:'OBDnoPRO-DID-evidence-v2', exportedAt:new Date().toISOString(), records:rows}, null, 2));
+}
+function didLearnClear() {
+  if (!confirm('Удалить все накопленные DID-наблюдения на этом устройстве?')) return;
+  try { localStorage.removeItem('didLearnV2'); localStorage.removeItem('didLearnV1'); } catch (e) {}
+  didLearnUI();
+}
+
 async function didScan() { // перебор 22 xxxx у блока, сравнение с эталонными значениями (только чтение)
   const req = ($('#dsReq').value || '7E0').trim().toUpperCase(), resp = ($('#dsResp').value || '7E8').trim().toUpperCase();
   const a = parseInt($('#dsFrom').value, 16), b = parseInt($('#dsTo').value, 16), o = $('#dsOut');
+  if (!/^(?:[0-9A-F]{2}|[0-9A-F]{3}|DA[0-9A-F]{2}F1)$/.test(req) || !/^(?:[0-9A-F]{2}|[0-9A-F]{3}|18DAF1[0-9A-F]{2})$/.test(resp)) {
+    o.textContent = 'Неверный формат адреса: CAN 11 — 3 hex, CAN 29 — DAxxF1 / 18DAF1xx, K-Line — 2 hex.'; return;
+  }
   if (!(a >= 0 && b >= a && b - a < 0x2000)) { o.textContent = 'Диапазон не больше 8192 DID за раз'; return; }
   const refs = ($('#dsRef').value || '').split('\n').map(x => { const i = x.lastIndexOf('='); return i < 0 ? null : {n: x.slice(0, i).trim(), v: parseFloat(x.slice(i + 1).replace(',', '.'))}; }).filter(x => x && isFinite(x.v));
   refs.forEach(r => { r.strong = !Number.isInteger(r.v) || Math.abs(r.v) >= 40; });
@@ -3636,9 +3729,17 @@ async function didScan() { // перебор 22 xxxx у блока, сравне
     // Keep bounded raw observations so later sessions can compare stability;
     // this is evidence collection, not an assertion that the DID is decoded.
     try {
-      const key = 'didLearnV1', db = JSON.parse(localStorage.getItem(key) || '[]');
-      const item = {ts: Date.now(), vin: car.vin || '', req, did, hex: rawDid, refs: refs.map(x => ({n:x.n,v:x.v}))};
-      db.push(item); localStorage.setItem(key, JSON.stringify(db.slice(-1200)));
+      const key = 'didLearnV2', now = Date.now();
+      const db = didLearnRows();
+      const ident = [car.vin || '', req, resp, protoName || '', did, rawDid].join('|');
+      const old = db.find(x => x.key === ident);
+      if (old) { old.count = (old.count || 1) + 1; old.lastTs = now; }
+      else db.push({key: ident, firstTs: now, lastTs: now, count: 1, vin: car.vin || '', req, resp,
+        module: MODN[req] || req, protocol: protoName || '', did, hex: rawDid,
+        ecuInfo: ((foundMods.find(x => x.req === req) || {}).info || []).slice(0, 8),
+        refs: refs.map(x => ({n:x.n,v:x.v}))});
+      localStorage.setItem(key, JSON.stringify(db.slice(-1200)));
+      didLearnUI();
     } catch (e) { log('DID learn store: ' + errText(e)); }
     o.textContent += did + ' = ' + rawDid.slice(0, 32) + (hit.length ? '  ← кандидат: ' + hit.map(h => h.s).join('; ') : '') + '\n';
   }
@@ -3665,8 +3766,19 @@ async function udsSetup(m) {
   }
   const cmds = ['ATH0', 'ATSH' + m.req, 'ATCRA' + m.resp, 'ATST64'];
   // v41: ELM шлёт Flow Control на (ID ответа − 8): для 7E8→7E0 верно, для VAG (77A→710 и т.п.) — нет, поэтому многокадровые ответы обрывались на первом кадре
-  if (/^[0-9A-F]{3}$/.test(m.req)) cmds.push('ATFCSH' + m.req, 'ATFCSD300000', 'ATFCSM1');
   for (const c of cmds) await send(c, 3000);
+  if (/^[0-9A-F]{3}$/.test(m.req)) {
+    for (const c of ['ATFCSH' + m.req, 'ATFCSD300000', 'ATFCSM1']) await send(c, 3000);
+  } else if (/^DA[0-9A-F]{2}F1$/.test(m.req)) {
+    // 29-bit FC header must be the full 8-hex-digit CAN ID (18DAxxF1).
+    // Keep automatic FC enabled unless both custom header/data are accepted.
+    await send('ATFCSM0', 3000);
+    const fh = await send('ATFCSH18' + m.req, 3000);
+    const fd = await send('ATFCSD300000', 3000);
+    const ok = x => x && !/[?]|ERROR/i.test(x.join(' '));
+    if (ok(fh) && ok(fd)) await send('ATFCSM1', 3000);
+    else { await send('ATFCSM0', 3000); log('29-bit custom Flow Control unsupported; retained ELM automatic FC.'); }
+  }
 }
 async function udsDTC(m, mask) {
   const o = $(outSel); o.textContent = t('statusReading');
@@ -4631,7 +4743,8 @@ function cmdClass(hc) {
   const svc = hc.slice(0, 2);
   if (BLOCKED_SVC.includes(svc)) return 'block';
   if (svc === '10') return SAFE_SESS.includes(hc.slice(2, 4)) ? 'other' : 'exp';
-  if (['11', '28', '2F', '31', '2E', '27', '85', '30', '32', '3B', '3C', '2C', '83', '86', '87', '08'].includes(svc)) return 'exp'; // v68: KWP IO/запись/память и OBD mode 08 раньше шли как 'other' мимо read-only
+  if (svc === '27') return 'security';
+  if (['11', '28', '2F', '31', '2E', '85', '30', '32', '3B', '3C', '2C', '83', '86', '87', '08'].includes(svc)) return 'exp'; // v68: KWP IO/запись/память и OBD mode 08 раньше шли как 'other' мимо read-only
   if (svc === '14' || svc === '04') return 'clear';
   return 'other';
 }
@@ -4972,7 +5085,10 @@ function initBlocks() {
       if (!(await clearGate())) return;
       const b = await countCodes(m); await udsSetup(m);
       const cr = await clearAny(m);
-      if (cr.ok && !cr.r.pos) await sleep(2500); // v70: ответ был 7F xx 78 (занято) — даём блоку время и перечитываем, как на BMW 1er (блок 60/72 в логе)
+      if (cr.pending) {
+        bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + ' — предыдущая команда не завершена; результат не подтверждён, повторный опрос не выполнялся · до: ' + (b >= 0 ? b : '?'));
+        return;
+      }
       const a = await countCodes(m);
       bmOut((MODN[m.req] || m.req) + ': ' + t('clearingCodes') + cr.r.text + (cr.kind === 'KWP' ? ' (KWP)' : cr.kind === 'OBD 04' ? ' (04)' : '') + ' · ' + (b >= 0 ? b : '?') + ' → ' + (a >= 0 ? a : '?'));
     }, false, t('clearBlockDtc') + ' ' + m.req);
@@ -4999,7 +5115,7 @@ function initBlocks() {
   $('#wGo').onclick = () => { if (roGuard()) return; const m = bmMod(); if (m) writeDid(m, $('#wDid').value, $('#wVal').value); };
   $('#chS1').onclick = () => { $('#chTxt').value = '1003'; };
   $('#chS2').onclick = () => { $('#chTxt').value = '3E00'; };
-  $('#chS3').onclick = () => { $('#chTxt').value = '1003\n2701'; };
+  
   $('#chGo').onclick = () => {
     const m = bmMod(); if (!m) return;
     const st = $('#chTxt').value.split('\n').map(hexNorm).filter(Boolean);
@@ -6028,6 +6144,9 @@ $('#skEcu').onchange = () => { skFill($('#skQ').value); $('#skOut').textContent 
 $('#skSend').onclick = () => runAct(async () => { await mbSendKey(); }, false, 'CR4 SecurityAccess');
 $('#bInjSave').onclick = () => { if (!injRes.length) return; shareText('injectors-' + (car.vin || 'novin') + '.txt', ['# Форсунки ' + new Date().toISOString() + ' ' + APP_VER, 'VIN ' + (car.vin || '-')].concat(injRes.map(r => 'цил.' + r.cyl + ' ' + (r.code || '?') + ' ' + r.hex)).join('\n') + '\n'); };
 $('#dsGo').onclick = () => runAct(async () => { await didScan(); }, false, 'DID scan');
+$('#dsExport').onclick = () => didLearnExport();
+$('#dsClear').onclick = () => didLearnClear();
+didLearnUI();
 $('#dsStop').onclick = () => { stopScan = true; };
 $('#bLog').onclick = () => shareText('obd-log.txt', '# ' + new Date().toISOString() + ' ' + APP_VER + ' VIN ' + ((car && car.vin) || '-') + ' ECT ' + (last['5'] !== undefined ? last['5'] : '?') + ' RPM ' + (last['12'] !== undefined ? last['12'] : '?') + '\n' + logBuf);
 $('#bDemo').onclick = () => {
