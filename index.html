@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v77</title>
+<title>OBDnoPRO 02v78</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -399,6 +399,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 .grid .card small[id^=m]{font-size:calc(10*var(--u));letter-spacing:0;font-weight:500}
 #bRep:not(:disabled){background:var(--accent);color:var(--acc-text,#fff)}
 @media(max-width:799px){main{padding-bottom:calc(120*var(--u) + var(--nav-lift,0px) + env(safe-area-inset-bottom,0px))}}
+
 </style>
  <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1c69d4">
@@ -454,11 +455,12 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     }
   });
 })();
+
 </script>
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v77</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v78</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -656,11 +658,10 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <input id="navLift" type="range" min="0" max="80" step="8" style="flex:1;min-width:calc(100*var(--u))"><b id="navLiftVal"></b>
   </div>
         <div class="row" id="rpmWarnWrap" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
-  <details id="helpWrap"><summary data-i18n="helpTitle">Справка</summary>
+  <h2 data-i18n="helpTitle">Справка</h2>
   <div class="panel-note" id="helpProto" data-i18n="helpProtoText" style="white-space:pre-line;font-size:calc(13*var(--u))"></div>
   <div id="helpBody"></div>
   <div class="panel-note" id="helpAbout" data-i18n="helpAbout"></div>
-  </details>
   </div>
 </section>
 <section id="tab-dsetup" class="tab-panel" role="tabpanel">
@@ -749,7 +750,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v77';
+const APP_VER = '02v78';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1462,6 +1463,31 @@ Object.assign(LANG.en, {drvCheck: 'Include in main code search (drivetrain)', dr
 Object.assign(LANG.en, {shareRecord: 'Share monitor CSV', pollFoundMods: 'Poll found modules', rescanMods: 'Rescan modules', exportTxt: 'Export TXT', interfaceTitle: 'Interface', experimentalService: 'Experimental functions', thTitle: 'Appearance', thA76: 'A76 Deep Sea Blue', thClassic: 'Classic', thGraphite: 'Graphite', thLight: 'Light', thAccent: 'Custom accent', thViewTbl: 'Parameters: table', thReset: 'Reset', thNote: 'The accent adjusts itself to stay readable. Green, orange and red status colors are fixed.'});
 Object.assign(LANG.de, {drvCheck: 'In Hauptsuche einbeziehen (Antrieb)', drvChecked: 'Geprüfte Antriebsmodule: {l}', drvHint: 'Antriebsmodule (Getriebe, Lenkung, ABS, Verteiler, Fahrwerk) werden nach einem Scan im Service-Tab einbezogen.'});
 Object.assign(LANG.de, {shareRecord: 'Monitor-CSV teilen', pollFoundMods: 'Gefundene Steuergeräte abfragen', rescanMods: 'Erneut suchen', exportTxt: 'TXT exportieren', interfaceTitle: 'Oberfläche', experimentalService: 'Experimentelle Funktionen', thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
+Object.assign(LANG.ru, {
+  writeBackupNote: 'Текущее значение уже сохранено в «Копии параметров» — оттуда можно откатить.',
+  writeHoldConfirm: 'Удерживайте, чтобы подтвердить запись параметра (2E). Ошибка может повредить блок.',
+  injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
+  injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
+  whatsNewTitle: 'Что нового в 02v78',
+  whatsNewBody: '• Сигнализации по порогам и красная зона оборотов — во вкладке «Монитор».\n• Эксперименты BMW / Mercedes OM64x / BMW CAN — в «Сервис».\n• Оформление, HUD и масштаб — раздел «Интерфейс» в Настройках.\n• Справка — отдельный сворачиваемый блок в Настройках.\n• Запись параметра (2E) и кодов форсунок: обязательный бэкап + удержание кнопки.\n• Переводы: если строки нет на текущем языке, подставляется английская.\n• Старые вкладки (словарь, удалённый просмотр, терминал) открываются в новых местах.'
+});
+Object.assign(LANG.en, {
+  writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
+  writeHoldConfirm: 'Hold to confirm writing the parameter (2E). A mistake can damage the module.',
+  injNeedBackup: 'Read injector codes first: a backup of the current code is required',
+  injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
+  whatsNewTitle: 'What\'s new in 02v78',
+  whatsNewBody: '• Threshold alarms and RPM red zone live on the Monitor tab.\n• BMW / Mercedes OM64x / BMW CAN experiments moved to Service.\n• Appearance, HUD and scale under Interface in Settings.\n• Help is its own collapsible block in Settings.\n• Parameter write (2E) and injector codes: mandatory backup + hold-to-confirm.\n• Translations fall back to English when a string is missing.\n• Old saved tabs (dictionary, remote view, terminal) open in their new homes.'
+});
+Object.assign(LANG.de, {
+  writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
+  writeHoldConfirm: 'Halten, um das Schreiben des Parameters (2E) zu bestätigen. Ein Fehler kann das Steuergerät beschädigen.',
+  injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
+  injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
+  whatsNewTitle: 'Neu in 02v78',
+  whatsNewBody: '• Schwellen-Alarme und Drehzahl-Rotbereich auf der Monitor-Registerkarte.\n• BMW / Mercedes OM64x / BMW CAN-Experimente unter Service.\n• Darstellung, HUD und Skalierung unter Oberfläche in den Optionen.\n• Hilfe ist ein eigener einklappbarer Block in den Optionen.\n• Parameter schreiben (2E) und Injektorcodes: Pflicht-Backup + Halten zum Bestätigen.\n• Übersetzungen fallen auf Englisch zurück, wenn ein Text fehlt.\n• Alte gespeicherte Registerkarten öffnen an den neuen Stellen.'
+});
+
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
 
 Object.assign(LANG.ru, {metricThrRelB: 'Относительное положение дросселя B', metricRailAbs2: 'Абсолютное давление топливной рампы', minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
@@ -1472,7 +1498,11 @@ Object.assign(LANG.en, {"subSetup": "Setup", "subProfiles": "Profiles", "subDict
 Object.assign(LANG.de, {"subSetup": "Einrichtung", "subProfiles": "Profile", "subDict": "Fehlerdatenbank", "subRemote": "Fernzugriff", "setupTitle": "Diagnose-Einrichtung", "bmwTitle": "Experimente (BMW)", "langTitle": "Sprache", "moreActs": "Mehr: teilen, CSV, Log", "makeReport": "Bericht erstellen", "connHistTitle": "Verbindungsverlauf", "connHistNote": "Jede Adapterverbindung wird automatisch gespeichert: Zeit, Fahrzeug, Protokoll, letzte Werte, Codes, Module und Aktionen. Die letzten 14 pro Fahrzeug bleiben erhalten.", "connSaveAll": "Alles speichern", "connShow": "Anzeigen", "connShare": "Teilen", "connDel": "Löschen", "connNone": "Noch keine Verbindungen", "connFull": "Speicher voll. Alle Verbindungen in eine Datei sichern und alte löschen?", "connClrQ": "Gesamten Verbindungsverlauf löschen?"});
 let currentLang = (() => { try { return localStorage.getItem('appLang') || 'ru'; } catch (e) { return 'ru'; } })();
 function t(key, vars) {
-  const s = (LANG[currentLang] && LANG[currentLang][key]) ?? LANG_BASE[key] ?? key;
+  // v77+: current → en → LANG_BASE → key
+  const s = (LANG[currentLang] && LANG[currentLang][key])
+    ?? (LANG.en && LANG.en[key])
+    ?? LANG_BASE[key]
+    ?? key;
   if (!vars) return s;
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : '{' + k + '}'));
 }
@@ -3136,11 +3166,15 @@ async function mbInit(add) {
 async function mbInjRd(n) { let r = []; try { r = await kwpReadSend('304' + n + '01', 8000); } catch (e) { if (fatalErr(e)) throw e; return null; } const m = r.join('').replace(/\s/g, '').toUpperCase().match(new RegExp('70(4' + n + ')01([0-9A-F]{10})')); return m ? m[2].match(/../g).join(' ') : null; }
 // v71: ЭКСПЕРИМЕНТ — запись кода форсунки 30 4N 08: бэкап (в памяти и localStorage), подтверждение, обязательное чтение после записи. SecurityAccess (27) реализован ограниченно; для записи требуется отдельный подтверждённый доступ и все штатные защитные проверки.
 async function mbInjWrite(cyl, hex) {
+  if (roGuard()) return;
+  if (!expOn()) { alert(t('enableExp')); return; }
   const o = $('#injOut'), add = s => { o.textContent += s + '\n'; };
   const old = injRes.find(r => r.cyl === cyl);
-  if (!old) { add('Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода'); return; }
+  if (!old) { add(t('injNeedBackup')); return; }
+  if (!(await voltGate())) return;
   try { localStorage.setItem('injBackup', JSON.stringify({t: Date.now(), vin: car.vin || '', res: injRes})); } catch (e) {}
-  if (!confirm('Записать в цилиндр ' + cyl + ' байты ' + hex + '?\nСейчас там: ' + (old.code || '?') + ' (' + old.hex + ').\nЭто меняет настройки подачи в ЭБУ. Бэкап сохранён.')) return;
+  const msg = t('injWriteConfirm', {cyl: cyl, hex: hex, code: old.code || '?', old: old.hex});
+  if (!(await holdConfirm(msg))) return;
   add('— запись цил.' + cyl + ': ' + old.hex + ' → ' + hex);
   if (mbSecUnlocked) { mbSecUnlocked = false; add('Используется уже открытая SecurityAccess-сессия CR4_NFZ; повторная инициализация пропущена.'); }
   else if (!(await mbInit(add))) return;
@@ -5043,6 +5077,7 @@ function runSteps(m, steps, title, riskyIn) {
   runAct(async () => { if (risky && !(await voltGate())) return; if (steps.some(x => cmdClass(x) !== 'other') && !(await clearSpeedGate())) return; await chain(m, steps, title); }, false, title || t('chainTitle'));
 }
 function writeDid(m, did, val) {
+  if (roGuard()) return;
   if (!expOn()) { alert(t('enableExp')); return; }
   did = hexNorm(did); val = hexNorm(val);
   if (!m || !m.resp) { status(t('statusSelectModule', {m: '?'})); return; }
@@ -5057,10 +5092,14 @@ function writeDid(m, did, val) {
       return;
     }
     if (old.hex === val) { bmOut(t('writeNoNeed')); return; }
-    const a = prompt(t('blockTitle') + ' ' + m.req + ', ' + t('blockTitle').toLowerCase() + ' ' + did + '\n' +
-      t('currentVal') + ': ' + spaced(old.hex) + '\n' + t('newVal') + ': ' + spaced(val) + '\n\n' + t('writePrompt'));
+    // v77+: mandatory backup is already in copies via readDid; require typed WRITE + hold
+    const summary = t('blockTitle') + ' ' + m.req + ' · DID ' + did + '\n' +
+      t('currentVal') + ': ' + spaced(old.hex) + '\n' + t('newVal') + ': ' + spaced(val) + '\n' +
+      t('writeBackupNote') + '\n\n' + t('writePrompt');
+    const a = prompt(summary);
     if (a !== 'WRITE') { bmOut(t('writeCancelled') + '.'); return; }
-    const out = [t('blockTitle') + ' ' + m.req + ' · ' + did, t('was') + ':  ' + spaced(old.hex)];
+    if (!(await holdConfirm(t('writeHoldConfirm')))) { bmOut(t('writeCancelled') + '.'); return; }
+    const out = [t('blockTitle') + ' ' + m.req + ' · ' + did, t('was') + ':  ' + spaced(old.hex), t('copySaved')];
     if ($('#wSess').checked) {
       const r = await ud('1003', 6000);
       out.push('10 03: ' + r.text);
@@ -6339,7 +6378,7 @@ function activateTab(name) {
   try { localStorage.setItem('obdTab', name); localStorage.setItem('obdSubs', JSON.stringify(lastSub)); } catch (e) {}
   if (name === 'monitor') requestAnimationFrame(() => active.forEach(m => { if (graphOn.has(m.k)) drawGraph(m); }));
 }
-// v69: «Настройки» — один блок со сворачиваемыми разделами; терминал перенесён в Диагностика → Сервис
+// v69/v77/v78: «Настройки» — сворачиваемые разделы; справка — отдельный блок; терминал в Сервис
 (function () {
   // v77: threshold alarms and RPM warning belong with live monitoring.
   const mon = document.getElementById('tab-monitor'), trip = document.getElementById('tab-trip');
@@ -6349,7 +6388,7 @@ function activateTab(name) {
   if (mon && alarmBlock) mon.appendChild(alarmBlock);
   if (mon && rpm) mon.appendChild(rpm);
 
-  // v77: move vehicle-specific experiments into Service; retain the OM64x Seed/Key panel.
+  // v77: vehicle-specific experiments → Service
   const svcPanel = document.getElementById('tab-blocks');
   if (svcPanel) {
     const h = document.createElement('h2'); h.textContent = 'Экспериментальные функции'; h.dataset.i18n = 'experimentalService';
@@ -6357,7 +6396,7 @@ function activateTab(name) {
     ['bmwDet', 'mbDet', 'bmwCanDet'].forEach(id => { const el = document.getElementById(id); if (el) svcPanel.appendChild(el); });
   }
 
-  // v77: group appearance, HUD and display settings as one Interface section.
+  // v77: appearance + HUD + scale → one Interface section (subheads, not nested H2)
   const toolsMain = document.getElementById('toolsMain');
   if (toolsMain) {
     const th = toolsMain.querySelector('h2[data-i18n="thTitle"]');
@@ -6366,20 +6405,53 @@ function activateTab(name) {
     if (th && hud && settings) {
       const head = document.createElement('h2'); head.dataset.i18n = 'interfaceTitle'; head.textContent = 'Интерфейс';
       toolsMain.insertBefore(head, th);
-      [th, hud, settings].forEach(el => { const d = document.createElement('div'); d.className = 'subhead'; d.dataset.i18n = el.dataset.i18n; d.textContent = el.textContent; el.replaceWith(d); });
+      [th, hud, settings].forEach(el => {
+        const d = document.createElement('div');
+        d.className = 'subhead';
+        d.dataset.i18n = el.dataset.i18n;
+        d.textContent = el.textContent;
+        el.replaceWith(d);
+      });
+    }
+    // v78: Справка — отдельный блок в конце Настроек (свой fold, не внутри «Интерфейс»)
+    const helpH = toolsMain.querySelector('h2[data-i18n="helpTitle"]');
+    if (helpH) {
+      const pack = [helpH];
+      let n = helpH.nextSibling;
+      while (n) {
+        const next = n.nextSibling;
+        if (n.nodeType === 1 && n.tagName === 'H2') break;
+        pack.push(n);
+        n = next;
+      }
+      pack.forEach(el => toolsMain.appendChild(el));
     }
   }
 
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem('obdSec')) || {}; } catch (e) {}
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('obdSec') || '{}'); } catch (e) {}
   const persist = (d, key) => d.addEventListener('toggle', () => { saved[key] = d.open; try { localStorage.setItem('obdSec', JSON.stringify(saved)); } catch (e) {} });
   const tools = document.getElementById('tab-tools'); if (!tools) return;
   const main = document.getElementById('toolsMain') || tools;
-  ['tab-dict', 'tab-remote'].forEach(id => { const p = document.getElementById(id); if (p) while (p.firstChild) main.appendChild(p.firstChild); });
+  // Словарь и удалённый просмотр — в Настройки, перед справкой
+  const helpTitleEl = main.querySelector('h2[data-i18n="helpTitle"]');
+  ['tab-dict', 'tab-remote'].forEach(id => {
+    const p = document.getElementById(id);
+    if (!p) return;
+    while (p.firstChild) {
+      const c = p.firstChild;
+      if (helpTitleEl) main.insertBefore(c, helpTitleEl);
+      else main.appendChild(c);
+    }
+  });
   let cur = null;
   Array.from(main.children).forEach(el => {
     if (el.tagName === 'H2') {
-      const d = document.createElement('details'), sm = document.createElement('summary'), key = el.getAttribute('data-i18n') || el.textContent.trim();
-      d.className = 'fold'; main.replaceChild(d, el); sm.appendChild(el); d.appendChild(sm); d.open = !!saved[key]; persist(d, key); cur = d;
+      const d = document.createElement('details'), sm = document.createElement('summary');
+      const key = el.getAttribute('data-i18n') || el.textContent.trim();
+      d.className = 'fold';
+      if (key === 'helpTitle') d.id = 'helpWrap';
+      main.replaceChild(d, el); sm.appendChild(el); d.appendChild(sm);
+      d.open = !!saved[key]; persist(d, key); cur = d;
     } else if (cur) cur.appendChild(el);
   });
   const term = document.getElementById('tab-term'), svc = document.getElementById('tab-blocks');
@@ -6392,7 +6464,21 @@ function activateTab(name) {
 })();
 buildSubbars();
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { const g = b.dataset.tab, l = lastSub[g]; activateTab(TAB_GROUPS[g].includes(l) ? l : g); }));
-try { const LEG = {dict: 'tools', remote: 'tools', term: 'blocks'}; let savedTab = localStorage.getItem('obdTab'); savedTab = LEG[savedTab] || savedTab; activateTab(savedTab && document.getElementById('tab-' + savedTab) ? savedTab : 'monitor'); } catch (e) { activateTab('monitor'); }
+try {
+  // v69/v77: map retired tab ids to their new homes
+  const LEG = {dict: 'tools', remote: 'tools', term: 'blocks', help: 'tools'};
+  let savedTab = localStorage.getItem('obdTab');
+  savedTab = LEG[savedTab] || savedTab;
+  // trip alarms live under monitor group; keep lastSub consistent
+  try {
+    const subs = JSON.parse(localStorage.getItem('obdSubs') || '{}');
+    if (subs.diagnostics === 'term') subs.diagnostics = 'blocks';
+    if (subs.tools === 'dict' || subs.tools === 'remote') subs.tools = 'tools';
+    localStorage.setItem('obdSubs', JSON.stringify(subs));
+    lastSub = subs;
+  } catch (e2) {}
+  activateTab(savedTab && document.getElementById('tab-' + savedTab) ? savedTab : 'monitor');
+} catch (e) { activateTab('monitor'); }
 snapUI();
 $('#snapClr').onclick = () => { if (snaps.length && confirm(t('snapClr') + '?')) { snaps = []; snapSave(); snapUI(); } };
 { const hd = $('#hudDtc'); if (hd) hd.onclick = e => { e.stopPropagation(); hd.style.display = 'none'; }; }
@@ -6567,6 +6653,16 @@ $('#tSend').onclick = () => { const v = $('#tIn').value.trim(); if (v) { action 
 log('browser: ' + navigator.userAgent.slice(0, 90));
 function buildHelp() {
   const box = $('#helpBody'); if (!box) return;
+  // v77: what's new at the top of Help
+  if (!box.querySelector('[data-whatsnew]')) {
+    const wn = document.createElement('div'); wn.setAttribute('data-whatsnew', '1');
+    const h = document.createElement('h3'); h.setAttribute('data-i18n', 'whatsNewTitle'); h.style.cssText = 'font-size:15px;margin:14px 0 4px';
+    h.textContent = t('whatsNewTitle');
+    const p = document.createElement('div'); p.className = 'panel-note'; p.setAttribute('data-i18n', 'whatsNewBody');
+    p.style.cssText = 'white-space:pre-line;font-size:calc(13*var(--u))';
+    p.textContent = t('whatsNewBody');
+    wn.append(h, p); box.appendChild(wn);
+  }
   const groups = new Map();
   document.querySelectorAll('.tab-panel:not(#tab-help) .panel-note[data-i18n]').forEach(n => {
     if (n.id || n.dataset.i18n === 'trustTitle') return; // динамические строки состояния остаются на месте
@@ -6633,6 +6729,7 @@ window.addEventListener('resize', applyGu); applyGu();
 }
 window.obdBusy = () => !!(running || reconnecting || action);
 })();
+
 </script>
  <script>
 if ('serviceWorker' in navigator) {
@@ -6688,6 +6785,7 @@ function applyNavLift() { const px = parseInt(v66Get('obdNavLift', '0'), 10) || 
   if (nl) { nl.value = v66Get('obdNavLift', '0'); nl.oninput = () => { v66Set('obdNavLift', nl.value); applyNavLift(); }; }
   applyNavLift();
 })();
+
 </script>
 </body>
 </html>
