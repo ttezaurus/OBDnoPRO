@@ -1,4 +1,4 @@
-const CACHE_NAME = 'obdnopro-02v76';
+const CACHE_NAME = 'obdnopro-02v77';
 const FILES_TO_CACHE = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 const NET_TIMEOUT_MS = 3000;
 

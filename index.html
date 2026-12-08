@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v76</title>
+<title>OBDnoPRO 02v77</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -458,7 +458,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v76</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v77</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -482,10 +482,8 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div id="moreTiles"><div class="grid" id="grid2" style="margin-top:calc(8*var(--u))"></div></div>
   <div id="rate" style="color:var(--muted);font-size:calc(12*var(--u));margin:calc(6*var(--u)) 0"></div>
   <details><summary data-i18n="pickParams">Выбор параметров</summary><div id="pick"></div></details>
-  <details><summary data-i18n="moreActs">Ещё: поделиться, CSV, лог</summary>
-    <div class="row"><button id="bTg" class="sec" data-i18n="sendTg">📤 Поделиться</button><button id="bCsv" class="sec" disabled data-i18n="saveCsv">Сохранить CSV</button><button id="bLog" class="sec" data-i18n="saveLog">Сохранить лог</button></div>
-    <div class="panel-note" data-i18n="recNote">CSV содержит выбранные параметры и временные отметки. Лог содержит обмен с адаптером.</div>
-  </details>
+  <div class="row" style="margin-top:calc(10*var(--u))"><button id="bShare" class="sec" disabled data-i18n="shareRecord">Поделиться записью CSV</button></div>
+  <div class="panel-note" data-i18n="recNote">Экспортируется запись выбранных параметров с временными отметками. Технический обмен сохраняется отдельно в Сервисе.</div>
 </section>
 <section id="tab-trip" class="tab-panel" role="tabpanel">
   <h2 data-i18n="dragTitle">Разгон</h2>
@@ -499,7 +497,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <h2 data-i18n="tripSess">Сеансы поездок</h2>
   <div class="card" style="margin-bottom:calc(8*var(--u));cursor:default"><small data-i18n="sessNote">Сеанс стартует сам при начале движения и сохраняется при отключении адаптера, «Стоп» или 10 мин простоя</small>
   <b id="sessCur" style="font-size:calc(15*var(--u));cursor:default;white-space:pre-line">—</b></div>
-  <div class="row"><button id="bSessEnd" class="sec" data-i18n="sessEnd">Завершить сеанс</button><button id="bSessCsv" class="sec" data-i18n="exportCsv">Экспорт CSV</button><button id="bSessClr" class="sec" data-i18n="clear">Очистить</button></div>
+  <div class="row"><button id="bSessEnd" class="sec" data-i18n="sessEnd">Завершить сеанс</button><button id="bSessCsv" class="sec" data-i18n="exportTxt">Экспорт TXT</button><button id="bSessClr" class="sec" data-i18n="clear">Очистить</button></div>
   <div id="sessList"></div>
   <details open><summary data-i18n="alarmTitle">Сигнализации по порогам</summary>
     <div id="alList" style="margin-top:calc(8*var(--u))"></div>
@@ -519,7 +517,11 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <section id="tab-dblocks" class="tab-panel" role="tabpanel">
   <h2 data-i18n="modsTitle">Блоки (CAN/UDS)</h2>
   <div class="card" id="vehCard" style="display:none;margin-bottom:calc(8*var(--u))"><b id="vehTitle" style="font-size:calc(15*var(--u));cursor:default;display:block;word-break:break-all"></b><small id="vehInfo" style="margin:calc(4*var(--u)) 0 calc(8*var(--u))"></small><div class="row" style="margin:0"><button id="bVerify" class="sec" disabled data-i18n="vehVerify">Проверить сохранённые блоки</button><button id="bVehName" class="sec" data-i18n="vehName">Имя автомобиля</button><button id="bVehDel" class="sec" data-i18n="vehDel">Удалить запись</button></div></div>
-  <div class="row"><button id="bScan" class="sec" disabled data-i18n="scanMods">Найти блоки</button></div>
+  <div class="row" id="modsToolbar">
+    <button id="bScan" class="sec" disabled data-i18n="scanMods">Найти блоки</button>
+    <button id="bPollFound" class="sec" disabled data-i18n="pollFoundMods">Опросить найденные</button>
+    <button id="bClearAllOrOne" class="danger" disabled>Стереть ошибки всех блоков</button>
+  </div>
   <div class="row"><label><input type="checkbox" id="scanFast"> <span data-i18n="scanFast">Быстрый скан</span></label></div>
   <div class="row"><label><input type="checkbox" id="scanFull"> <span data-i18n="scanFull">Полный перебор адресов</span></label></div>
   <div id="mods"></div><div id="udsOut"></div>
@@ -653,7 +655,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <span data-i18n="navLiftLbl">Приподнять нижнюю панель (Bluefy), px</span>
     <input id="navLift" type="range" min="0" max="80" step="8" style="flex:1;min-width:calc(100*var(--u))"><b id="navLiftVal"></b>
   </div>
-        <div class="row" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
+        <div class="row" id="rpmWarnWrap" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
   <details id="helpWrap"><summary data-i18n="helpTitle">Справка</summary>
   <div class="panel-note" id="helpProto" data-i18n="helpProtoText" style="white-space:pre-line;font-size:calc(13*var(--u))"></div>
   <div id="helpBody"></div>
@@ -735,7 +737,9 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row"><button id="bGw" class="sec" disabled data-i18n="gwBtn">Зонд шлюза VAG (только чтение)</button></div>
   <div class="row"><button id="tSave" class="sec" data-i18n="termSave">Сохранить лог терминала</button><button id="tClr" class="sec" data-i18n="termClear">Очистить</button></div>
   <div id="tOut"></div>
-  <h2 data-i18n="logTitle">Технический лог</h2><details><summary data-i18n="showLog">Показать лог обмена</summary><pre id="log"></pre></details>
+  <h2 data-i18n="logTitle">Технический лог</h2>
+  <div class="row"><button id="logSave" class="sec" type="button">Сохранить технический лог</button></div>
+  <details><summary data-i18n="showLog">Показать лог обмена</summary><pre id="log"></pre></details>
   </div>
 </section>
 
@@ -745,7 +749,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v76';
+const APP_VER = '02v77';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1453,11 +1457,11 @@ Object.assign(LANG.de, {"dictAdd": "In Datenbank", "dictAddTip": "Eigene Beschre
 Object.assign(LANG.en, {"metricO2b1s2": "O2 sensor B1S2 (voltage)", "metricO2b2s1": "O2 sensor B2S1 (voltage)", "metricO2b2s2": "O2 sensor B2S2 (voltage)", "metricLamB1S2": "Lambda B1S2", "metricLamB2S1": "Lambda B2S1", "metricLamB2S2": "Lambda B2S2", "metricLamEqB1S1": "Lambda B1S1 (wideband)", "metricLamEqB2S1": "Lambda B2S1 (wideband)", "metricEvapP": "EVAP system pressure", "metricEvapAbs": "EVAP pressure (absolute)", "metricCat21": "Catalyst temp. B2S1", "metricCat12": "Catalyst temp. B1S2", "metricCat22": "Catalyst temp. B2S2", "metricThrB": "Absolute throttle B", "metricThrC": "Absolute throttle C", "metricPedF": "Accelerator pedal F", "metricThrG": "Absolute throttle G", "metricStft3": "Secondary O2 short trim B1", "metricLtft3": "Secondary O2 long trim B1", "metricStft4": "Secondary O2 short trim B2", "metricLtft4": "Secondary O2 long trim B2", "metricHybBat": "Hybrid battery remaining", "metricMafA": "MAF sensor A", "metricTurboIn": "Turbo compressor inlet pressure", "metricCact": "Charge air temp. (sensor 1)", "metricManT": "Manifold surface temp.", "metricTqFric": "Friction torque", "metricFuelRateG": "Fuel rate", "metricExhFlow": "Exhaust flow", "metricGearRatio": "Transmission gear ratio", "unitPa": "Pa", "unitRatio": "×"});
 Object.assign(LANG.ru, {"metricO2b1s2": "Датчик O2 B1S2 (напряжение)", "metricO2b2s1": "Датчик O2 B2S1 (напряжение)", "metricO2b2s2": "Датчик O2 B2S2 (напряжение)", "metricLamB1S2": "Лямбда B1S2", "metricLamB2S1": "Лямбда B2S1", "metricLamB2S2": "Лямбда B2S2", "metricLamEqB1S1": "Лямбда B1S1 (широкополосный)", "metricLamEqB2S1": "Лямбда B2S1 (широкополосный)", "metricEvapP": "Давление системы EVAP", "metricEvapAbs": "Давление EVAP (абсолютное)", "metricCat21": "Темп. катализатора B2S1", "metricCat12": "Темп. катализатора B1S2", "metricCat22": "Темп. катализатора B2S2", "metricThrB": "Дроссель абсолютный B", "metricThrC": "Дроссель абсолютный C", "metricPedF": "Педаль газа F", "metricThrG": "Дроссель абсолютный G", "metricStft3": "Втор. O2 краткоср. коррекция B1", "metricLtft3": "Втор. O2 долгоср. коррекция B1", "metricStft4": "Втор. O2 краткоср. коррекция B2", "metricLtft4": "Втор. O2 долгоср. коррекция B2", "metricHybBat": "Остаток гибридной батареи", "metricMafA": "ДМРВ A", "metricTurboIn": "Давление на входе компрессора", "metricCact": "Темп. наддувочного воздуха (датчик 1)", "metricManT": "Темп. поверхности коллектора", "metricTqFric": "Момент трения", "metricFuelRateG": "Расход топлива", "metricExhFlow": "Расход выхлопных газов", "metricGearRatio": "Передаточное число КПП", "unitPa": "Па", "unitRatio": "×"});
 Object.assign(LANG.de, {"metricO2b1s2": "O2-Sensor B1S2 (Spannung)", "metricO2b2s1": "O2-Sensor B2S1 (Spannung)", "metricO2b2s2": "O2-Sensor B2S2 (Spannung)", "metricLamB1S2": "Lambda B1S2", "metricLamB2S1": "Lambda B2S1", "metricLamB2S2": "Lambda B2S2", "metricLamEqB1S1": "Lambda B1S1 (Breitband)", "metricLamEqB2S1": "Lambda B2S1 (Breitband)", "metricEvapP": "EVAP-Systemdruck", "metricEvapAbs": "EVAP-Druck (absolut)", "metricCat21": "Kat-Temp. B2S1", "metricCat12": "Kat-Temp. B1S2", "metricCat22": "Kat-Temp. B2S2", "metricThrB": "Drosselklappe absolut B", "metricThrC": "Drosselklappe absolut C", "metricPedF": "Fahrpedal F", "metricThrG": "Drosselklappe absolut G", "metricStft3": "Sek. O2 Kurzzeittrim B1", "metricLtft3": "Sek. O2 Langzeittrim B1", "metricStft4": "Sek. O2 Kurzzeittrim B2", "metricLtft4": "Sek. O2 Langzeittrim B2", "metricHybBat": "Hybridbatterie Restkapazität", "metricMafA": "Luftmassenmesser A", "metricTurboIn": "Verdichter-Eingangsdruck", "metricCact": "Ladelufttemp. (Sensor 1)", "metricManT": "Saugrohr-Oberflächentemp.", "metricTqFric": "Reibmoment", "metricFuelRateG": "Kraftstoffrate", "metricExhFlow": "Abgasdurchfluss", "metricGearRatio": "Getriebeübersetzung", "unitPa": "Pa", "unitRatio": "×"});
-Object.assign(LANG.ru, {thTitle: 'Оформление', thA76: 'A76 Tiefseeblau', thClassic: 'Классика', thGraphite: 'Графит', thLight: 'Светлая', thAccent: 'Свой акцент', thViewTbl: 'Параметры: таблица', thReset: 'Сбросить', thNote: 'Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.'});
+Object.assign(LANG.ru, {shareRecord: 'Поделиться записью CSV', pollFoundMods: 'Опросить найденные', rescanMods: 'Найти заново', exportTxt: 'Экспорт TXT', interfaceTitle: 'Интерфейс', experimentalService: 'Экспериментальные функции', thTitle: 'Оформление', thA76: 'A76 Tiefseeblau', thClassic: 'Классика', thGraphite: 'Графит', thLight: 'Светлая', thAccent: 'Свой акцент', thViewTbl: 'Параметры: таблица', thReset: 'Сбросить', thNote: 'Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.'});
 Object.assign(LANG.en, {drvCheck: 'Include in main code search (drivetrain)', drvChecked: 'Drivetrain modules checked: {l}', drvHint: 'Drivetrain modules (gearbox, steering, ABS, transfer case, suspension) are added after a scan on the Service tab.'});
-Object.assign(LANG.en, {thTitle: 'Appearance', thA76: 'A76 Deep Sea Blue', thClassic: 'Classic', thGraphite: 'Graphite', thLight: 'Light', thAccent: 'Custom accent', thViewTbl: 'Parameters: table', thReset: 'Reset', thNote: 'The accent adjusts itself to stay readable. Green, orange and red status colors are fixed.'});
+Object.assign(LANG.en, {shareRecord: 'Share monitor CSV', pollFoundMods: 'Poll found modules', rescanMods: 'Rescan modules', exportTxt: 'Export TXT', interfaceTitle: 'Interface', experimentalService: 'Experimental functions', thTitle: 'Appearance', thA76: 'A76 Deep Sea Blue', thClassic: 'Classic', thGraphite: 'Graphite', thLight: 'Light', thAccent: 'Custom accent', thViewTbl: 'Parameters: table', thReset: 'Reset', thNote: 'The accent adjusts itself to stay readable. Green, orange and red status colors are fixed.'});
 Object.assign(LANG.de, {drvCheck: 'In Hauptsuche einbeziehen (Antrieb)', drvChecked: 'Geprüfte Antriebsmodule: {l}', drvHint: 'Antriebsmodule (Getriebe, Lenkung, ABS, Verteiler, Fahrwerk) werden nach einem Scan im Service-Tab einbezogen.'});
-Object.assign(LANG.de, {thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
+Object.assign(LANG.de, {shareRecord: 'Monitor-CSV teilen', pollFoundMods: 'Gefundene Steuergeräte abfragen', rescanMods: 'Erneut suchen', exportTxt: 'TXT exportieren', interfaceTitle: 'Oberfläche', experimentalService: 'Experimentelle Funktionen', thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
 
 Object.assign(LANG.ru, {metricThrRelB: 'Относительное положение дросселя B', metricRailAbs2: 'Абсолютное давление топливной рампы', minVLbl: 'Минимальное напряжение для стирания, В', holdOptLbl: 'Подтверждать стирание удержанием кнопки', navLiftLbl: 'Приподнять нижнюю панель (Bluefy), px'});
@@ -2300,6 +2304,7 @@ function clearAllBtnUI() {
   const cb = $('#bClearAllOrOne'); if (!cb) return;
   const sel = $('#bmSel'), m = sel && sel.value !== '' ? bmOpts[sel.value] : null;
   cb.textContent = m ? t('clearOneMod', {r: m.req}) : t('clearAllMods');
+  cb.disabled = !running || (!foundMods.length && !m);
 }
 function clearAllOrOne() {
   const sel = $('#bmSel'), m = sel && sel.value !== '' ? bmOpts[sel.value] : null;
@@ -2503,6 +2508,7 @@ function modDialog(m, idx, title) {
 }
 function showMods(list) {
   const b = $('#mods'); b.innerHTML = ''; foundMods = list; bmSelUI();
+  moduleToolbarUI();
   if (!list.length) { b.textContent = t('noModules'); return; }
   if (list.some(m => m.info)) {
     const sm = document.createElement('div'); sm.style.cssText = 'margin:6px 0;font-weight:600';
@@ -2510,7 +2516,7 @@ function showMods(list) {
     b.appendChild(sm);
   }
   { const lb = lowBatNote(); if (lb) { const w = document.createElement('div'); w.style.cssText = 'margin:6px 0;color:var(--warn)'; w.textContent = '⚠ ' + lb; b.appendChild(w); } }
-  { const cb = document.createElement('button'); cb.id = 'bClearAllOrOne'; cb.className = 'danger'; cb.style.margin = '6px 0'; cb.onclick = clearAllOrOne; b.appendChild(cb); clearAllBtnUI(); }
+  clearAllBtnUI(); moduleToolbarUI();
   list.forEach((m, idx) => {
     const d = document.createElement('div'); d.className = 'card mod'; d.dataset.mod = m.req;
     const nm = MODN[m.req] || m.autoName, exact = !!vehNames()[m.req] || !MODN[m.req] || /^7E[0-7]$/.test(m.req) || /^DA1[08]F1$/.test(m.req);
@@ -2615,6 +2621,24 @@ async function autoProbe(list) {
     status(t('statusProbingMod', {a: list[i].req, i: i + 1, n: list.length})); taskProg(i / list.length);
     try { await autoProbeOne(list[i]); } catch (e) { if (fatalErr(e)) throw e; log('! autoProbe ' + list[i].req + ': ' + errText(e)); }
   }
+}
+function moduleToolbarUI() {
+  const scan = $('#bScan'), poll = $('#bPollFound'), clear = $('#bClearAllOrOne');
+  const has = foundMods.some(m => !m.closed && !m.weak);
+  if (scan) scan.textContent = foundMods.length ? t('rescanMods') : t('scanMods');
+  if (poll) poll.textContent = t('pollFoundMods');
+  if (poll) poll.disabled = !running || !has;
+  if (clear) clearAllBtnUI();
+}
+async function pollFoundModules() {
+  if (!running) { status(t('statusNoLink')); return; }
+  const list = foundMods.filter(m => !m.closed && !m.weak);
+  if (!list.length) { status(t('noModules')); return; }
+  await autoProbe(list);
+  await restoreFast();
+  showMods(foundMods);
+  try { vehStoreMods(foundMods); } catch (e) { log('! save polled modules: ' + errText(e)); }
+  status('Опрос завершён: ' + list.length + ' блок(ов), без повторного сканирования адресов.');
 }
 async function scanMods(verifyOnly) {
   if (verifyOnly) { await verifyMods(); return; }
@@ -2722,7 +2746,7 @@ async function scanMods(verifyOnly) {
     if (found.length && running && !taskCancel) await autoProbe(found.filter(f => !f.closed));
     if (bmwExp() && !c29 && running && !taskCancel) await bmwProbe();
   } catch (e) { log('! scan ' + errText(e)); }
-  await (bmwDone ? restore() : restoreFast()); showMods(found); if (found.length) { try { vehStoreMods(found); } catch (e) { log('! veh: ' + errText(e)); } } if (bmwDone) bmwCard();
+  await (bmwDone ? restore() : restoreFast()); showMods(found); moduleToolbarUI(); if (found.length) { try { vehStoreMods(found); } catch (e) { log('! veh: ' + errText(e)); } } if (bmwDone) bmwCard();
 }
 // ===== Experimental K-Line / KWP2000 module scan (BMW E36/E46/E39-oriented) =====
 // Uses physical addressing ATSH 81 <addr> F1 + KWP tester-present / identification.
@@ -3948,7 +3972,7 @@ async function doExt0(a) {
 }
 
 function buttons() {
-  $('#bScan').disabled = !running; { const bd = $('#bDsg'); if (bd) bd.disabled = !running; const bb = $('#bBat'); if (bb) bb.disabled = !running; }
+  $('#bScan').disabled = !running; moduleToolbarUI(); { const bd = $('#bDsg'); if (bd) bd.disabled = !running; const bb = $('#bBat'); if (bb) bb.disabled = !running; }
   { const vb = $('#bVerify'), vr = vehRec(); if (vb) vb.disabled = !(running && vr && vr.mods && vr.mods.length && /CAN/.test(protoName) && !wwh); }
   { const bd = $('#bDemo'); bd.disabled = running; bd.style.display = (running || reconnecting) ? 'none' : ''; }
   $('#bRep').disabled = !running;
@@ -4341,7 +4365,7 @@ let cycle = 0, reqs = 0, rt = performance.now();
 function recUI() {
   const b = $('#bRec'); if (!b) return;
   b.textContent = recOn ? '■ ' + t('recBtn').replace(/^●\s*/, '') + ' (' + recRows.length + ')' : t('recBtn');
-  const c = $('#bCsv'); if (c) c.disabled = !recRows.length;
+  const c = $('#bShare'); if (c) c.disabled = !recRows.length;
 }
 function tickRate() {
   const n = performance.now();
@@ -4539,7 +4563,7 @@ function sessText(x, live) {
   const dur = live ? (x.pt - x.p0) / 1000 : x.dur;
   return x.km.toFixed(2) + ' ' + t('km') + ' · ' + t('moving') + ' ' + (dur / 60).toFixed(0) + ' ' + t('unitMin') + ' (' + t('drive') + ' ' + (x.mv / 60).toFixed(0) + ')\n' +
     t('avg') + ' ' + sessAvg(x).toFixed(0) + ' ' + t('unitKmh') + ' (' + t('total') + ' ' + (dur > 0 ? x.km / (dur / 3600) : 0).toFixed(0) + ') · ' + t('max') + ' ' + x.max.toFixed(0) + ' ' + t('unitKmh') + '\n' +
-    t('rpmMax') + ' ' + x.rpm.toFixed(0) + (x.cool != null ? ' · ' + t('coolantMax') + ' ' + x.cool.toFixed(0) + ' ' + t('unitC') : '') + (x.boost != null ? ' · ' + t('boostMax') + ' ' + (x.boost / 100).toFixed(2) + ' ' + t('unitBar') : '');
+    t('rpmMax') + ' ' + x.rpm.toFixed(0) + (x.cool != null ? ' · ' + t('coolantMax') + ' ' + x.cool.toFixed(0) + ' ' + t('unitC') : '') + (x.boost != null ? ' · ' + t('boostMax') + ' ' + (x.boost / 100).toFixed(2) + ' ' + t('unitBar') : '') + (x.dtc && x.dtc.length ? '\\nDTC: ' + x.dtc.length + ' (' + x.dtc.map(d => d.code).join(', ') + ')' : '');
 }
 function sessUI() {
   const el = $('#sessCur'); if (!el) return;
@@ -4564,14 +4588,14 @@ function sessList() {
 function sessSave() { try { localStorage.setItem('sessions', JSON.stringify(sessions)); } catch (e) {} }
 function sessSnap() {
   if (!sess) { try { localStorage.removeItem('sessCur'); } catch (e) {} return; }
-  try { localStorage.setItem('sessCur', JSON.stringify(Object.assign({}, sess, {t1: Date.now(), dur: (sess.pt - sess.p0) / 1000}))); } catch (e) {}
+  try { localStorage.setItem('sessCur', JSON.stringify(Object.assign({}, sess, {dtc: Array.isArray(sess.dtc) ? sess.dtc : [], t1: Date.now(), dur: (sess.pt - sess.p0) / 1000}))); } catch (e) {}
 }
-function sessNew(now) { sess = {t0: Date.now(), p0: now, pt: now, lastMove: now, km: 0, mv: 0, max: 0, rpm: 0, cool: null, boost: null, demo: !!demo}; }
+function sessNew(now) { sess = {t0: Date.now(), p0: now, pt: now, lastMove: now, km: 0, mv: 0, max: 0, rpm: 0, cool: null, boost: null, demo: !!demo, dtc: [], dtcKnown: null, dtcAt: 0}; }
 function sessEnd() {
   if (!sess) return;
   const s = sess; sess = null;
   if (s.km >= 0.05) {
-    sessions.unshift({t0: s.t0, t1: Date.now(), dur: (s.pt - s.p0) / 1000, km: s.km, mv: s.mv, max: s.max, rpm: s.rpm, cool: s.cool, boost: s.boost, demo: s.demo});
+    sessions.unshift({t0: s.t0, t1: Date.now(), dur: (s.pt - s.p0) / 1000, km: s.km, mv: s.mv, max: s.max, rpm: s.rpm, cool: s.cool, boost: s.boost, demo: s.demo, dtc: Array.isArray(s.dtc) ? s.dtc : []});
     sessions = sessions.slice(0, 300); sessSave();
     log('Session saved: ' + s.km.toFixed(2) + ' km');
   }
@@ -4585,6 +4609,40 @@ function sessStep(v, now) {
   sess.km += v * dt / 3600;
   if (v > 1) { sess.mv += dt; sess.lastMove = now; }
   sess.max = Math.max(sess.max, v); sess.pt = now; sessUI();
+}
+let tripDtcBusy = false;
+async function tripDtcWatch() {
+  if (!sess || demo || wwh || action || tripDtcBusy) return;
+  const now = Date.now();
+  if (sess.dtcAt && now - sess.dtcAt < 60000) return;
+  tripDtcBusy = true; sess.dtcAt = now;
+  try {
+    const readMode = async (cmd, pref) => {
+      const raw = await sendWide(cmd, 8000);
+      const h = hexBody(raw);
+      return h.startsWith(pref) ? parseDTCs(raw, pref) : null;
+    };
+    const confirmed = await readMode('03', '43');
+    const pending = await readMode('07', '47');
+    if (confirmed === null && pending === null) { log('Trip DTC poll: no valid OBD-II DTC response; baseline not changed'); return; }
+    const conf = confirmed || [], pend = pending || [];
+    const all = [...new Set([...conf, ...pend])];
+    if (sess.dtcKnown === null) {
+      sess.dtcKnown = all;
+      log('Trip DTC baseline: ' + (all.join(', ') || '-'));
+      return;
+    }
+    const known = new Set(sess.dtcKnown);
+    const fresh = all.filter(code => !known.has(code));
+    sess.dtcKnown = all;
+    fresh.forEach(code => {
+      const entry = {code, status: pend.includes(code) ? 'pending' : 'confirmed', ts: Date.now()};
+      sess.dtc.push(entry);
+      log('Trip new DTC: ' + code + ' (' + entry.status + ')');
+    });
+    if (fresh.length) { sessUI(); sessSnap(); sessList(); }
+  } catch (e) { if (fatalErr(e)) throw e; log('! trip DTC poll: ' + errText(e)); }
+  finally { tripDtcBusy = false; }
 }
 function sessMetric(m, v) {
   if (!sess) return;
@@ -4720,15 +4778,6 @@ async function report() {
   active.forEach(m => { if (last[m.k] !== undefined) { const [u, f, d] = unitOf(m); put(t(m.t) + ': ' + f(last[m.k]).toFixed(d) + ' ' + t(u)); } });
   const ce = L.length;
   await reportMods(put);
-  const N = [];
-  if (R && R.mil) N.push(t('reportNoteMil'));
-  if (d31 !== undefined && d31 < 100) N.push(t('reportNoteDistFmt', {d: Math.round(d31)}));
-  if (w30 !== undefined && w30 < 5) N.push(t('reportNoteWarmFmt', {w: w30}));
-  if (R && R.mons.filter(x => !x[1]).length >= 2) N.push(t('reportNoteMonFmt'));
-  if (d21 !== undefined && d21 > 0) N.push(t('reportNoteMilDistFmt', {d: Math.round(d21)}));
-  put('\n— ' + t('reportNotes') + ' —');
-  (N.length ? N : [t('reportNoteNoSigns')]).forEach(x => put('• ' + x));
-  put(t('reportNoteProof'));
   vehReportSave(L, cs, ce);
 }
 
@@ -5853,6 +5902,7 @@ async function run() {
       recordCycle();
       tickRate(); remoteTick();
       await hudWatch();
+      await tripDtcWatch();
       if (action === 'read') {
         action = null; taskShow(t('statusReadDtcTask'));
         try { await readDTC(); taskEnd(t('statusDone')); }
@@ -6148,7 +6198,7 @@ $('#dsExport').onclick = () => didLearnExport();
 $('#dsClear').onclick = () => didLearnClear();
 didLearnUI();
 $('#dsStop').onclick = () => { stopScan = true; };
-$('#bLog').onclick = () => shareText('obd-log.txt', '# ' + new Date().toISOString() + ' ' + APP_VER + ' VIN ' + ((car && car.vin) || '-') + ' ECT ' + (last['5'] !== undefined ? last['5'] : '?') + ' RPM ' + (last['12'] !== undefined ? last['12'] : '?') + '\n' + logBuf);
+$('#logSave').onclick = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), ts = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); shareText('obd-technical-' + ts + '.txt', '# OBDnoPRO ' + APP_VER + ' technical log\\n' + new Date().toISOString() + '\\nVIN ' + ((car && car.vin) || '-') + '\\n' + logBuf); };
 $('#bDemo').onclick = () => {
   unlockAudio();
   car = {vin: '', cal: '', mk: '', year: '', done: false};
@@ -6166,14 +6216,6 @@ $('#alAdd').onclick = () => {
   alarms.push({k: src[0].k, c: 'gt', v: '', on: true});
   saveAlarms(); renderAlarms();
 };
-$('#bTg').onclick = async () => {
-  const lines = active.map(m => {
-    const [u, f, d] = unitOf(m);
-    return t(m.t) + ': ' + (last[m.k] === undefined ? '—' : f(last[m.k]).toFixed(d) + ' ' + t(u));
-  });
-  const txt = ['OBD — ' + new Date().toLocaleString(), 'Mode: ' + (demo ? 'DEMO' : 'vehicle connection'), dragText, alarmText, ...lines].filter(Boolean).join('\n');
-  await shareText('obd-live-report.txt', txt);
-};
 $('#bRec').onclick = () => {
   if (!recOn) {
     recCols = active.filter(m => !recSet.size || recSet.has(m.k)).map(m => ({m, u: unitOf(m)}));
@@ -6183,7 +6225,7 @@ $('#bRec').onclick = () => {
   } else { recOn = false; recUpdated.clear(); saveBackup(); }
   recUI();
 };
-$('#bCsv').onclick = () => {
+$('#bShare').onclick = () => {
   const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = '\uFEFF' + [recHead.map(cell).join(','), ...recRows.map(r => r.map(cell).join(','))].join('\r\n');
   shareText('obd-record.csv', csv);
@@ -6195,10 +6237,20 @@ $('#bSessEnd').onclick = () => sessEnd();
 $('#bSessClr').onclick = () => { if (sessions.length && confirm(t('deletingAllSessions'))) { sessions = []; sessSave(); sessList(); } };
 $('#bSessCsv').onclick = () => {
   if (!sessions.length) { status(t('noSessions')); return; }
-  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const head = ['Start', 'End', 'Km', 'Moving, min', 'Avg speed, km/h', 'Max speed, km/h', 'RPM max', 'Coolant max, °C', 'Boost max, bar', 'Demo'];
-  const rows = sessions.map(x => [new Date(x.t0).toLocaleString(), new Date(x.t1).toLocaleString(), x.km.toFixed(2), (x.dur / 60).toFixed(1), sessAvg(x).toFixed(1), x.max.toFixed(0), x.rpm.toFixed(0), x.cool == null ? '' : x.cool.toFixed(0), x.boost == null ? '' : (x.boost / 100).toFixed(2), x.demo ? 'yes' : '']);
-  shareText('obd-sessions.csv', '\uFEFF' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n'));
+  const out = ['OBDnoPRO — история поездок', new Date().toLocaleString(), 'Версия: ' + APP_VER, 'Автомобиль: ' + (($('#carInfo') || {}).textContent || '—'), ''];
+  sessions.forEach((x, i) => {
+    out.push('СЕАНС ' + (i + 1), 'Начало: ' + new Date(x.t0).toLocaleString(), 'Окончание: ' + new Date(x.t1).toLocaleString(),
+      'Расстояние: ' + x.km.toFixed(2) + ' км', 'В движении: ' + (x.mv / 60).toFixed(1) + ' мин',
+      'Средняя скорость: ' + sessAvg(x).toFixed(1) + ' км/ч', 'Максимальная скорость: ' + x.max.toFixed(0) + ' км/ч',
+      'Максимальные обороты: ' + x.rpm.toFixed(0) + ' об/мин',
+      'Максимальная температура ОЖ: ' + (x.cool == null ? 'нет данных' : x.cool.toFixed(0) + ' °C'),
+      'Максимальный наддув: ' + (x.boost == null ? 'нет данных' : (x.boost / 100).toFixed(2) + ' bar'),
+      'Ошибки, появившиеся во время сеанса:');
+    if (x.dtc && x.dtc.length) x.dtc.forEach(d => out.push('  ' + new Date(d.ts).toLocaleTimeString() + ' — ' + d.code + ' (' + d.status + ')'));
+    else out.push('  новых кодов не зафиксировано');
+    out.push('', '----------------------------------------', '');
+  });
+  shareText('obd-sessions.txt', out.join('\\n'));
 };
 $('#hud').onclick = () => { $('#hud').style.display = 'none'; $('#hudGrid').innerHTML = ''; };
 $('#bPk').onclick = () => { mm = {}; active.forEach(m => { const e = $('#m' + m.k); if (e) e.textContent = ''; }); };
@@ -6289,6 +6341,35 @@ function activateTab(name) {
 }
 // v69: «Настройки» — один блок со сворачиваемыми разделами; терминал перенесён в Диагностика → Сервис
 (function () {
+  // v77: threshold alarms and RPM warning belong with live monitoring.
+  const mon = document.getElementById('tab-monitor'), trip = document.getElementById('tab-trip');
+  const alarmTitle = trip && trip.querySelector('[data-i18n="alarmTitle"]');
+  const alarmBlock = alarmTitle && alarmTitle.closest('details');
+  const rpm = document.getElementById('rpmWarnWrap');
+  if (mon && alarmBlock) mon.appendChild(alarmBlock);
+  if (mon && rpm) mon.appendChild(rpm);
+
+  // v77: move vehicle-specific experiments into Service; retain the OM64x Seed/Key panel.
+  const svcPanel = document.getElementById('tab-blocks');
+  if (svcPanel) {
+    const h = document.createElement('h2'); h.textContent = 'Экспериментальные функции'; h.dataset.i18n = 'experimentalService';
+    svcPanel.appendChild(h);
+    ['bmwDet', 'mbDet', 'bmwCanDet'].forEach(id => { const el = document.getElementById(id); if (el) svcPanel.appendChild(el); });
+  }
+
+  // v77: group appearance, HUD and display settings as one Interface section.
+  const toolsMain = document.getElementById('toolsMain');
+  if (toolsMain) {
+    const th = toolsMain.querySelector('h2[data-i18n="thTitle"]');
+    const hud = toolsMain.querySelector('h2[data-i18n="hudTitle"]');
+    const settings = toolsMain.querySelector('h2[data-i18n="settings"]');
+    if (th && hud && settings) {
+      const head = document.createElement('h2'); head.dataset.i18n = 'interfaceTitle'; head.textContent = 'Интерфейс';
+      toolsMain.insertBefore(head, th);
+      [th, hud, settings].forEach(el => { const d = document.createElement('div'); d.className = 'subhead'; d.dataset.i18n = el.dataset.i18n; d.textContent = el.textContent; el.replaceWith(d); });
+    }
+  }
+
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('obdSec')) || {}; } catch (e) {}
   const persist = (d, key) => d.addEventListener('toggle', () => { saved[key] = d.open; try { localStorage.setItem('obdSec', JSON.stringify(saved)); } catch (e) {} });
   const tools = document.getElementById('tab-tools'); if (!tools) return;
@@ -6316,7 +6397,7 @@ snapUI();
 $('#snapClr').onclick = () => { if (snaps.length && confirm(t('snapClr') + '?')) { snaps = []; snapSave(); snapUI(); } };
 { const hd = $('#hudDtc'); if (hd) hd.onclick = e => { e.stopPropagation(); hd.style.display = 'none'; }; }
 
-recUI(); renderAlarms(); sessUI(); sessList();
+recUI(); renderAlarms(); sessUI(); sessList(); moduleToolbarUI();
 function dcInfo() {
   const el = $('#dcInfo'); if (!el) return;
   el.textContent = t('dbSize') + Object.keys(userDesc).length + t('codes');
@@ -6472,6 +6553,8 @@ $('#carName').addEventListener('input', () => { try { localStorage.setItem('carN
 
 carShow(); initBlocks(); rmInit(); profInit();
 $('#bScan').onclick = () => { action = {t: 'scan'}; };
+$('#bPollFound').onclick = () => { action = {t: 'fn', fn: pollFoundModules}; };
+$('#bClearAllOrOne').onclick = clearAllOrOne;
 $('#bBat').onclick = () => runAct(async () => { await batTest(); }, true, t('batTitle'));
 $('#etQ').oninput = etalonUI; etalonUI();
 $('#bDsg').onclick = () => runAct(async () => { await dsgRead(); await restoreFast(); }, true, t('dsgTitle'));
