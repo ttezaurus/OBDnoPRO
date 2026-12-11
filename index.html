@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v80</title>
+<title>OBDnoPRO 02v81</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -460,7 +460,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v80</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v81</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -750,7 +750,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v80';
+const APP_VER = '02v81';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1469,8 +1469,8 @@ Object.assign(LANG.ru, {
   injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
   injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
   injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}). Запись заблокирована.',
-  whatsNewTitle: 'Что нового в 02v80',
-  whatsNewBody: '• Исправлено: ответы блока 12 (Mercedes K-line/KWP) иногда считались пустыми/ошибочными из-за заголовка кадра — теперь распознаются верно.\n• Исправлено: ползунок масштаба интерфейса ошибочно попадал в свёрнутый блок «Автомобиль» — теперь корректно лежит в «Интерфейс» вместе с оформлением и HUD.\n• Исправлено: если запись бэкапа кода форсунки в localStorage не удавалась, это не показывалось — теперь выводится явное предупреждение.\n• Жёсткий таймаут на зависшую BLE-запись (актуально для iOS) — адаптер больше не виснет намертво.\n• Сигнализации по порогам и красная зона оборотов — во вкладке «Монитор».\n• Эксперименты BMW / Mercedes OM64x / BMW CAN — в «Сервис».\n• Справка — отдельный сворачиваемый блок в Настройках.\n• Запись параметра (2E) и кодов форсунок: обязательный бэкап + удержание кнопки.\n• Переводы: если строки нет на текущем языке, подставляется английская.\n• Старые вкладки (словарь, удалённый просмотр, терминал) открываются в новых местах.\n• Таймер BLE-записи очищается после завершения операции; при таймауте команда не отправляется повторно другим методом.\n• Запись кода форсунки полностью блокируется, если резервная копия не сохранилась.'
+  whatsNewTitle: 'Что нового в 02v81',
+  whatsNewBody: '• Добавлен отдельный KWP2000 Core поверх существующего ELM/BLE транспорта: сессии, локальные идентификаторы, ECU ID, DTC, чтение памяти и безопасный декодер известных типов измерений. Непроверенные типы не интерпретируются.\n• Исправлено: ответы блока 12 (Mercedes K-line/KWP) иногда считались пустыми/ошибочными из-за заголовка кадра — теперь распознаются верно.\n• Исправлено: ползунок масштаба интерфейса ошибочно попадал в свёрнутый блок «Автомобиль» — теперь корректно лежит в «Интерфейс» вместе с оформлением и HUD.\n• Исправлено: если запись бэкапа кода форсунки в localStorage не удавалась, это не показывалось — теперь выводится явное предупреждение.\n• Жёсткий таймаут на зависшую BLE-запись (актуально для iOS) — адаптер больше не виснет намертво.\n• Сигнализации по порогам и красная зона оборотов — во вкладке «Монитор».\n• Эксперименты BMW / Mercedes OM64x / BMW CAN — в «Сервис».\n• Справка — отдельный сворачиваемый блок в Настройках.\n• Запись параметра (2E) и кодов форсунок: обязательный бэкап + удержание кнопки.\n• Переводы: если строки нет на текущем языке, подставляется английская.\n• Старые вкладки (словарь, удалённый просмотр, терминал) открываются в новых местах.\n• Таймер BLE-записи очищается после завершения операции; при таймауте команда не отправляется повторно другим методом.\n• Запись кода форсунки полностью блокируется, если резервная копия не сохранилась.'
 });
 Object.assign(LANG.en, {
   writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
@@ -1478,8 +1478,8 @@ Object.assign(LANG.en, {
   injNeedBackup: 'Read injector codes first: a backup of the current code is required',
   injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
   injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}). Writing is blocked.',
-  whatsNewTitle: 'What\'s new in 02v80',
-  whatsNewBody: '• Fixed: module 12 (Mercedes K-line/KWP) replies were sometimes read as empty/erroneous because of the frame header — now parsed correctly.\n• Fixed: the interface scale slider was wrongly nested under the collapsed "Vehicle" section — it now lives in "Interface" together with Appearance and HUD.\n• Fixed: a failed injector-code backup write to localStorage used to pass silently — now a clear warning is shown.\n• Hard timeout on a stuck BLE write (relevant on iOS) — the adapter no longer hangs forever.\n• Threshold alarms and RPM red zone live on the Monitor tab.\n• BMW / Mercedes OM64x / BMW CAN experiments moved to Service.\n• Help is its own collapsible block in Settings.\n• Parameter write (2E) and injector codes: mandatory backup + hold-to-confirm.\n• Translations fall back to English when a string is missing.\n• Old saved tabs (dictionary, remote view, terminal) open in their new homes.\n• BLE write timers are cleared after completion; a timed-out command is not retried through another write method.\n• Injector-code writing is blocked if the backup cannot be saved.'
+  whatsNewTitle: 'What\'s new in 02v81',
+  whatsNewBody: '• Added an isolated KWP2000 Core on the existing ELM/BLE transport: sessions, local identifiers, ECU identification, DTC, memory reads and a safe decoder for known measurement types. Unknown types remain raw.\n• Fixed: module 12 (Mercedes K-line/KWP) replies were sometimes read as empty/erroneous because of the frame header — now parsed correctly.\n• Fixed: the interface scale slider was wrongly nested under the collapsed "Vehicle" section — it now lives in "Interface" together with Appearance and HUD.\n• Fixed: a failed injector-code backup write to localStorage used to pass silently — now a clear warning is shown.\n• Hard timeout on a stuck BLE write (relevant on iOS) — the adapter no longer hangs forever.\n• Threshold alarms and RPM red zone live on the Monitor tab.\n• BMW / Mercedes OM64x / BMW CAN experiments moved to Service.\n• Help is its own collapsible block in Settings.\n• Parameter write (2E) and injector codes: mandatory backup + hold-to-confirm.\n• Translations fall back to English when a string is missing.\n• Old saved tabs (dictionary, remote view, terminal) open in their new homes.\n• BLE write timers are cleared after completion; a timed-out command is not retried through another write method.\n• Injector-code writing is blocked if the backup cannot be saved.'
 });
 Object.assign(LANG.de, {
   writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
@@ -1487,8 +1487,8 @@ Object.assign(LANG.de, {
   injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
   injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
   injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}). Schreiben wird blockiert.',
-  whatsNewTitle: 'Neu in 02v80',
-  whatsNewBody: '• Behoben: Antworten von Steuergerät 12 (Mercedes K-Line/KWP) wurden wegen des Frame-Headers manchmal als leer/fehlerhaft gewertet — jetzt korrekt erkannt.\n• Behoben: Der Oberflächen-Skalierungsregler landete fälschlich im eingeklappten Block „Fahrzeug“ — jetzt korrekt unter „Oberfläche“ zusammen mit Darstellung und HUD.\n• Behoben: Ein fehlgeschlagenes Backup des Injektorcodes in localStorage wurde bisher stillschweigend ignoriert — jetzt erscheint eine klare Warnung.\n• Harte Zeitüberschreitung bei einem hängenden BLE-Schreibvorgang (relevant unter iOS) — der Adapter hängt sich nicht mehr dauerhaft auf.\n• Schwellen-Alarme und Drehzahl-Rotbereich auf der Monitor-Registerkarte.\n• BMW / Mercedes OM64x / BMW CAN-Experimente unter Service.\n• Hilfe ist ein eigener einklappbarer Block in den Optionen.\n• Parameter schreiben (2E) und Injektorcodes: Pflicht-Backup + Halten zum Bestätigen.\n• Übersetzungen fallen auf Englisch zurück, wenn ein Text fehlt.\n• Alte gespeicherte Registerkarten öffnen an den neuen Stellen.\n• BLE-Schreib-Timer werden nach Abschluss entfernt; nach einem Timeout wird der Befehl nicht über eine andere Methode erneut gesendet.\n• Das Schreiben des Injektorcodes wird blockiert, wenn das Backup nicht gespeichert werden kann.'
+  whatsNewTitle: 'Neu in 02v81',
+  whatsNewBody: '• Separater KWP2000-Core auf dem vorhandenen ELM/BLE-Transport hinzugefügt: Sitzungen, lokale Kennungen, ECU-Identifikation, DTC, Speicherlesen und sicherer Decoder bekannter Messwerttypen. Unbekannte Typen bleiben Rohdaten.\n• Behoben: Antworten von Steuergerät 12 (Mercedes K-Line/KWP) wurden wegen des Frame-Headers manchmal als leer/fehlerhaft gewertet — jetzt korrekt erkannt.\n• Behoben: Der Oberflächen-Skalierungsregler landete fälschlich im eingeklappten Block „Fahrzeug“ — jetzt korrekt unter „Oberfläche“ zusammen mit Darstellung und HUD.\n• Behoben: Ein fehlgeschlagenes Backup des Injektorcodes in localStorage wurde bisher stillschweigend ignoriert — jetzt erscheint eine klare Warnung.\n• Harte Zeitüberschreitung bei einem hängenden BLE-Schreibvorgang (relevant unter iOS) — der Adapter hängt sich nicht mehr dauerhaft auf.\n• Schwellen-Alarme und Drehzahl-Rotbereich auf der Monitor-Registerkarte.\n• BMW / Mercedes OM64x / BMW CAN-Experimente unter Service.\n• Hilfe ist ein eigener einklappbarer Block in den Optionen.\n• Parameter schreiben (2E) und Injektorcodes: Pflicht-Backup + Halten zum Bestätigen.\n• Übersetzungen fallen auf Englisch zurück, wenn ein Text fehlt.\n• Alte gespeicherte Registerkarten öffnen an den neuen Stellen.\n• BLE-Schreib-Timer werden nach Abschluss entfernt; nach einem Timeout wird der Befehl nicht über eine andere Methode erneut gesendet.\n• Das Schreiben des Injektorcodes wird blockiert, wenn das Backup nicht gespeichert werden kann.'
 });
 
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
@@ -1894,7 +1894,7 @@ async function send(cmd, to = 5000) {
   }
   // READ-ONLY is an allowlist, not a default classification. Unknown diagnostic
   // services must never pass through merely because cmdClass() returned 'other'.
-  const roReadSvc = ['01','02','03','05','06','07','09','0A','18','1A','19','21','22','23','24','3E'];
+  const roReadSvc = ['01','02','03','05','06','07','09','0A','10','17','18','1A','19','21','22','23','24','3E'];
   if (roMode && hc && cls === 'other' && !roReadSvc.includes(hc.slice(0, 2))) {
     log('read-only: blocked unclassified service ' + hc);
     status(t('roBlocked'));
@@ -2637,7 +2637,7 @@ async function autoProbeOne(m) {
         else m.info.push([k, tx]);
       }
       silent = 0;
-    } else if (!r.h) { if (++silent >= 2) break; } // блок молчит на 22 — не тратим время
+    } else if (!r.response) { if (++silent >= 2) break; } // блок молчит на 22 — не тратим время
     else silent = 0;
   }
   // v43: блок ответил на 3E, но не на UDS 22 (NRC 11/80) — KWP2000: сессия + 1A + 18
@@ -3007,6 +3007,89 @@ function rawRow(e) {
 // v43: KWP2000 поверх CAN (Mercedes W2xx и др.): сессия 10 xx, идентификация 1A xx, коды 18/17. Только чтение.
 const KWP_SESS = ['1003', '1092', '1081'];
 const KWP_IDENT = [['1A86', 'k86'], ['1A87', 'k87'], ['1A90', 'k90'], ['1A9B', 'k9B'], ['1A80', 'k80']];
+
+// v81: isolated KWP2000 service layer. It deliberately reuses the existing
+// serialized ELM/BLE transport and ud() response-pending/header handling.
+// This is not a second Bluetooth implementation and does not send writes.
+const KWP2000 = (() => {
+  const READ_SERVICES = new Set(['17', '18', '1A', '21', '23', '3E']);
+  const byteHex = n => Number(n).toString(16).toUpperCase().padStart(2, '0');
+  const cleanHex = value => {
+    const h = String(value == null ? '' : value).replace(/[\s,:_-]/g, '').toUpperCase();
+    if (!h || h.length % 2 || !/^[0-9A-F]+$/.test(h)) throw new Error('KWP: некорректная HEX-строка');
+    return h;
+  };
+  async function request(service, data = '', timeout = 6000) {
+    const sid = byteHex(parseInt(service, 16));
+    const payload = data ? cleanHex(data) : '';
+    if (!/^(10|18|1A|21|23|3E)$/.test(sid)) throw new Error('KWP: сервис не входит в разрешённый read-only набор: ' + sid);
+    if (sid === '10' && !/^(03|81|92|89)$/.test(payload)) throw new Error('KWP: неизвестный тип диагностической сессии');
+    if (sid !== '10' && !READ_SERVICES.has(sid)) throw new Error('KWP: сервис заблокирован');
+    if (sid === '23' && payload.length !== 8) throw new Error('KWP 23: ожидается 3-байтовый адрес и длина');
+    if (sid === '21' && payload.length !== 2) throw new Error('KWP 21: ожидается один байт локального идентификатора');
+    if (sid === '1A' && payload.length !== 2) throw new Error('KWP 1A: ожидается один байт идентификатора ECU');
+    if (sid === '3E' && payload !== '00') throw new Error('KWP 3E: разрешён только TesterPresent 00');
+    if (sid === '10' && payload === '89' && !expOn()) throw new Error('KWP 10 89: включите экспериментальные функции для VW session');
+    const r = await ud(sid + payload, timeout);
+    return {
+      service: sid, request: sid + payload, raw: r.raw || [], response: r.h || '',
+      positive: !!r.pos, pending: !!r.pend, nrc: r.nrc || null,
+      data: r.pos ? String(r.h || '').slice(2) : '', text: r.text || ''
+    };
+  }
+  async function startSession(kind = '03', timeout = 5000) {
+    const r = await request('10', cleanHex(kind), timeout);
+    return r;
+  }
+  async function readLocalIdentifier(id, timeout = 6000) {
+    return request('21', cleanHex(id), timeout);
+  }
+  async function readEcuIdentification(id, timeout = 6000) {
+    return request('1A', cleanHex(id), timeout);
+  }
+  async function readMemoryByAddress(address, length, timeout = 8000) {
+    const a = cleanHex(address);
+    if (a.length !== 6) throw new Error('KWP 23: адрес должен быть ровно 3 байта');
+    if (!Number.isInteger(length) || length < 1 || length > 255) throw new Error('KWP 23: длина должна быть 1–255 байт');
+    return request('23', a + byteHex(length), timeout);
+  }
+  async function readDtc(timeout = 8000) {
+    let last = null;
+    for (const q of ['1800FF00', '1802FF00', '1801FF00', '17FF00']) {
+      const r = await request(q.slice(0, 2), q.slice(2), timeout);
+      last = r;
+      if (r.positive) return r;
+      if (!r.nrc || !['12', '13'].includes(r.nrc)) return r;
+    }
+    return last;
+  }
+  async function testerPresent(timeout = 3000) { return request('3E', '00', timeout); }
+
+  // Registry contains only formulas present in the supplied Java source and
+  // sufficiently clear to port. Unknown type IDs remain raw, never guessed.
+  const decoders = {
+    0x01: (a,b) => ({value:a*b/5, unit:'rpm'}),
+    0x05: (a,b) => ({value:a*b/10-a*10, unit:'°C'}),
+    0x06: (a,b) => ({value:a*b/1000, unit:'V'}),
+    0x07: (a,b) => ({value:a*b/100, unit:'km/h'}),
+    0x0E: (a,b) => ({value:a*b/200, unit:'bar'}),
+    0x0F: (a,b) => ({value:a*b/100, unit:'ms'}),
+    0x12: (a,b) => ({value:a*b/25, unit:'mbar'}),
+    0x18: (a,b) => ({value:a*b/1000, unit:'A'}),
+    0x20: (a,b) => ({value:b > 127 ? b-256 : b, unit:'°C'}),
+    0x24: (a,b) => ({value:b*10+a*2560, unit:'km'}),
+    0x36: (a,b) => ({value:a*256+b, unit:'count'})
+  };
+  function decodeMeasurement(bytes) {
+    if (!Array.isArray(bytes) || bytes.length < 3 || bytes.slice(0,3).some(x => !Number.isInteger(x) || x < 0 || x > 255))
+      throw new Error('KWP measurement: нужны три байта 0..255');
+    const type = bytes[0], a = bytes[1], b = bytes[2], fn = decoders[type];
+    return fn ? Object.assign({type, raw:bytes.slice(0,3), known:true}, fn(a,b))
+              : {type, raw:bytes.slice(0,3), known:false, value:null, unit:''};
+  }
+  return Object.freeze({request, startSession, readLocalIdentifier, readEcuIdentification,
+    readMemoryByAddress, readDtc, testerPresent, decodeMeasurement});
+})();
 const isAirMod = m => /air.?bag|^air$|\bsrs\b|crash|restraint|подуш/i.test((MODN[m.req] || '') + ' ' + (m.autoName || '')) || ['715', '737'].includes(m.req) || m.resp === '77F';
 // Единое стирание: UDS 14 FFFFFF; если блок не UDS (NRC 11/12/13) или нужна сессия (7F/80) — KWP 14 FF 00 (Mercedes и др.)
 const kwpClr = new Set(); // v61: modules that answered only to KWP 14 FF 00 (skip the UDS 14 FF FF FF that gives NO DATA)
@@ -3108,36 +3191,32 @@ function crafterPumpUI(m) {
 }
 async function kwpSession(m) {
   for (const s of KWP_SESS) {
-    const r = await ud(s, 3000);
-    log('KWP ' + m.req + ' session ' + s + ': ' + (r.pos ? 'OK' : (r.h || 'no answer')));
-    if (r.pos) return s;
+    const r = await KWP2000.startSession(s.slice(2), 3000);
+    log('KWP ' + m.req + ' session ' + s + ': ' + (r.positive ? 'OK' : (r.response || 'no answer')));
+    if (r.positive) return s;
   }
   return null;
 }
 async function kwpIdent(m) {
   const out = []; let silent = 0;
   for (const [c, k] of KWP_IDENT) {
-    const r = await ud(c, 3000);
-    if (r.pos) {
-      const hx = r.h.slice(4), tx = (hx.match(/../g) || []).map(x => parseInt(x, 16)).filter(v => v > 31 && v < 127).map(v => String.fromCharCode(v)).join('').trim();
-      log('KWP ' + m.req + ' ' + c + ': ' + r.h);
+    const r = await KWP2000.readEcuIdentification(c.slice(2), 3000);
+    if (r.positive) {
+      const hx = r.response.slice(4), tx = (hx.match(/../g) || []).map(x => parseInt(x, 16)).filter(v => v > 31 && v < 127).map(v => String.fromCharCode(v)).join('').trim();
+      log('KWP ' + m.req + ' ' + c + ': ' + r.response);
       out.push([k, tx.length >= 3 ? tx : hx.slice(0, 48)]); silent = 0;
-    } else if (!r.h) { if (++silent >= 2) break; }
+    } else if (!r.response) { if (++silent >= 2) break; }
     else silent = 0;
   }
   return out;
 }
 async function kwpDTC(emis) {
   let r = null;
-  for (const c of ['1800FF00', '1802FF00', '1801FF00', '17FF00']) {
-    r = await ud(c, 8000);
-    if (/^5[78]/.test(r.h)) break;
-    if (!r.h || !['12', '13'].includes(r.nrc)) return null; // молчит или другая ошибка — остальные форматы не пробуем
-  }
-  if (!/^5[78]/.test(r.h)) return null;
-  const n = parseInt(r.h.substr(2, 2), 16), rows = [];
-  for (let i = 0; i < n && 4 + i * 6 + 6 <= r.h.length; i++) {
-    const q = r.h.substr(4 + i * 6, 6), hl = q.slice(0, 4).toUpperCase();
+  r = await KWP2000.readDtc(8000);
+  if (!r || !/^5[78]/.test(r.response)) return null;
+  const n = parseInt(r.response.substr(2, 2), 16), rows = [];
+  for (let i = 0; i < n && 4 + i * 6 + 6 <= r.response.length; i++) {
+    const q = r.response.substr(4 + i * 6, 6), hl = q.slice(0, 4).toUpperCase();
     if (hl === '0000') continue;
     rows.push({raw: hl, ftb: '', obd: kwpRaw ? hl : decodeDTC(hl), st: q.slice(4), flags: 'KWP'}); // v51: 2 байта KWP = обычный код SAE (B1101, U1502…): поиск и словарь работают как для P-кодов
   }
