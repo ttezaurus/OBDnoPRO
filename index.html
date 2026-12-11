@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v79</title>
+<title>OBDnoPRO 02v80</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -460,7 +460,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v79</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v80</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -750,7 +750,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v79';
+const APP_VER = '02v80';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1468,27 +1468,27 @@ Object.assign(LANG.ru, {
   writeHoldConfirm: 'Удерживайте, чтобы подтвердить запись параметра (2E). Ошибка может повредить блок.',
   injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
   injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
-  injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}) — запишите его вручную на случай ошибки.\nВсё равно продолжить?',
-  whatsNewTitle: 'Что нового в 02v79',
-  whatsNewBody: '• Исправлено: ответы блока 12 (Mercedes K-line/KWP) иногда считались пустыми/ошибочными из-за заголовка кадра — теперь распознаются верно.\n• Исправлено: ползунок масштаба интерфейса ошибочно попадал в свёрнутый блок «Автомобиль» — теперь корректно лежит в «Интерфейс» вместе с оформлением и HUD.\n• Исправлено: если запись бэкапа кода форсунки в localStorage не удавалась, это не показывалось — теперь выводится явное предупреждение.\n• Жёсткий таймаут на зависшую BLE-запись (актуально для iOS) — адаптер больше не виснет намертво.\n• Сигнализации по порогам и красная зона оборотов — во вкладке «Монитор».\n• Эксперименты BMW / Mercedes OM64x / BMW CAN — в «Сервис».\n• Справка — отдельный сворачиваемый блок в Настройках.\n• Запись параметра (2E) и кодов форсунок: обязательный бэкап + удержание кнопки.\n• Переводы: если строки нет на текущем языке, подставляется английская.\n• Старые вкладки (словарь, удалённый просмотр, терминал) открываются в новых местах.'
+  injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}). Запись заблокирована.',
+  whatsNewTitle: 'Что нового в 02v80',
+  whatsNewBody: '• Исправлено: ответы блока 12 (Mercedes K-line/KWP) иногда считались пустыми/ошибочными из-за заголовка кадра — теперь распознаются верно.\n• Исправлено: ползунок масштаба интерфейса ошибочно попадал в свёрнутый блок «Автомобиль» — теперь корректно лежит в «Интерфейс» вместе с оформлением и HUD.\n• Исправлено: если запись бэкапа кода форсунки в localStorage не удавалась, это не показывалось — теперь выводится явное предупреждение.\n• Жёсткий таймаут на зависшую BLE-запись (актуально для iOS) — адаптер больше не виснет намертво.\n• Сигнализации по порогам и красная зона оборотов — во вкладке «Монитор».\n• Эксперименты BMW / Mercedes OM64x / BMW CAN — в «Сервис».\n• Справка — отдельный сворачиваемый блок в Настройках.\n• Запись параметра (2E) и кодов форсунок: обязательный бэкап + удержание кнопки.\n• Переводы: если строки нет на текущем языке, подставляется английская.\n• Старые вкладки (словарь, удалённый просмотр, терминал) открываются в новых местах.\n• Таймер BLE-записи очищается после завершения операции; при таймауте команда не отправляется повторно другим методом.\n• Запись кода форсунки полностью блокируется, если резервная копия не сохранилась.'
 });
 Object.assign(LANG.en, {
   writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
   writeHoldConfirm: 'Hold to confirm writing the parameter (2E). A mistake can damage the module.',
   injNeedBackup: 'Read injector codes first: a backup of the current code is required',
   injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
-  injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}) — write it down by hand in case something goes wrong.\nContinue anyway?',
-  whatsNewTitle: 'What\'s new in 02v79',
-  whatsNewBody: '• Fixed: module 12 (Mercedes K-line/KWP) replies were sometimes read as empty/erroneous because of the frame header — now parsed correctly.\n• Fixed: the interface scale slider was wrongly nested under the collapsed "Vehicle" section — it now lives in "Interface" together with Appearance and HUD.\n• Fixed: a failed injector-code backup write to localStorage used to pass silently — now a clear warning is shown.\n• Hard timeout on a stuck BLE write (relevant on iOS) — the adapter no longer hangs forever.\n• Threshold alarms and RPM red zone live on the Monitor tab.\n• BMW / Mercedes OM64x / BMW CAN experiments moved to Service.\n• Help is its own collapsible block in Settings.\n• Parameter write (2E) and injector codes: mandatory backup + hold-to-confirm.\n• Translations fall back to English when a string is missing.\n• Old saved tabs (dictionary, remote view, terminal) open in their new homes.'
+  injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}). Writing is blocked.',
+  whatsNewTitle: 'What\'s new in 02v80',
+  whatsNewBody: '• Fixed: module 12 (Mercedes K-line/KWP) replies were sometimes read as empty/erroneous because of the frame header — now parsed correctly.\n• Fixed: the interface scale slider was wrongly nested under the collapsed "Vehicle" section — it now lives in "Interface" together with Appearance and HUD.\n• Fixed: a failed injector-code backup write to localStorage used to pass silently — now a clear warning is shown.\n• Hard timeout on a stuck BLE write (relevant on iOS) — the adapter no longer hangs forever.\n• Threshold alarms and RPM red zone live on the Monitor tab.\n• BMW / Mercedes OM64x / BMW CAN experiments moved to Service.\n• Help is its own collapsible block in Settings.\n• Parameter write (2E) and injector codes: mandatory backup + hold-to-confirm.\n• Translations fall back to English when a string is missing.\n• Old saved tabs (dictionary, remote view, terminal) open in their new homes.\n• BLE write timers are cleared after completion; a timed-out command is not retried through another write method.\n• Injector-code writing is blocked if the backup cannot be saved.'
 });
 Object.assign(LANG.de, {
   writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
   writeHoldConfirm: 'Halten, um das Schreiben des Parameters (2E) zu bestätigen. Ein Fehler kann das Steuergerät beschädigen.',
   injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
   injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
-  injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}) — bitte notieren.\nTrotzdem fortfahren?',
-  whatsNewTitle: 'Neu in 02v79',
-  whatsNewBody: '• Behoben: Antworten von Steuergerät 12 (Mercedes K-Line/KWP) wurden wegen des Frame-Headers manchmal als leer/fehlerhaft gewertet — jetzt korrekt erkannt.\n• Behoben: Der Oberflächen-Skalierungsregler landete fälschlich im eingeklappten Block „Fahrzeug“ — jetzt korrekt unter „Oberfläche“ zusammen mit Darstellung und HUD.\n• Behoben: Ein fehlgeschlagenes Backup des Injektorcodes in localStorage wurde bisher stillschweigend ignoriert — jetzt erscheint eine klare Warnung.\n• Harte Zeitüberschreitung bei einem hängenden BLE-Schreibvorgang (relevant unter iOS) — der Adapter hängt sich nicht mehr dauerhaft auf.\n• Schwellen-Alarme und Drehzahl-Rotbereich auf der Monitor-Registerkarte.\n• BMW / Mercedes OM64x / BMW CAN-Experimente unter Service.\n• Hilfe ist ein eigener einklappbarer Block in den Optionen.\n• Parameter schreiben (2E) und Injektorcodes: Pflicht-Backup + Halten zum Bestätigen.\n• Übersetzungen fallen auf Englisch zurück, wenn ein Text fehlt.\n• Alte gespeicherte Registerkarten öffnen an den neuen Stellen.'
+  injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}). Schreiben wird blockiert.',
+  whatsNewTitle: 'Neu in 02v80',
+  whatsNewBody: '• Behoben: Antworten von Steuergerät 12 (Mercedes K-Line/KWP) wurden wegen des Frame-Headers manchmal als leer/fehlerhaft gewertet — jetzt korrekt erkannt.\n• Behoben: Der Oberflächen-Skalierungsregler landete fälschlich im eingeklappten Block „Fahrzeug“ — jetzt korrekt unter „Oberfläche“ zusammen mit Darstellung und HUD.\n• Behoben: Ein fehlgeschlagenes Backup des Injektorcodes in localStorage wurde bisher stillschweigend ignoriert — jetzt erscheint eine klare Warnung.\n• Harte Zeitüberschreitung bei einem hängenden BLE-Schreibvorgang (relevant unter iOS) — der Adapter hängt sich nicht mehr dauerhaft auf.\n• Schwellen-Alarme und Drehzahl-Rotbereich auf der Monitor-Registerkarte.\n• BMW / Mercedes OM64x / BMW CAN-Experimente unter Service.\n• Hilfe ist ein eigener einklappbarer Block in den Optionen.\n• Parameter schreiben (2E) und Injektorcodes: Pflicht-Backup + Halten zum Bestätigen.\n• Übersetzungen fallen auf Englisch zurück, wenn ein Text fehlt.\n• Alte gespeicherte Registerkarten öffnen an den neuen Stellen.\n• BLE-Schreib-Timer werden nach Abschluss entfernt; nach einem Timeout wird der Befehl nicht über eine andere Methode erneut gesendet.\n• Das Schreiben des Injektorcodes wird blockiert, wenn das Backup nicht gespeichert werden kann.'
 });
 
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
@@ -1763,10 +1763,13 @@ async function kwpReadSend(cmd, to = 5000) {
 // может зависнуть и никогда не резолвиться/не реджектиться, навсегда блокируя txQueue.
 // Жёсткий таймаут гарантирует, что цепочка команд разблокируется и транспорт сбросится.
 function bleWriteTimeout(p, ms, reason) {
-  return Promise.race([
-    p,
-    new Promise((_, rej) => setTimeout(() => rej(new Error('obd:BLE write timeout (' + (reason || 'write') + ')')), ms))
-  ]);
+  return new Promise((res, rej) => {
+    const timer = setTimeout(() => rej(new Error('obd:BLE write timeout (' + (reason || 'write') + ')')), ms);
+    Promise.resolve(p).then(
+      value => { clearTimeout(timer); res(value); },
+      error => { clearTimeout(timer); rej(error); }
+    );
+  });
 }
 function invalidateTransport(reason) {
   txEpoch++;
@@ -1820,6 +1823,10 @@ function send0Unlocked(cmd, to, epoch, ticket) {
         else await bleWriteTimeout(wch.writeValue(d), 1500, cmd);
       }
       catch (e1) {
+        // A timeout means delivery is unknown. Retrying the same diagnostic command
+        // via another GATT method could execute a write/routine twice. Let the outer
+        // handler invalidate the transport and require a fresh connection instead.
+        if (/obd:BLE write timeout/.test(errText(e1))) throw e1;
         log('write: ' + errText(e1) + ', another write method');
         if (wch.properties.write && wch.writeValueWithResponse) await bleWriteTimeout(wch.writeValueWithResponse(d), 1500, cmd);
         else if (wch.properties.writeWithoutResponse && wch.properties.write) await bleWriteTimeout(wch.writeValue(d), 1500, cmd);
@@ -3197,7 +3204,11 @@ async function mbInjWrite(cyl, hex) {
   let backupOk = true, backupErr = '';
   try { localStorage.setItem('injBackup', JSON.stringify({t: Date.now(), vin: car.vin || '', res: injRes})); }
   catch (e) { backupOk = false; backupErr = (e && e.name) || String(e); }
-  if (!backupOk && !confirm(t('injBackupFailed', {cyl: cyl, code: old.code || '?', old: old.hex, err: backupErr}))) return;
+  if (!backupOk) {
+    add(t('injBackupFailed', {cyl: cyl, code: old.code || '?', old: old.hex, err: backupErr}));
+    add('Запись заблокирована: сначала освободите место/исправьте хранилище и повторно сохраните бэкап.');
+    return;
+  }
   const msg = t('injWriteConfirm', {cyl: cyl, hex: hex, code: old.code || '?', old: old.hex});
   if (!(await holdConfirm(msg))) return;
   add('— запись цил.' + cyl + ': ' + old.hex + ' → ' + hex);
