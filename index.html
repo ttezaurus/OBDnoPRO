@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v83</title>
+<title>OBDnoPRO 02v84</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -95,6 +95,10 @@ input[type=range]{padding:0;border:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#f0a020}}
 :root[data-theme="dark"]{--warn:#f0a020}
 h1{display:flex;align-items:baseline;gap:calc(8*var(--u))}
+body.ui-simple [data-adv]{display:none!important}
+.uimode{margin-left:auto;align-self:center;font-size:calc(12*var(--u));font-weight:600;padding:calc(5*var(--u)) calc(12*var(--u));border-radius:calc(999*var(--u));letter-spacing:0;text-transform:none}
+.uimode.on{background:var(--accent);color:#101215;border-color:var(--accent)}
+body.ui-simple #tab-diagnostics .row button,body.ui-simple #modsToolbar button{min-height:calc(52*var(--u));font-size:calc(16*var(--u))}
 #ctl{margin-bottom:calc(8*var(--u))}#ctl button{flex:1;min-height:calc(48*var(--u));font-weight:600}
 #ctl #bMore{flex:none;min-width:calc(52*var(--u))}
 #moreRow{display:none}#moreRow.on{display:flex}
@@ -460,7 +464,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v83</span><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v84</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -511,24 +515,24 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row"><button id="bRead" class="sec" disabled data-i18n="readDtc">Прочитать коды</button><button id="bClear" class="danger" disabled data-i18n="clearDtc">Стереть коды</button></div>
   <div id="dtc"></div>
   <div class="panel-note" data-i18n="stLegend"></div>
-  <h2 data-i18n="m06Title">Тесты бортовых мониторов (режим 06)</h2>
-  <div class="panel-note" data-i18n="m06Note"></div>
-  <div class="row"><button id="bM06" class="sec" disabled data-i18n="m06Btn">Прочитать результаты тестов</button></div>
-  <div id="m06Out" style="overflow-x:auto;font-size:12px"></div>
-<h2 data-i18n="m09Title">Сведения ЭБУ (режим 09)</h2>
-<div class="panel-note" data-i18n="m09Note"></div>
-<div class="row"><button id="bM09" class="sec" disabled data-i18n="m09Btn">Прочитать сведения</button></div>
-<div id="m09Out" style="overflow-x:auto;font-size:12px"></div>
-<h2 data-i18n="gtTitle">Пошаговые проверки</h2>
-<div class="panel-note" data-i18n="gtNote"></div>
-<div class="row"><select id="gtSel" style="flex:1;min-width:0"></select></div>
-<div class="panel-note" id="gtDesc"></div>
-<div class="row"><button id="bGt" class="sec" disabled data-i18n="gtGo">Начать</button><button id="gtOk" style="display:none" data-i18n="gtOk">Готово</button><button id="gtStop" class="danger" style="display:none" data-i18n="gtStopBtn">Стоп</button><button id="gtSave" class="sec" data-i18n="gtSave">Сохранить протокол</button></div>
-<div id="gtOut"></div>
-  <h2 data-i18n="snapTitle">Снимки при появлении кодов</h2>
-  <div class="panel-note" data-i18n="snapNote"></div>
-  <div id="snapList"></div>
-  <div class="row"><button id="snapClr" class="sec" data-i18n="snapClr">Очистить снимки</button></div>
+  <h2 data-adv data-i18n="m06Title">Тесты бортовых мониторов (режим 06)</h2>
+  <div data-adv class="panel-note" data-i18n="m06Note"></div>
+  <div data-adv class="row"><button id="bM06" class="sec" disabled data-i18n="m06Btn">Прочитать результаты тестов</button></div>
+  <div data-adv id="m06Out" style="overflow-x:auto;font-size:12px"></div>
+<h2 data-adv data-i18n="m09Title">Сведения ЭБУ (режим 09)</h2>
+<div data-adv class="panel-note" data-i18n="m09Note"></div>
+<div data-adv class="row"><button id="bM09" class="sec" disabled data-i18n="m09Btn">Прочитать сведения</button></div>
+<div data-adv id="m09Out" style="overflow-x:auto;font-size:12px"></div>
+<h2 data-adv data-i18n="gtTitle">Пошаговые проверки</h2>
+<div data-adv class="panel-note" id="gtWarn" data-i18n="gtNote"></div>
+<div data-adv class="row"><select id="gtSel" style="flex:1;min-width:0"></select></div>
+<div data-adv class="panel-note" id="gtDesc"></div>
+<div data-adv class="row"><button id="bGt" class="sec" disabled data-i18n="gtGo">Начать</button><button id="gtOk" style="display:none" data-i18n="gtOk">Готово</button><button id="gtStop" class="danger" style="display:none" data-i18n="gtStopBtn">Стоп</button><button id="gtSave" class="sec" data-i18n="gtSave">Сохранить протокол</button></div>
+<div data-adv id="gtOut"></div>
+  <h2 data-adv data-i18n="snapTitle">Снимки при появлении кодов</h2>
+  <div data-adv class="panel-note" data-i18n="snapNote"></div>
+  <div data-adv id="snapList"></div>
+  <div data-adv class="row"><button id="snapClr" class="sec" data-i18n="snapClr">Очистить снимки</button></div>
 </section>
 <section id="tab-dblocks" class="tab-panel" role="tabpanel">
   <h2 data-i18n="modsTitle">Блоки (CAN/UDS)</h2>
@@ -539,22 +543,22 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <button id="bClearAllOrOne" class="danger" disabled>Стереть ошибки всех блоков</button>
   </div>
   <div class="row"><label><input type="checkbox" id="scanFast"> <span data-i18n="scanFast">Быстрый скан</span></label></div>
-  <div class="row"><label><input type="checkbox" id="scanFull"> <span data-i18n="scanFull">Полный перебор адресов</span></label></div>
+  <div data-adv class="row"><label><input type="checkbox" id="scanFull"> <span data-i18n="scanFull">Полный перебор адресов</span></label></div>
   <div id="mods"></div><div id="udsOut"></div>
-  <h2 data-i18n="mpTitle">Адреса блоков по маркам</h2>
-  <div class="panel-note" data-i18n="mpNote"></div>
-  <div class="row"><select id="mpSel" style="flex:1;min-width:0"></select></div>
-  <div id="mpView"></div>
-  <div class="row"><button id="bMp" class="sec" disabled data-i18n="mpProbeBtn">Проверить блоки профиля</button><button id="mpStopB" class="sec" data-i18n="gtStopBtn">Стоп</button></div>
-  <div id="mpOut" class="panel-note"></div>
-  <h2 data-i18n="busTitle">Монитор шины CAN</h2>
-  <div class="panel-note" data-i18n="busNote"></div>
-  <div class="row"><input id="busFlt" data-i18n="busFltPh" placeholder="фильтр ID" autocapitalize="characters" style="flex:1;min-width:0"><input id="busSec" type="number" min="2" max="60" value="10" style="width:5em"></div>
-  <div class="row"><button id="bBus" class="sec" disabled data-i18n="busGo">Слушать</button><button id="busStopB" class="sec" data-i18n="busStop">Стоп</button><button id="busSave" class="sec" data-i18n="busCsvBtn">Сохранить CSV</button></div>
-  <div id="busOut" style="overflow-x:auto;font-size:12px"></div>
+  <h2 data-adv data-i18n="mpTitle">Адреса блоков по маркам</h2>
+  <div data-adv class="panel-note" data-i18n="mpNote"></div>
+  <div data-adv class="row"><select id="mpSel" style="flex:1;min-width:0"></select></div>
+  <div data-adv id="mpView"></div>
+  <div data-adv class="row"><button id="bMp" class="sec" disabled data-i18n="mpProbeBtn">Проверить блоки профиля</button><button id="mpStopB" class="sec" data-i18n="gtStopBtn">Стоп</button></div>
+  <div data-adv id="mpOut" class="panel-note"></div>
+  <h2 data-adv data-i18n="busTitle">Монитор шины CAN</h2>
+  <div data-adv class="panel-note" data-i18n="busNote"></div>
+  <div data-adv class="row"><input id="busFlt" data-i18n="busFltPh" placeholder="фильтр ID" autocapitalize="characters" style="flex:1;min-width:0"><input id="busSec" type="number" min="2" max="60" value="10" style="width:5em"></div>
+  <div data-adv class="row"><button id="bBus" class="sec" disabled data-i18n="busGo">Слушать</button><button id="busStopB" class="sec" data-i18n="busStop">Стоп</button><button id="busSave" class="sec" data-i18n="busCsvBtn">Сохранить CSV</button></div>
+  <div data-adv id="busOut" style="overflow-x:auto;font-size:12px"></div>
 </section>
 <section id="tab-ddata" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="reportTitle">Отчёт автомобиля</h2>
+  <h2 data-adv data-i18n="reportTitle">Отчёт автомобиля</h2>
   <div class="row"><input id="odo" type="number" data-i18n="odoPh" placeholder="Одометр, км (вручную)"><button id="bRep" disabled data-i18n="makeReport">Создать отчёт</button></div>
   <div id="repMore" style="display:none">
     <div class="row"><button id="bRepS" class="sec" data-i18n="saveReport">Сохранить отчёт</button><button id="bPrint" class="sec" data-i18n="printReport">Печать / PDF</button></div>
@@ -564,12 +568,12 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <textarea id="repComment" rows="3" style="width:100%" data-i18n="repCommentPh" placeholder="Комментарий мастера / рекомендации (в отчёт для клиента)"></textarea>
   </div>
   <div id="report"></div><div id="clientRep"></div>
-  <h2 data-i18n="connHistTitle">История подключений</h2>
+  <h2 data-adv data-i18n="connHistTitle">История подключений</h2>
   <div class="panel-note" data-i18n="connHistNote"></div>
   <div id="connList"></div><pre id="connView" style="white-space:pre-wrap;font-size:12px"></pre>
   <div class="row"><button id="connAll" class="sec" data-i18n="connSaveAll">Сохранить всё</button><button id="connClr" class="sec" data-i18n="clear">Очистить</button></div>
-  <h2 data-i18n="repHistTitle">История отчётов</h2><div id="repHist"></div><pre id="repDiff"></pre>
-  <h2 data-i18n="copies">Копии параметров</h2>
+  <h2 data-adv data-i18n="repHistTitle">История отчётов</h2><div id="repHist"></div><pre id="repDiff"></pre>
+  <h2 data-adv data-i18n="copies">Копии параметров</h2>
   <div class="panel-note" data-i18n="copiesNote">Каждое успешное чтение параметра сохраняется здесь автоматически: это резервная копия перед любыми изменениями.</div>
   <div class="row"><button id="bmCsv" class="sec" data-i18n="exportCsv">Экспорт CSV</button><button id="bmCopClr" class="sec" data-i18n="clear">Очистить</button></div>
   <div id="bmCopies"></div>
@@ -583,7 +587,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </details>
 </section>
 <section id="tab-blocks" class="tab-panel" role="tabpanel">
-  <h2>Скан DID с эталоном (только чтение)</h2>
+  <h2 data-adv>Скан DID с эталоном (только чтение)</h2>
   <div class="row"><input id="dsReq" value="7E0" size="4"> <input id="dsResp" value="7E8" size="4"> <input id="dsFrom" value="F400" size="5"> <input id="dsTo" value="F4FF" size="5"> <button id="dsGo" type="button">Скан</button> <button id="dsStop" type="button">Стоп</button></div>
   <textarea id="dsRef" rows="6" style="width:100%">Напряжение клеммы 30 В=11.74
 Напряжение АКБ мВ=11740
@@ -602,21 +606,21 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row"><button id="dsExport" type="button" class="sec">Экспорт накопленных DID (JSON)</button><button id="dsClear" type="button" class="sec">Очистить накопленные</button><span id="dsLearnCount" class="panel-note">Наблюдений: 0</span></div>
   <pre id="dsOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <div class="panel-note" data-i18n="stLegend"></div>
-  <h2 data-i18n="blockTitle">Блок</h2>
+  <h2 data-adv data-i18n="blockTitle">Блок</h2>
   <div class="row"><select id="bmSel" style="flex:1;min-width:0"></select></div>
   <div class="row"><input id="bmReq" data-i18n="bmReqPh" placeholder="запрос, напр. 7E0" autocapitalize="characters"><input id="bmResp" data-i18n="bmRespPh" placeholder="ответ, напр. 7E8" autocapitalize="characters"></div>
   <div class="panel-note" data-i18n="bmNote">Блоки появляются после «Найти блоки» или из профиля. Адрес можно ввести вручную. CAN 11/29 бит; на K-Line — экспериментальный скан KWP (BMW).</div>
-  <h2 data-i18n="safeOps">Безопасные операции</h2>
+  <h2 data-adv data-i18n="safeOps">Безопасные операции</h2>
   <div class="row"><button id="bmInfo" class="sec" data-i18n="ident">Идентификация</button><button id="bmDtc" class="sec" data-i18n="blockDtc">Ошибки блока</button><button id="bmClr" class="danger" data-i18n="clearBlockDtc">Стереть ошибки блока</button></div>
   <div class="row"><input id="bmDid" data-i18n="bmDidPh" placeholder="параметр (DID), напр. F190" autocapitalize="characters"><button id="bmRead" class="sec" data-i18n="readDid">Прочитать (22)</button></div>
   <div class="row"><input id="bmLid" data-i18n="bmLidPh" placeholder="группа (21), напр. 01 или 01-08" autocapitalize="characters"><button id="bmGrp" class="sec" data-i18n="bmGrpBtn">Группы (21)</button></div>
   <div class="row" id="bmPre"></div>
   <div id="bmOut"></div>
-  <h2><span data-i18n="dsgTitle">DSG 0AM: сцепления</span> <small style="color:var(--warn)">· тест</small></h2>
+  <h2 data-adv><span data-i18n="dsgTitle">DSG 0AM: сцепления</span> <small style="color:var(--warn)">· тест</small></h2>
   <div class="panel-note" data-i18n="dsgNote"></div>
   <div class="row"><button id="bDsg" class="sec" disabled data-i18n="dsgRead">Запросить значения</button></div>
   <div id="dsgOut"></div>
-  <h2 data-i18n="batTitle">Тест АКБ</h2>
+  <h2 data-adv data-i18n="batTitle">Тест АКБ</h2>
   <div class="panel-note" data-i18n="batNote"></div>
   <div class="row"><button id="bBat" class="sec" disabled data-i18n="batRun">Проверить аккумулятор</button></div>
   <div id="batOut"></div>
@@ -625,23 +629,23 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <div class="row"><input id="etQ" data-i18n="etPh" placeholder="адрес или название" autocapitalize="characters"></div>
     <div id="etOut"></div>
   </details>
-  <h2 data-i18n="serviceMenu">Сервисное меню</h2>
+  <h2 data-adv data-i18n="serviceMenu">Сервисное меню</h2>
   <div class="panel-note" data-i18n="serviceNote">Процедуры из ваших профилей, сгруппированные по назначению: сервисные сбросы, прокачка, тесты исполнительных механизмов, адаптации. Готовых процедур под конкретные машины в приложении нет: их добавляют вы по документации.</div>
   <div id="svcMenu"></div>
   <details id="expDet" style="margin-top:calc(18*var(--u))"><summary style="color:var(--danger);font-weight:600" data-i18n="exp">⚠ Экспериментально</summary>
     <div class="warn" data-i18n="expWarn">Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Seed/Key (27) поддерживается ограниченно: автоматический сценарий только для CR4_NFZ Level 1; остальные профили доступны лишь в калькуляторе и требуют проверки ЭБУ/ПО. Неверный ключ может вызвать блокировку попыток. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.</div>
     <label style="display:block;margin:calc(8*var(--u)) 0"><input type="checkbox" id="expOn"> <span data-i18n="expAccept">Я понимаю риск, включить экспериментальные функции</span></label>
     <div id="expBox" style="display:none">
-      <h2 data-i18n="writeTitle">Запись параметра (2E)</h2>
+      <h2 data-adv data-i18n="writeTitle">Запись параметра (2E)</h2>
       <div class="row"><input id="wDid" data-i18n="didPh" placeholder="DID, напр. 0600" autocapitalize="characters"><input id="wVal" data-i18n="valuePh" placeholder="новое значение (hex)" autocapitalize="characters"></div>
       <div class="row"><label><input type="checkbox" id="wSess" checked> <span data-i18n="extSession">расширенная сессия (10 03) перед записью</span></label></div>
       <div class="row"><button id="wGo" class="danger" data-i18n="writeGo">Записать (с копией и проверкой)</button></div>
       <div class="panel-note" data-i18n="writeNote">Длина нового значения должна совпадать с текущей. Откат: кнопка «↩ записать» у сохранённой копии.</div>
-      <h2 data-i18n="chainTitle">Цепочка команд (UDS)</h2>
+      <h2 data-adv data-i18n="chainTitle">Цепочка команд (UDS)</h2>
       <textarea id="chTxt" data-i18n="chainPh" placeholder="По команде в строке, hex. Например:&#10;1003&#10;3E00"></textarea>
       <div class="row" style="margin-top:calc(6*var(--u))"><button id="chS1" class="sec">10 03</button><button id="chS2" class="sec">3E 00</button></div><div class="panel-note">SecurityAccess (27) запускается только через отдельный подтверждённый профиль; ручная отправка через цепочку заблокирована.</div>
       <div class="row"><button id="chGo" class="danger" data-i18n="chainGo">Выполнить цепочку</button></div>
-      <h2 data-i18n="saveChain">Сохранить цепочку как процедуру</h2>
+      <h2 data-adv data-i18n="saveChain">Сохранить цепочку как процедуру</h2>
       <div class="row"><input id="spName" data-i18n="chainNamePh" placeholder="Название, напр. Сброс сервиса масла"><select id="spCat"><option value="service" data-i18n="catService">Сервисный сброс</option><option value="fuel" data-i18n="catFuel">Прокачка / топливо</option><option value="actuator" data-i18n="catActuator">Тест исполнительных</option><option value="adapt" data-i18n="catAdapt">Адаптации</option><option value="other" data-i18n="catOther">Прочее</option></select></div>
       <div class="row"><button id="spSave" class="sec" data-i18n="saveToProfile">Сохранить в профиль</button></div>
     </div>
@@ -651,11 +655,11 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div id="toolsMain">
   <h2 data-i18n="langTitle">Язык</h2>
   <div id="flags" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-label="Русский" title="Русский">🇷🇺</button><button type="button" data-lang="en" aria-label="English" title="English">🇬🇧</button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch">🇩🇪</button></div>
-  <h2 data-i18n="profTitle">Профиль</h2>
-  <div class="row"><input id="profName" data-i18n="profNamePh" placeholder="Ваше имя (видит вторая сторона)" autocomplete="off"></div>
-  <div class="panel-note" id="profId"></div>
-  <div class="panel-note" data-i18n="trustTitle">Доверенные устройства</div>
-  <div id="trustList"></div>
+  <h2 data-adv data-i18n="profTitle">Профиль</h2>
+  <div data-adv class="row"><input id="profName" data-i18n="profNamePh" placeholder="Ваше имя (видит вторая сторона)" autocomplete="off"></div>
+  <div data-adv class="panel-note" id="profId"></div>
+  <div data-adv class="panel-note" data-i18n="trustTitle">Доверенные устройства</div>
+  <div data-adv id="trustList"></div>
   <h2 data-i18n="thTitle">Оформление</h2>
   <div class="row" id="thRow"><button type="button" class="sec" data-th="buds" data-i18n="thBuds">BUDS</button><button type="button" class="sec" data-th="a76" data-i18n="thA76">A76 Tiefseeblau</button><button type="button" class="sec" data-th="classic" data-i18n="thClassic">Классика</button><button type="button" class="sec" data-th="graphite" data-i18n="thGraphite">Графит</button><button type="button" class="sec" data-th="light" data-i18n="thLight">Светлая</button></div>
   <div class="row"><label class="thc"><span data-i18n="thAccent">Свой акцент</span><input type="color" id="thColor" value="#3d7deb"></label><button type="button" id="thView" class="sec" data-i18n="thViewTbl">Параметры: таблица</button><button type="button" id="thReset" class="sec" data-i18n="thReset">Сбросить</button></div>
@@ -684,6 +688,9 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <input id="navLift" type="range" min="0" max="80" step="8" style="flex:1;min-width:calc(100*var(--u))"><b id="navLiftVal"></b>
   </div>
         <div class="row" id="rpmWarnWrap" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
+  <div data-adv class="subhead" data-i18n="uiCodeSet">Кодовое слово продвинутого режима</div>
+  <div data-adv class="row"><input id="uiCodeNew" type="text" autocomplete="off" spellcheck="false" data-i18n="uiCodeSetPh" placeholder="новое слово" style="flex:1;min-width:0"><button id="uiCodeSave" class="sec" type="button" data-i18n="uiCodeSave">Сохранить слово</button></div>
+  <div class="panel-note" id="uiNote" data-i18n="uiCodeNote"></div>
   <h2 data-i18n="helpTitle">Справка</h2>
   <div class="panel-note" id="helpProto" data-i18n="helpProtoText" style="white-space:pre-line;font-size:calc(13*var(--u))"></div>
   <div id="helpBody"></div>
@@ -691,7 +698,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   </div>
 </section>
 <section id="tab-dsetup" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="setupTitle">Настройка диагностики</h2>
+  <h2 data-adv data-i18n="setupTitle">Настройка диагностики</h2>
 <div class="row" style="align-items:center">
     <span data-i18n="minVLbl">Минимальное напряжение для стирания, В</span>
     <input id="minV" type="number" inputmode="decimal" min="6" max="14" step="0.1" style="width:calc(90*var(--u))">
@@ -703,7 +710,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   </div>
 <div class="row"><label><input type="checkbox" id="roCb"> <span data-i18n="roMode">Безопасное чтение</span></label></div>
 
-  <h2 data-i18n="profiles">Профили машин</h2>
+  <h2 data-adv data-i18n="profiles">Профили машин</h2>
   <div class="panel-note" data-i18n="profilesNote">Профиль (JSON) описывает блоки, параметры и процедуры конкретной модели. Свои данные добавляете вы сами.</div>
   <div class="row"><select id="prSel" style="flex:1;min-width:0"></select><button id="prEx" class="sec" data-i18n="example">Пример</button><button id="prDel" class="sec" data-i18n="delete">Удалить</button></div>
   <div class="row"><input type="file" id="prFile" accept=".json,application/json"><button id="prAddT" class="sec" data-i18n="addFromText">Добавить из текста</button></div>
@@ -736,7 +743,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   </details>
 </section>
 <section id="tab-dict" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="dictTitle">Словарь ошибок</h2>
+  <h2 data-adv data-i18n="dictTitle">Словарь ошибок</h2>
   <div class="panel-note" data-i18n="dictNote">Свои расшифровки кодов поверх встроенных. Строки вида <code>P0123;Описание</code> (разделитель ; , или табуляция) или JSON {"P0123":"Описание"}. Используйте тексты, на которые у вас есть права.</div>
   <textarea id="dcTxt" data-i18n="dictPh" placeholder="P0123;Датчик положения дросселя: высокий сигнал"></textarea>
   <div class="row" style="margin-top:calc(6*var(--u))"><input type="file" id="dcFile" accept=".csv,.txt,.json"><button id="dcAdd" class="sec" data-i18n="add">Добавить</button><button id="dcClr" class="sec" data-i18n="clearDict">Очистить словарь</button></div>
@@ -748,7 +755,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   </div>
 </section>
 <section id="tab-remote" class="tab-panel" role="tabpanel">
-  <h2 data-i18n="rmTitle">Удалённый просмотр</h2>
+  <h2 data-adv data-i18n="rmTitle">Удалённый просмотр</h2>
   <div class="panel-note" data-i18n="rmNote"></div>
   <div class="row"><button id="rmHost" class="sec" data-i18n="rmHost"></button><button id="rmView" class="sec" data-i18n="rmView"></button><button id="rmOff" class="sec" data-i18n="rmOff"></button></div>
   <div id="rmBox" style="display:none"><div class="panel-note" id="rmStep"></div><textarea id="rmCode" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
@@ -758,13 +765,13 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </section>
 <section id="tab-term" class="tab-panel" role="tabpanel">
   <div id="toolsTerm">
-  <h2 data-i18n="termTitle">Терминал ELM327</h2>
+  <h2 data-adv data-i18n="termTitle">Терминал ELM327</h2>
   <div class="row"><input id="tIn" data-i18n="termPh" placeholder="например ATDP или 0100" autocapitalize="characters" autocomplete="off"><button id="tSend" class="sec" disabled data-i18n="send">Отправить</button></div>
   <div class="row"><button id="bProbe" class="sec" disabled data-i18n="probeBtn">Зонд протокола (только чтение)</button></div>
   <div class="row"><button id="bGw" class="sec" disabled data-i18n="gwBtn">Зонд шлюза VAG (только чтение)</button></div>
   <div class="row"><button id="tSave" class="sec" data-i18n="termSave">Сохранить лог терминала</button><button id="tClr" class="sec" data-i18n="termClear">Очистить</button></div>
   <div id="tOut"></div>
-  <h2 data-i18n="logTitle">Технический лог</h2>
+  <h2 data-adv data-i18n="logTitle">Технический лог</h2>
   <div class="row"><button id="logSave" class="sec" type="button">Сохранить технический лог</button></div>
   <details><summary data-i18n="showLog">Показать лог обмена</summary><pre id="log"></pre></details>
   </div>
@@ -776,7 +783,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v83';
+const APP_VER = '02v84';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1499,8 +1506,8 @@ Object.assign(LANG.ru, {
   injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
   injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
   injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}). Запись заблокирована.',
-  whatsNewTitle: 'Что нового в 02v83',
-  whatsNewBody: '• Новое: сведения ЭБУ (режим 09) — калибровка CALID/CVN, имя ЭБУ, серийный номер двигателя и счётчики IUPR.\\n• Новое: пошаговые проверки — холодный пуск, поездка, обороты на месте, пропуски зажигания по цилиндрам (до/после).\\n• Новое: адреса блоков для 30 марок с подбором по VIN и безопасной проверкой 3E00; поддержка BMW-расширенной адресации.\\n• Новое: пассивный монитор шины CAN (ATMA) с частотами и меняющимися байтами, экспорт CSV.\\n• Расшифровки кодов: +9533 стандартных описаний OBDex (CC0).\\n• Новые PID: лямбда-зонды 3–4 рядов 1–2 (16, 17, 1A, 1B, 26, 27, 2A, 35–3B) и давление EVAP 54.'
+  whatsNewTitle: 'Что нового в 02v84',
+  whatsNewBody: '• Новое: два режима интерфейса, переключатель в шапке. «Простой» — монитор, определение автомобиля, поиск блоков, чтение и удаление ошибок, крупные кнопки. «Продвинутый» — все функции, включается вводом кодового слова (по умолчанию ELM327, меняется в Настройках).\n• «Инфо» блока: добавлены название системы (F197), номер версии ПО (F189), имя и версия ODX (F19E, F1A2), версия железа (F1A3).\n• Предупреждение о безопасности у пошаговых проверок теперь всегда рядом с кнопкой.'
 });
 Object.assign(LANG.en, {
   writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
@@ -1508,8 +1515,8 @@ Object.assign(LANG.en, {
   injNeedBackup: 'Read injector codes first: a backup of the current code is required',
   injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
   injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}). Writing is blocked.',
-  whatsNewTitle: 'What\'s new in 02v83',
-  whatsNewBody: '• New: ECU information (mode 09) — CALID/CVN, ECU name, engine serial number and IUPR counters.\\n• New: guided tests — cold start, drive, stationary revs, per-cylinder misfire (before/after).\\n• New: module addresses for 30 makes, VIN matching and safe 3E00 check; BMW extended addressing.\\n• New: passive CAN bus monitor (ATMA) with rates and changing bytes, CSV export.\\n• Code descriptions: +9533 OBDex generic titles (CC0).\\n• New PIDs: O2 sensors 3–4 of banks 1–2 (16, 17, 1A, 1B, 26, 27, 2A, 35–3B) and EVAP pressure 54.'
+  whatsNewTitle: 'What\'s new in 02v84',
+  whatsNewBody: '• New: two interface modes, switch in the header. Simple — monitor, vehicle identification, module scan, read and clear codes, large buttons. Advanced — everything, unlocked with a code word (default ELM327, change it in Settings).\n• Module Info: system name (F197), SW version number (F189), ODX name and version (F19E, F1A2), HW version (F1A3).\n• The guided-test safety note now stays next to the button.'
 });
 Object.assign(LANG.de, {
   writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
@@ -1517,8 +1524,8 @@ Object.assign(LANG.de, {
   injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
   injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
   injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}). Schreiben wird blockiert.',
-  whatsNewTitle: 'Neu in 02v83',
-  whatsNewBody: '• Neu: Steuergeräte-Info (Modus 09) — CALID/CVN, Steuergerätename, Motorseriennummer und IUPR-Zähler.\\n• Neu: geführte Tests — Kaltstart, Fahrt, Drehzahl im Stand, Zündaussetzer je Zylinder (vorher/nachher).\\n• Neu: Steuergeräteadressen für 30 Marken mit FIN-Zuordnung und sicherer 3E00-Prüfung; BMW-Erweiterte Adressierung.\\n• Neu: passiver CAN-Bus-Monitor (ATMA) mit Raten und sich ändernden Bytes, CSV-Export.\\n• Fehlertexte: +9533 OBDex-Standardtitel (CC0).\\n• Neue PIDs: Lambdasonden 3–4 der Bänke 1–2 und EVAP-Druck 54.'
+  whatsNewTitle: 'Neu in 02v84',
+  whatsNewBody: '• Neu: zwei Oberflächenmodi, Schalter in der Kopfzeile. Einfach — Monitor, Fahrzeugerkennung, Steuergerätesuche, Fehler lesen und löschen, große Tasten. Experte — alle Funktionen, per Codewort (Standard ELM327, änderbar in den Einstellungen).\n• Steuergeräte-Info: Systemname (F197), SW-Versionsnummer (F189), ODX-Name und -Version (F19E, F1A2), HW-Version (F1A3).\n• Der Sicherheitshinweis der geführten Tests bleibt beim Knopf.'
 });
 
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
@@ -4113,7 +4120,7 @@ async function udsInfo(m) {
       await kwpSession(m).catch(e => { if (fatalErr(e)) throw e; });
       (await kwpIdent(m)).forEach(([k, v]) => out.push((AUTO_LBL[k] || k) + ': ' + v));
     } else {
-      for (const [d, n] of [['F190', 'VIN'], ['F187', 'Part Number'], ['F188', 'SW Version'], ['F191', 'HW Version'], ['F18C', 'Serial Number'], ['F194', 'SW Version (add)']]) {
+      for (const [d, n] of [['F197', 'System Name'], ['F190', 'VIN'], ['F187', 'Part Number'], ['F189', 'SW Version No.'], ['F19E', 'ODX File'], ['F1A2', 'ODX Version'], ['F1A3', 'HW Version (VW)'], ['F188', 'SW Version'], ['F191', 'HW Version'], ['F18C', 'Serial Number'], ['F194', 'SW Version (add)']]) {
         const h = (await ud('22' + d, 5000)).h;
         if (!h.startsWith('62' + d)) continue;
         const tt = (h.slice(6).match(/../g) || []).map(x => parseInt(x, 16)).filter(c => c > 31 && c < 127).map(c => String.fromCharCode(c)).join('');
@@ -6386,8 +6393,65 @@ function applyLanguage(lang) {
   dcInfo();
   try { vehUI(); auditUI(); roUI(); } catch (e) {}
   try { gtSelUI(); mpUI(); } catch (e) {}
+  try { uiBtn(); } catch (e) {}
 
   if (remote.role === 'viewer' && remote.ready && performance.now() - remote.rx < 6000) setConn('ok', 'rmOnView');
+}
+
+// ===== v84 strings =====
+Object.assign(LANG.ru, {"uiSimple": "Простой", "uiAdv": "Продвинутый", "uiAdvTitle": "Продвинутый режим", "uiAdvBody": "Здесь функции для специалистов: тесты мониторов, профили блоков, монитор шины, сервисные процедуры, запись параметров, терминал ELM327. Неверное действие может вывести блок из строя. Чтобы продолжить, введите кодовое слово.", "uiCodePh": "кодовое слово", "uiCodeBad": "Неверное кодовое слово", "uiOk": "Включить", "uiCancel": "Отмена", "uiCodeSet": "Кодовое слово продвинутого режима", "uiCodeSetPh": "новое слово (пусто — по умолчанию)", "uiCodeSave": "Сохранить слово", "uiCodeSaved": "Кодовое слово сохранено", "uiCodeNote": "Простой режим: монитор, определение автомобиля, поиск блоков, чтение и удаление ошибок. Переход в продвинутый — только по кодовому слову. Если вы его забыли, очистите данные сайта в браузере (вместе с историей).", "uiToSimple": "Простой режим включён"});
+Object.assign(LANG.en, {"uiSimple": "Simple", "uiAdv": "Advanced", "uiAdvTitle": "Advanced mode", "uiAdvBody": "Specialist functions: monitor tests, module profiles, bus monitor, service procedures, parameter writes, ELM327 terminal. A wrong action can damage a module. Enter the code word to continue.", "uiCodePh": "code word", "uiCodeBad": "Wrong code word", "uiOk": "Enable", "uiCancel": "Cancel", "uiCodeSet": "Advanced mode code word", "uiCodeSetPh": "new word (empty = default)", "uiCodeSave": "Save word", "uiCodeSaved": "Code word saved", "uiCodeNote": "Simple mode: monitor, vehicle identification, module scan, reading and clearing codes. Advanced mode requires the code word. If you forget it, clear the site data in the browser (including history).", "uiToSimple": "Simple mode on"});
+Object.assign(LANG.de, {"uiSimple": "Einfach", "uiAdv": "Experte", "uiAdvTitle": "Expertenmodus", "uiAdvBody": "Funktionen für Fachleute: Monitortests, Steuergeräteprofile, Busmonitor, Serviceroutinen, Parameter schreiben, ELM327-Terminal. Eine falsche Aktion kann ein Steuergerät beschädigen. Zum Fortfahren das Codewort eingeben.", "uiCodePh": "Codewort", "uiCodeBad": "Falsches Codewort", "uiOk": "Aktivieren", "uiCancel": "Abbrechen", "uiCodeSet": "Codewort für den Expertenmodus", "uiCodeSetPh": "neues Wort (leer = Standard)", "uiCodeSave": "Wort speichern", "uiCodeSaved": "Codewort gespeichert", "uiCodeNote": "Einfacher Modus: Monitor, Fahrzeugerkennung, Steuergerätesuche, Fehler lesen und löschen. Der Expertenmodus erfordert das Codewort. Vergessen? Websitedaten im Browser löschen (inkl. Verlauf).", "uiToSimple": "Einfacher Modus aktiv"});
+
+// ---- v84: два режима интерфейса (простой / продвинутый) ----
+const UI_ADV_TABS = ['ddata', 'blocks', 'dsetup', 'dict', 'remote', 'term'];
+let uiMode = 'simple'; try { uiMode = localStorage.getItem('uiMode') === 'adv' ? 'adv' : 'simple'; } catch (e) {}
+const UI_CODE_DEF = 'ELM327';
+const uiCodeWord = () => { try { return localStorage.getItem('uiCode') || UI_CODE_DEF; } catch (e) { return UI_CODE_DEF; } };
+const uiNorm = x => String(x || '').trim().toUpperCase().replace(/\s+/g, '');
+function uiMark() {
+  document.querySelectorAll('h2[data-adv]').forEach(h => { const d = h.closest('details'); if (d && !d.hasAttribute('data-adv') && d.querySelector('h2') === h) d.setAttribute('data-adv', ''); });
+  document.querySelectorAll('.subbar button').forEach(b => { if (UI_ADV_TABS.includes(b.dataset.t)) b.setAttribute('data-adv', ''); });
+  const keys = new Set([...document.querySelectorAll('h2[data-adv][data-i18n]')].map(h => h.dataset.i18n));
+  document.querySelectorAll('#tab-tools h3[data-i18n]').forEach(h => { if (keys.has(h.dataset.i18n) && h.parentElement && h.parentElement.id !== 'toolsMain') h.parentElement.setAttribute('data-adv', ''); });
+}
+function uiBtn() { const b = document.getElementById('uiMode'); if (b) { b.textContent = t(uiMode === 'adv' ? 'uiAdv' : 'uiSimple'); b.classList.toggle('on', uiMode === 'adv'); } }
+function uiApply() {
+  try { uiMark(); } catch (e) { log('! ui: ' + errText(e)); }
+  document.body.classList.toggle('ui-simple', uiMode !== 'adv');
+  uiBtn();
+  if (uiMode !== 'adv') {
+    const cur = document.querySelector('.tab-panel.active'), nm = cur ? cur.id.replace('tab-', '') : '';
+    if (UI_ADV_TABS.includes(nm)) { try { activateTab(nm === 'dict' || nm === 'remote' || nm === 'term' ? 'tools' : 'diagnostics'); } catch (e) {} }
+  }
+}
+function uiAsk() {
+  return new Promise(res => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center';
+    const bx = document.createElement('div');
+    bx.style.cssText = 'background:var(--card);color:var(--text);border:1px solid var(--line);padding:calc(18*var(--u));border-radius:calc(16*var(--u));width:min(92vw,calc(420*var(--u)));box-sizing:border-box';
+    const h = document.createElement('b'); h.style.fontSize = 'calc(17*var(--u))'; h.textContent = t('uiAdvTitle');
+    const p = document.createElement('div'); p.style.cssText = 'margin:calc(10*var(--u)) 0;color:var(--muted);font-size:calc(14*var(--u));line-height:1.45'; p.textContent = t('uiAdvBody');
+    const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'uiCodeIn'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'characters'); inp.placeholder = t('uiCodePh'); inp.style.cssText = 'width:100%;box-sizing:border-box';
+    const er = document.createElement('div'); er.style.cssText = 'color:var(--danger);min-height:1.3em;font-size:calc(13*var(--u));margin-top:4px';
+    const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '8px';
+    const no = document.createElement('button'); no.type = 'button'; no.className = 'sec'; no.textContent = t('uiCancel');
+    const ok = document.createElement('button'); ok.type = 'button'; ok.id = 'uiCodeOk'; ok.textContent = t('uiOk');
+    row.append(no, ok); bx.append(h, p, inp, er, row); ov.appendChild(bx); document.body.appendChild(ov);
+    const done = v => { ov.remove(); res(v); };
+    const tryOk = () => { if (uiNorm(inp.value) === uiNorm(uiCodeWord())) done(true); else { er.textContent = t('uiCodeBad'); inp.select(); } };
+    ok.onclick = tryOk; no.onclick = () => done(false);
+    inp.onkeydown = e => { if (e.key === 'Enter') tryOk(); else if (e.key === 'Escape') done(false); };
+    ov.onclick = e => { if (e.target === ov) done(false); };
+    setTimeout(() => inp.focus(), 50);
+  });
+}
+async function uiToggle() {
+  if (uiMode === 'adv') { uiMode = 'simple'; status(t('uiToSimple')); }
+  else { if (!(await uiAsk())) return; uiMode = 'adv'; }
+  try { localStorage.setItem('uiMode', uiMode); } catch (e) {}
+  uiApply();
 }
 
 // ===== v83 strings =====
@@ -7025,6 +7089,7 @@ function buildSubbars() {
   }));
 }
 function activateTab(name) {
+  if (uiMode !== 'adv' && UI_ADV_TABS.includes(name)) name = (tabNav[name] === 'diagnostics') ? 'diagnostics' : 'tools'; // v84: простой режим
   const g = tabNav[name] || name;
   document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === g ? 'true' : 'false'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
@@ -7501,7 +7566,7 @@ function buildHelp() {
     const wn = document.createElement('div'); wn.setAttribute('data-whatsnew', '1');
     const h = document.createElement('h3'); h.setAttribute('data-i18n', 'whatsNewTitle'); h.style.cssText = 'font-size:15px;margin:14px 0 4px';
     h.textContent = t('whatsNewTitle');
-    const p = document.createElement('div'); p.className = 'panel-note'; p.setAttribute('data-i18n', 'whatsNewBody');
+    const p = document.createElement('div'); p.className = 'panel-note'; p.id = 'wnBody'; p.setAttribute('data-i18n', 'whatsNewBody');
     p.style.cssText = 'white-space:pre-line;font-size:calc(13*var(--u))';
     p.textContent = t('whatsNewBody');
     wn.append(h, p); box.appendChild(wn);
@@ -7516,6 +7581,7 @@ function buildHelp() {
       hh.setAttribute('data-i18n', key); hh.style.cssText = 'font-size:15px;margin:14px 0 4px';
       sec.appendChild(hh); groups.set(key, sec); box.appendChild(sec);
     }
+    { const sp = n.closest('.tab-panel'); if ((h && h.hasAttribute('data-adv')) || n.closest('[data-adv]') || (sp && UI_ADV_TABS.includes(sp.id.replace('tab-', '')))) n.setAttribute('data-adv', ''); } // v84
     groups.get(key).appendChild(n);
   });
 }
@@ -7570,6 +7636,10 @@ window.addEventListener('resize', applyGu); applyGu();
   r.value = w; THR['12'] = [w, w + 1000];
   r.oninput = () => { const v = parseInt(r.value); if (v >= 2000 && v <= 12000) { THR['12'] = [v, v + 1000]; try { localStorage.setItem('rpmWarn', String(v)); } catch (e) {} } };
 }
+// v84 handlers
+$('#uiMode').onclick = () => { uiToggle(); };
+$('#uiCodeSave').onclick = () => { const v = ($('#uiCodeNew').value || '').trim(); try { if (v) localStorage.setItem('uiCode', v); else localStorage.removeItem('uiCode'); } catch (e) {} $('#uiCodeNew').value = ''; status(t('uiCodeSaved')); };
+uiApply();
 window.obdBusy = () => !!(running || reconnecting || action);
 })();
 
