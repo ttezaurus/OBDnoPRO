@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v84</title>
+<title>OBDnoPRO 02v86</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -464,7 +464,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v84</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v86</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -783,7 +783,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v84';
+const APP_VER = '02v86';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1458,9 +1458,9 @@ Object.assign(LANG.de, {"m06Title": "Tests der On-Board-Monitore (Modus 06)", "m
 Object.assign(LANG.en, {statusProbingMod: 'Identifying module {a} ({i}/{n})', modSummary: 'Modules: {n} · with codes: {bad} · identified: {id}'});
 Object.assign(LANG.ru, {statusProbingMod: 'Опрос блока {a} ({i}/{n})', modSummary: 'Блоков: {n} · с ошибками: {bad} · опознано: {id}'});
 Object.assign(LANG.de, {statusProbingMod: 'Modul {a} wird abgefragt ({i}/{n})', modSummary: 'Module: {n} · mit Fehlern: {bad} · erkannt: {id}'});
-Object.assign(LANG.ru, {statusUdsProbe: 'OBD-II молчит, ищу блоки по UDS…', statusUdsOnly: 'Режим «только UDS»: {p}. PID не опрашиваются, блоки ищутся автоматически (вкладка «Сервис»).', scanFull: 'Полный перебор адресов (медленно; по умолчанию пропускается, если блоки найдены широким опросом)', subSettings: 'Настройки', subTerm: 'Терминал', termSave: 'Сохранить лог терминала', termClear: 'Очистить', clearAllPrompt: 'Стереть коды в блоках ({n}): {names}? Пропущено блоков: {s} (подушки безопасности, повторы адресов и сомнительные пары). Сначала лучше прочитать и сохранить коды.', clearAllSkipped: 'Пропущено блоков: {s} (подушки, повторы, сомнительные адреса)'});
-Object.assign(LANG.en, {statusUdsProbe: 'OBD-II is silent, looking for modules via UDS…', statusUdsOnly: 'UDS-only mode: {p}. PIDs are not polled, modules are found automatically (Service tab).', scanFull: 'Full address sweep (slow; skipped by default when broadcast queries found modules)', subSettings: 'Settings', subTerm: 'Terminal', termSave: 'Save terminal log', termClear: 'Clear', clearAllPrompt: 'Clear codes in {n} modules: {names}? Skipped: {s} (airbags, duplicate addresses, doubtful pairs). Better read and save the codes first.', clearAllSkipped: 'Modules skipped: {s} (airbags, duplicates, doubtful addresses)'});
-Object.assign(LANG.de, {statusUdsProbe: 'OBD-II schweigt, Module werden per UDS gesucht…', statusUdsOnly: 'Nur-UDS-Modus: {p}. PIDs werden nicht abgefragt, Module werden automatisch gesucht (Service).', scanFull: 'Vollständiger Adressscan (langsam; standardmäßig übersprungen, wenn Broadcast-Abfragen Module fanden)', subSettings: 'Optionen', subTerm: 'Terminal', termSave: 'Terminal-Log speichern', termClear: 'Leeren', clearAllPrompt: 'Codes in {n} Modulen löschen: {names}? Übersprungen: {s} (Airbag, doppelte Adressen, unsichere Paare). Vorher Codes lesen und sichern.', clearAllSkipped: 'Module übersprungen: {s} (Airbag, Duplikate, unsichere Adressen)'});
+Object.assign(LANG.ru, {statusUdsProbe: 'OBD-II молчит, ищу блоки по UDS…', statusUdsOnly: 'Режим «только UDS»: {p}. PID не опрашиваются, блоки ищутся автоматически (вкладка «Сервис»).', scanFull: 'Полный перебор адресов (медленно; рекомендуется, если нужно проверить все физические адреса)', subSettings: 'Настройки', subTerm: 'Терминал', termSave: 'Сохранить лог терминала', termClear: 'Очистить', clearAllPrompt: 'Стереть коды в блоках ({n}): {names}? Пропущено блоков: {s} (подушки безопасности, повторы адресов и сомнительные пары). Сначала лучше прочитать и сохранить коды.', clearAllSkipped: 'Пропущено блоков: {s} (подушки, повторы, сомнительные адреса)', restoreIncomplete: 'Восстановление ELM не полностью ({n}) — см. журнал', unclassifiedBlocked: 'Неизвестный диагностический сервис {s} заблокирован', updBusy: 'Идёт операция — обновление применится после её завершения', updReady: 'Вышло обновление', updBtn: 'Обновить'});
+Object.assign(LANG.en, {statusUdsProbe: 'OBD-II is silent, looking for modules via UDS…', statusUdsOnly: 'UDS-only mode: {p}. PIDs are not polled, modules are found automatically (Service tab).', scanFull: 'Full address sweep (slow; recommended when you need every physical address checked)', subSettings: 'Settings', subTerm: 'Terminal', termSave: 'Save terminal log', termClear: 'Clear', clearAllPrompt: 'Clear codes in {n} modules: {names}? Skipped: {s} (airbags, duplicate addresses, doubtful pairs). Better read and save the codes first.', clearAllSkipped: 'Modules skipped: {s} (airbags, duplicates, doubtful addresses)', restoreIncomplete: 'ELM restore incomplete ({n}) — see the log', unclassifiedBlocked: 'Unknown diagnostic service {s} blocked', updBusy: 'Operation in progress — update will apply when it finishes', updReady: 'Update available', updBtn: 'Reload'});
+Object.assign(LANG.de, {statusUdsProbe: 'OBD-II schweigt, Module werden per UDS gesucht…', statusUdsOnly: 'Nur-UDS-Modus: {p}. PIDs werden nicht abgefragt, Module werden automatisch gesucht (Service).', scanFull: 'Vollständiger Adressscan (langsam; empfohlen, wenn alle physischen Adressen geprüft werden sollen)', subSettings: 'Optionen', subTerm: 'Terminal', termSave: 'Terminal-Log speichern', termClear: 'Leeren', clearAllPrompt: 'Codes in {n} Modulen löschen: {names}? Übersprungen: {s} (Airbag, doppelte Adressen, unsichere Paare). Vorher Codes lesen und sichern.', clearAllSkipped: 'Module übersprungen: {s} (Airbag, Duplikate, unsichere Adressen)', restoreIncomplete: 'ELM-Wiederherstellung unvollständig ({n}) — siehe Log', unclassifiedBlocked: 'Unbekannter Diagnosedienst {s} blockiert', updBusy: 'Aktion läuft — Update wird danach angewendet', updReady: 'Update verfügbar', updBtn: 'Aktualisieren'});
 Object.assign(LANG.ru, {clearConfirmDtc2: 'Стереть коды (режим 04)? Если после этого по UDS останется запись, приложение сразу же сотрёт и её (14 FFFFFF) тем же подтверждением — отдельно нажимать не нужно.', statusClearingUdsLeft: 'Стирание остатка через UDS…', clearedOk2: 'Коды стёрты. Остаток через UDS:\n{r}', clearOneMod: 'Стереть коды в блоке {r}'});
 Object.assign(LANG.en, {clearConfirmDtc2: 'Clear codes (mode 04)? If a UDS record remains afterwards, the app clears it too (14 FFFFFF) under this same confirmation — no second tap needed.', statusClearingUdsLeft: 'Clearing the UDS leftover…', clearedOk2: 'Codes cleared. UDS leftover:\n{r}', clearOneMod: 'Clear codes in module {r}'});
 Object.assign(LANG.de, {clearConfirmDtc2: 'Codes löschen (Modus 04)? Bleibt danach ein UDS-Eintrag übrig, löscht die App ihn gleich mit (14 FFFFFF) — kein zweiter Tap nötig.', statusClearingUdsLeft: 'UDS-Rest wird gelöscht…', clearedOk2: 'Codes gelöscht. UDS-Rest:\n{r}', clearOneMod: 'Codes in Modul {r} löschen'});
@@ -1506,8 +1506,8 @@ Object.assign(LANG.ru, {
   injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
   injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
   injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}). Запись заблокирована.',
-  whatsNewTitle: 'Что нового в 02v84',
-  whatsNewBody: '• Новое: два режима интерфейса, переключатель в шапке. «Простой» — монитор, определение автомобиля, поиск блоков, чтение и удаление ошибок, крупные кнопки. «Продвинутый» — все функции, включается вводом кодового слова (по умолчанию ELM327, меняется в Настройках).\n• «Инфо» блока: добавлены название системы (F197), номер версии ПО (F189), имя и версия ODX (F19E, F1A2), версия железа (F1A3).\n• Предупреждение о безопасности у пошаговых проверок теперь всегда рядом с кнопкой.'
+  whatsNewTitle: 'Что нового в 02v86',
+  whatsNewBody: '• На базе 02v85: безопаснее работа с неизвестными сервисами (понятный отказ вместо сырой ошибки), надёжнее восстановление ELM с локализованным статусом.\n• ISO-TP: лимит размера multi-frame, явный лог битых sequence, защита от partial-ответов.\n• Mode 09: fallback на физические адреса найденных блоков, если functional молчит.\n• Скан: уточнены подписи полного перебора; Service Worker сообщает, если обновление ждёт конца операции.\n• Локализация захардкоженных русских строк статуса.'
 });
 Object.assign(LANG.en, {
   writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
@@ -1515,8 +1515,8 @@ Object.assign(LANG.en, {
   injNeedBackup: 'Read injector codes first: a backup of the current code is required',
   injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
   injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}). Writing is blocked.',
-  whatsNewTitle: 'What\'s new in 02v84',
-  whatsNewBody: '• New: two interface modes, switch in the header. Simple — monitor, vehicle identification, module scan, read and clear codes, large buttons. Advanced — everything, unlocked with a code word (default ELM327, change it in Settings).\n• Module Info: system name (F197), SW version number (F189), ODX name and version (F19E, F1A2), HW version (F1A3).\n• The guided-test safety note now stays next to the button.'
+  whatsNewTitle: 'What\'s new in 02v86',
+  whatsNewBody: '• Built on 02v85: safer handling of unknown diagnostic services (clear status instead of a raw error), more reliable ELM restore with a localized status message.\n• ISO-TP: multi-frame size limit, explicit log of bad sequence numbers, protection against partial replies.\n• Mode 09: falls back to physical addresses of found modules when the functional request is silent.\n• Scan: clearer full-sweep labels; Service Worker tells you when an update is waiting for the current operation to finish.\n• Localized previously hardcoded Russian status strings.'
 });
 Object.assign(LANG.de, {
   writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
@@ -1524,8 +1524,8 @@ Object.assign(LANG.de, {
   injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
   injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
   injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}). Schreiben wird blockiert.',
-  whatsNewTitle: 'Neu in 02v84',
-  whatsNewBody: '• Neu: zwei Oberflächenmodi, Schalter in der Kopfzeile. Einfach — Monitor, Fahrzeugerkennung, Steuergerätesuche, Fehler lesen und löschen, große Tasten. Experte — alle Funktionen, per Codewort (Standard ELM327, änderbar in den Einstellungen).\n• Steuergeräte-Info: Systemname (F197), SW-Versionsnummer (F189), ODX-Name und -Version (F19E, F1A2), HW-Version (F1A3).\n• Der Sicherheitshinweis der geführten Tests bleibt beim Knopf.'
+  whatsNewTitle: 'Neu in 02v86',
+  whatsNewBody: '• Auf 02v85 aufgebaut: sicherer Umgang mit unbekannten Diagnosediensten (klare Meldung statt Rohfehler), zuverlässigeres ELM-Restore mit lokalisierter Statuszeile.\n• ISO-TP: Größenlimit für Multi-Frame, explizites Log bei falscher Sequenz, Schutz vor Teilantworten.\n• Mode 09: Fallback auf physische Adressen gefundener Module, wenn Functional still ist.\n• Scan: klarere Beschriftung des Vollscans; Service Worker meldet, wenn ein Update auf das Ende der laufenden Aktion wartet.\n• Zuvor hart codierte russische Statuszeilen lokalisiert.'
 });
 
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
@@ -1945,11 +1945,12 @@ async function send(cmd, to = 5000) {
   // READ-ONLY is an allowlist, not a default classification. Unknown diagnostic
   // services must never pass through merely because cmdClass() returned 'other'.
   const roReadSvc = ['01','02','03','05','06','07','09','0A','10','17','18','1A','19','21','22','23','24','3E'];
-  if (roMode && hc && cls === 'other' && !roReadSvc.includes(hc.slice(0, 2))) {
-    log('read-only: blocked unclassified service ' + hc);
-    status(t('roBlocked'));
-    if (!demo) auditAdd(Object.assign(rec, {ro: 1, res: 'UNCLASSIFIED_BLOCKED'}));
-    return ['7F' + hc.slice(0, 2) + '22'];
+  if (hc && cls === 'other' && !roReadSvc.includes(hc.slice(0, 2))) {
+    // Не отправляем в адаптер и не подделываем ответ ECU — только лог/аудит/статус.
+    log('safety: blocked unclassified diagnostic service ' + hc);
+    try { status(t('unclassifiedBlocked', {s: hc.slice(0, 2)})); } catch (e) {}
+    if (!demo) auditAdd(Object.assign(rec, {blocked:1, res:'UNCLASSIFIED_BLOCKED'}));
+    throw new Error('obd:unclassified diagnostic service blocked: ' + hc.slice(0, 2));
   }
   if (cls === 'other') return sendRaw(cmd, to);
   if (roMode) { // безопасное чтение: всё, что стирает/пишет/меняет сессию, не уходит в адаптер
@@ -2529,12 +2530,21 @@ async function udsOnlyProbe() {
 function flagsUI() { document.querySelectorAll('#flags button').forEach(b => b.classList.toggle('on', b.dataset.lang === currentLang)); }
 
 async function restore() {
-  try { await ceaReset(); } catch (e) {}
+  const failed = [];
+  try { await ceaReset(); } catch (e) { failed.push('CEA reset: ' + errText(e)); }
   for (const c of ['ATZ', 'ATE0', 'ATL0', 'ATS0', 'ATH0', 'ATAT2', 'ATSP' + savedProto()]) {
-    try { if (c === 'ATZ') await sendZ(4000); else await send(c, 5000); } catch (e) {}
+    try { if (c === 'ATZ') await sendZ(4000); else await send(c, 5000); }
+    catch (e) { failed.push(c + ': ' + errText(e)); }
   }
-  try { await applyCRA(); } catch (e) {}
-  try { await send(wwh ? '22F400' : '0100', 20000); } catch (e) {}
+  try { await applyCRA(); } catch (e) { failed.push('ATCRA restore: ' + errText(e)); }
+  try { await send(wwh ? '22F400' : '0100', 20000); } catch (e) { failed.push('post-restore probe: ' + errText(e)); }
+  if (failed.length) {
+    log('RESTORE INCOMPLETE (' + failed.length + '): ' + failed.join(' | '));
+    status(t('restoreIncomplete', {n: failed.length}));
+    return {ok:false, errors:failed};
+  }
+  log('ELM state restored');
+  return {ok:true, errors:[]};
 }
 function hexBody(lines) {
   let h = '';
@@ -2785,7 +2795,12 @@ async function scanMods(verifyOnly) {
   // одиночный сбой команды не должен убивать весь скан
   const tp = async (c, to) => { try { return await send(c, to); } catch (e) { if (/obd:disconnected/.test(errText(e))) throw e; log('! scan ' + c + ': ' + errText(e)); return null; } };
   try {
-    // 11 бит: фильтр только 7xx (без него адаптер захлёбывается обычным трафиком шины, например на Mercedes). 29 бит: ответ 18DAF1<блок> (ISO 15765-4).
+    // Снимаем ATCRA, оставшийся от pickPrimary()/предыдущего физического опроса.
+    // ATCF/ATCM — CAN ID filter/mask и не отменяют ATCRA receive-address filter.
+    const clearRx = await tp('ATAR', 3000);
+    if (!clearRx || !clearRx.some(l => /^OK$/i.test(String(l).trim()))) throw new Error('ATCRA receive filter could not be cleared; aborting wide scan');
+    // 11 бит: ограничиваем CAN IDs маской 7xx, но принимаем ответы всех ECU.
+    // 29 бит: ответ 18DAF1<блок> (ISO 15765-4).
     for (const c of c29 ? ['ATSP7', 'ATH1', 'ATCF18DAF100', 'ATCM1FFFFF00', 'ATST32'] : ['ATSP6', 'ATH1', 'ATCF700', 'ATCM700', 'ATST32']) await tp(c, 5000);
     // 1) Автообнаружение: функциональный 0100, кто ответил — тот на шине. Запрос ECU = ответ − 8.
     await tp(c29 ? 'ATSHDB33F1' : 'ATSH7DF', 2000);
@@ -2835,9 +2850,10 @@ async function scanMods(verifyOnly) {
     }
     await tp('ATST32', 2000);
     // 2) Физический перебор (3E00, ничего не пишется) — находит блоки, которые не отвечают на 0100. Сначала 7E0–7E7.
-    const order = [], full = !!($('#scanFull') && $('#scanFull').checked), skipSweep = !full && found.filter(f => !/^(7E[0-7]|7F1)$/.test(f.req)).length >= 3;
-    if (skipSweep) log('scan: ' + found.length + ' modules found by broadcast/functional queries, address sweep skipped (tick the full-sweep box to force)');
-    else if (c29) { if (fast) order.push(0x10, 0x18); else for (let k = 0; k < 256; k++) if (k !== 0xF1) order.push(k); }
+    const order = [];
+    // Полный sweep — единственный способ проверить физические адреса, не отвечающие
+    // на функциональные запросы. Количество уже найденных ECU не доказывает полноту.
+    if (c29) { if (fast) order.push(0x10, 0x18); else for (let k = 0; k < 256; k++) if (k !== 0xF1) order.push(k); }
     else {
       for (let id = 0x7E0; id <= 0x7E7; id++) order.push(id);
       const seen = new Set(order); seen.add(0x7DF);
@@ -4017,7 +4033,7 @@ async function didScan() { // перебор 22 xxxx у блока, сравне
   o.textContent += 'Готово: ответили ' + ans + (stopScan ? ' (остановлено)' : '') + '. ★ — совпали значения с эталоном (не целые или ≥40).';
 }
 async function restoreFast() {
-  try { await ceaReset(); } catch (e) { if (fatalErr(e)) throw e; }
+  try { await ceaReset(); } catch (e) { if (fatalErr(e)) throw e; else log('restoreFast ceaReset: ' + errText(e)); }
   if (demo || wwh || !/CAN/.test(protoName)) return restore();
   try {
     const c29 = /CAN 29/.test(protoName);
@@ -4026,8 +4042,11 @@ async function restoreFast() {
     if (c29) await physEcm();
     const r = await send('0100', 8000);
     if (r.some(l => /^41/.test(l.replace(/\s/g, '')))) return;
-  } catch (e) { if (fatalErr(e)) throw e; }
-  await restore();
+  } catch (e) {
+    if (fatalErr(e)) throw e;
+    log('restoreFast probe failed, full restore: ' + errText(e));
+  }
+  return restore();
 }
 async function udsSetup(m) {
   // K-Line / KWP physical addressing (2-byte BMW-style or 81 xx F1)
@@ -5444,7 +5463,7 @@ function initBlocks() {
     r.onload = () => { try { profileAdd(JSON.parse(r.result)); } catch (x) { alert(t('profileInvalidJson') + x.message); } };
     r.readAsText(f); e.target.value = '';
   };
-  $('#expOn').onchange = () => { $('#expBox').style.display = expOn() ? 'block' : 'none'; copiesUI(); };
+  $('#expOn').onchange = () => { const on = expOn(); $('#expBox').style.display = on ? 'block' : 'none'; if (on) log('experimental functions enabled by user'); copiesUI(); };
   $('#wGo').onclick = () => { if (roGuard()) return; const m = bmMod(); if (m) writeDid(m, $('#wDid').value, $('#wVal').value); };
   $('#chS1').onclick = () => { $('#chTxt').value = '1003'; };
   $('#chS2').onclick = () => { $('#chTxt').value = '3E00'; };
@@ -6464,19 +6483,43 @@ Object.assign(LANG.de, {"m09Title": "Steuergeräte-Info (Modus 09)", "m09Note": 
 // ---- v83 [Mearman obd-read]: CAN-кадры с заголовками (ATH1) → собранные ISO-TP сообщения по ID отправителя ----
 function canMsgs(lines) {
   const acc = {}, out = [], plain = [];
+  const MAX_ISO_TP = 4096; // bytes — guard against garbage multi-frame streams
   for (const l0 of lines || []) {
     const l = String(l0).replace(/\s/g, '').toUpperCase();
     const m = l.match(/^(7[0-9A-F]{2}|18DA[0-9A-F]{4})([0-3][0-9A-F]+)$/);
     if (!m || l.length < 7) { plain.push(l0); continue; }
     const id = m[1], d = m[2], pci = d[0];
-    if (pci === '0') { const n = parseInt(d[1], 16); out.push({id, hex: d.slice(2, 2 + n * 2)}); }
-    else if (pci === '1') { acc[id] = {need: parseInt(d.slice(1, 4), 16), hex: d.slice(4)}; }
-    else if (pci === '2' && acc[id]) { acc[id].hex += d.slice(2); }
-    if (acc[id] && acc[id].hex.length >= acc[id].need * 2) { out.push({id, hex: acc[id].hex.slice(0, acc[id].need * 2)}); delete acc[id]; }
+    if (pci === '0') {
+      const n = parseInt(d[1], 16), payload = d.slice(2, 2 + n * 2);
+      if (payload.length === n * 2) out.push({id, hex: payload});
+    } else if (pci === '1') {
+      const need = parseInt(d.slice(1, 4), 16), payload = d.slice(4);
+      if (need > 0 && need <= MAX_ISO_TP && payload.length <= need * 2) acc[id] = {need, hex:payload, next:1, bad:false};
+      else if (need > MAX_ISO_TP) log('ISO-TP: rejected oversized First Frame need=' + need + ' id=' + id);
+    } else if (pci === '2' && acc[id]) {
+      const seq = parseInt(d[1], 16), a = acc[id];
+      if (seq !== a.next) {
+        if (!a.bad) log('ISO-TP: bad sequence id=' + id + ' expected=' + a.next + ' got=' + seq);
+        a.bad = true; a.hex = '';
+      } else if (!a.bad) {
+        a.hex += d.slice(2);
+        if (a.hex.length > a.need * 2 + 8) { a.bad = true; a.hex = ''; log('ISO-TP: payload overflow id=' + id); }
+      }
+      a.next = (a.next + 1) & 0x0F;
+    }
+    const a = acc[id];
+    if (a && !a.bad && a.hex.length >= a.need * 2) {
+      out.push({id, hex:a.hex.slice(0, a.need * 2)}); delete acc[id];
+    } else if (a && a.bad) {
+      out.push({id, hex:a.hex, part:true, invalidSequence:true}); delete acc[id];
+    }
   }
-  for (const id of Object.keys(acc)) out.push({id, hex: acc[id].hex, part: true});
+  for (const id of Object.keys(acc)) {
+    if (acc[id].bad) log('ISO-TP: incomplete/bad multi-frame left in buffer id=' + id);
+    out.push({id, hex:acc[id].hex, part:true, invalidSequence:!!acc[id].bad});
+  }
   // без заголовков (демо, клоны): обычная склейка кадров
-  if (!out.length) for (const h of joinFrames(plain)) out.push({id: '', hex: h});
+  if (!out.length) for (const h of joinFrames(plain)) out.push({id:'', hex:h});
   return out;
 }
 const ascTrim = h => (h.match(/../g) || []).map(x => parseInt(x, 16)).map(c => c > 31 && c < 127 ? String.fromCharCode(c) : ' ').join('').replace(/\s+/g, ' ').trim();
@@ -6524,15 +6567,47 @@ async function mode09Read() {
   const ask = async c => { try { return canMsgs(await send(c, 10000)); } catch (e) { if (fatalErr(e)) throw e; return []; } };
   const res = {};
   try {
-    await send('ATH1', 3000); if (primCRA) await send('ATAR', 3000);
+    await send('ATH1', 3000);
+    if (primCRA) await send('ATAR', 3000);
+    // Mode 09 is a functional OBD request. Never inherit a physical ATSH
+    // from the last selected ECU; use the protocol's functional address.
+    await send('ATSH' + (/CAN 29/.test(protoName) ? '18DB33F1' : '7DF'), 3000);
+    const validMsgs = lines => canMsgs(lines).filter(r => !r.part && !r.invalidSequence);
+    const ask09 = async c => validMsgs(await send(c, 10000));
     const sup = {};
-    for (const r of await ask('0900')) { const i = idxEven(r.hex, '4900'); if (i < 0 || r.hex.length < i + 12) continue; const v = parseInt(r.hex.slice(i + 4, i + 12), 16) >>> 0; sup[r.id] = []; for (let k = 0; k < 32; k++) if (v & (0x80000000 >>> k)) sup[r.id].push(k + 1); }
-    const pids = [...new Set(Object.values(sup).flat())].filter(p => p !== 0x20 && p !== 0x01 && p !== 0x03 && p !== 0x05 && p !== 0x07 && p !== 0x09).sort((a, b) => a - b);
+    for (const r of await ask09('0900')) { const i = idxEven(r.hex, '4900'); if (i < 0 || r.hex.length < i + 12) continue; const v = parseInt(r.hex.slice(i + 4, i + 12), 16) >>> 0; sup[r.id] = []; for (let k = 0; k < 32; k++) if (v & (0x80000000 >>> k)) sup[r.id].push(k + 1); }
+    let pids = [...new Set(Object.values(sup).flat())].filter(p => p !== 0x20 && p !== 0x01 && p !== 0x03 && p !== 0x05 && p !== 0x07 && p !== 0x09).sort((a, b) => a - b);
     out.textContent = '';
+    // Fallback: some ECUs answer Mode 09 only on physical addressing.
+    if (!pids.length) {
+      const phys = [];
+      try {
+        // foundMods — глобальный список после «Найти блоки» / профиля; локальный found[] живёт только внутри scan*
+        const src = (typeof foundMods !== 'undefined' && foundMods && foundMods.length) ? foundMods : [];
+        for (const m of src) {
+          if (!m || !m.req || m.closed || m.weak) continue;
+          if (/^7[0-9A-F]{2}$/.test(m.req) || /^DA[0-9A-F]{2}F1$/.test(m.req)) phys.push(m);
+        }
+      } catch (e) {}
+      for (const m of phys.slice(0, 8)) {
+        try {
+          await send('ATSH' + (/^DA/.test(m.req) ? ('18' + m.req) : m.req), 2000);
+          if (m.resp) try { await send('ATCRA' + m.resp, 2000); } catch (e) {}
+          for (const r of await ask09('0900')) {
+            const i = idxEven(r.hex, '4900'); if (i < 0 || r.hex.length < i + 12) continue;
+            const v = parseInt(r.hex.slice(i + 4, i + 12), 16) >>> 0;
+            sup[r.id] = []; for (let k = 0; k < 32; k++) if (v & (0x80000000 >>> k)) sup[r.id].push(k + 1);
+          }
+        } catch (e) { if (fatalErr(e)) throw e; }
+      }
+      try { await send('ATSH' + (/CAN 29/.test(protoName) ? '18DB33F1' : '7DF'), 2000); } catch (e) {}
+      pids = [...new Set(Object.values(sup).flat())].filter(p => p !== 0x20 && p !== 0x01 && p !== 0x03 && p !== 0x05 && p !== 0x07 && p !== 0x09).sort((a, b) => a - b);
+      if (pids.length) log('mode 09: functional silent, physical fallback found PIDs on ' + Object.keys(sup).length + ' ECU');
+    }
     if (!pids.length) { put(t('m09None'), 'var(--warn)'); return; }
     for (const p of pids) {
       const ph = p.toString(16).toUpperCase().padStart(2, '0');
-      for (const r of await ask('09' + ph)) {
+      for (const r of await ask09('09' + ph)) {
         const i = idxEven(r.hex, '49' + ph); if (i < 0) continue;
         (res[r.id] = res[r.id] || {})[p] = m09Decode(p, r.hex.slice(i + 4));
       }
@@ -7656,9 +7731,18 @@ if ('serviceWorker' in navigator) {
         const d = document.createElement('div');
         d.id = 'updBar';
         d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;background:#1c69d4;color:#fff;padding:10px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px';
-        d.innerHTML = '<span>Вышло обновление</span><button id="updBtn" style="background:#fff;color:#111;border:0;border-radius:8px;padding:6px 12px;font-weight:600">Обновить</button>';
+        const msg = (typeof t === 'function' ? t('updReady') : null) || 'Вышло обновление';
+        const btnL = (typeof t === 'function' ? t('updBtn') : null) || 'Обновить';
+        d.innerHTML = '<span id="updMsg">' + msg + '</span><button id="updBtn" style="background:#fff;color:#111;border:0;border-radius:8px;padding:6px 12px;font-weight:600">' + btnL + '</button>';
         document.body.appendChild(d);
         document.getElementById('updBtn').onclick = () => {
+          if (window.obdBusy && window.obdBusy()) {
+            const m = document.getElementById('updMsg');
+            if (m) m.textContent = (typeof t === 'function' ? t('updBusy') : null) || 'Идёт операция — обновление применится после её завершения';
+            const wait = () => { if (window.obdBusy && window.obdBusy()) { setTimeout(wait, 1500); return; } if (worker) worker.postMessage({type: 'SKIP_WAITING'}); else location.reload(); };
+            wait();
+            return;
+          }
           if (worker) worker.postMessage({type: 'SKIP_WAITING'});
           else location.reload();
         };
