@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v86</title>
+<title>OBDnoPRO 02v87</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -321,6 +321,13 @@ details[open]>summary{margin-bottom:8px}
 .prm,.warn,#log,textarea,select,input:not([type=checkbox]){
   border-radius:10px!important
 }
+/* v85 FIX: ниже 16px вычисленного размера шрифта мобильный Safari/Chrome при фокусе
+   на поле ввода зумит страницу и сдвигает её (жалоба: "при нажатии на поле зумится
+   экран, страница сдвигается"). При уменьшенном масштабе интерфейса (--u < 1) любое
+   поле без собственного крупного font-size («Терминал ELM», «Терминал блока», JSON
+   профиля и т.п.) опускалось ниже 16px. Жёсткий пол на 16px — без отключения
+   user-scalable (это сломало бы обычный pinch-to-zoom и доступность). */
+textarea,select,input:not([type=checkbox]){font-size:max(16px,1em)!important}
 .card.mod{box-shadow:none;border-left:3px solid var(--accent)!important}
 .card.mod .mst{font-weight:700}
 #dtc .card,#mods .card{margin-bottom:8px}
@@ -464,7 +471,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v86</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v87</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -783,7 +790,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v86';
+const APP_VER = '02v87';
 document.getElementById('appVersion').textContent = APP_VER;
 (() => {
 'use strict';
@@ -1506,8 +1513,8 @@ Object.assign(LANG.ru, {
   injNeedBackup: 'Сначала «Прочитать коды форсунок»: нужен бэкап текущего кода',
   injWriteConfirm: 'Записать в цилиндр {cyl} байты {hex}?\nСейчас: {code} ({old}).\nМеняет настройки подачи в ЭБУ. Бэкап сохранён. Удерживайте для подтверждения.',
   injBackupFailed: 'НЕ УДАЛОСЬ сохранить бэкап в localStorage ({err})!\nТекущий код цил.{cyl}: {code} ({old}). Запись заблокирована.',
-  whatsNewTitle: 'Что нового в 02v86',
-  whatsNewBody: '• На базе 02v85: безопаснее работа с неизвестными сервисами (понятный отказ вместо сырой ошибки), надёжнее восстановление ELM с локализованным статусом.\n• ISO-TP: лимит размера multi-frame, явный лог битых sequence, защита от partial-ответов.\n• Mode 09: fallback на физические адреса найденных блоков, если functional молчит.\n• Скан: уточнены подписи полного перебора; Service Worker сообщает, если обновление ждёт конца операции.\n• Локализация захардкоженных русских строк статуса.'
+  whatsNewTitle: 'Что нового в 02v87',
+  whatsNewBody: '• Восстановлен богатый формат профилей (identification/transport/provenance, sessionReq/securityReq у блока, access/riskLevel/unit у DID, кнопка «✎ Запись» у rw-параметров, значок ⚿ там, где нужен SecurityAccess) — был случайно откачен в плоский формат.\n• Исправлен скрытый баг автоопроса блоков (autoProbeOne): после KWP2000-слоя опрос останавливался уже после 2-го запроса на ЛЮБОМ живом блоке (перепутаны поля .h/.response) — автоопределение теперь снова идёт до конца.\n• Мобильный баг «зумится экран при нажатии на поле, страница сдвигается»: при уменьшенном масштабе интерфейса (<100%) поля ввода (Терминал ELM/блока, JSON профиля и т.п.) опускались ниже порога 16px, с которого мобильный браузер зумит страницу — добавлен жёсткий пол 16px на все поля, обычный pinch-to-zoom не тронут.'
 });
 Object.assign(LANG.en, {
   writeBackupNote: 'The current value is already saved under Parameter Copies — you can roll back from there.',
@@ -1515,8 +1522,8 @@ Object.assign(LANG.en, {
   injNeedBackup: 'Read injector codes first: a backup of the current code is required',
   injWriteConfirm: 'Write cylinder {cyl} bytes {hex}?\nNow: {code} ({old}).\nThis changes fuelling in the ECU. Backup saved. Hold to confirm.',
   injBackupFailed: 'FAILED to save the backup to localStorage ({err})!\nCurrent code, cyl.{cyl}: {code} ({old}). Writing is blocked.',
-  whatsNewTitle: 'What\'s new in 02v86',
-  whatsNewBody: '• Built on 02v85: safer handling of unknown diagnostic services (clear status instead of a raw error), more reliable ELM restore with a localized status message.\n• ISO-TP: multi-frame size limit, explicit log of bad sequence numbers, protection against partial replies.\n• Mode 09: falls back to physical addresses of found modules when the functional request is silent.\n• Scan: clearer full-sweep labels; Service Worker tells you when an update is waiting for the current operation to finish.\n• Localized previously hardcoded Russian status strings.'
+  whatsNewTitle: 'What\'s new in 02v87',
+  whatsNewBody: '• Restored the rich vehicle-profile format (identification/transport/provenance, module sessionReq/securityReq, DID access/riskLevel/unit, a "✎ Write" shortcut for rw parameters, a ⚿ badge where SecurityAccess is needed) — had been accidentally reverted to the flat format.\n• Fixed a silent auto-probe bug (autoProbeOne): after the KWP2000 layer was added, probing stopped after just 2 requests on ANY live module (mixed-up .h/.response fields) — auto-identification now runs to completion again.\n• Mobile "tapping a field zooms and shifts the page" bug: at a reduced UI scale (<100%) form fields (ELM/module terminal, profile JSON, etc.) fell below the 16px threshold that makes mobile browsers auto-zoom — added a hard 16px floor on all fields; normal pinch-to-zoom is untouched.'
 });
 Object.assign(LANG.de, {
   writeBackupNote: 'Der aktuelle Wert ist bereits unter Parameterkopien gespeichert — von dort kann zurückgeschrieben werden.',
@@ -1524,8 +1531,8 @@ Object.assign(LANG.de, {
   injNeedBackup: 'Zuerst Einspritzdüsen-Codes lesen: Backup des aktuellen Codes erforderlich',
   injWriteConfirm: 'Zylinder {cyl} Bytes {hex} schreiben?\nJetzt: {code} ({old}).\nÄndert die Einspritzung im Steuergerät. Backup gespeichert. Halten zum Bestätigen.',
   injBackupFailed: 'Backup in localStorage konnte NICHT gespeichert werden ({err})!\nAktueller Code Zyl.{cyl}: {code} ({old}). Schreiben wird blockiert.',
-  whatsNewTitle: 'Neu in 02v86',
-  whatsNewBody: '• Auf 02v85 aufgebaut: sicherer Umgang mit unbekannten Diagnosediensten (klare Meldung statt Rohfehler), zuverlässigeres ELM-Restore mit lokalisierter Statuszeile.\n• ISO-TP: Größenlimit für Multi-Frame, explizites Log bei falscher Sequenz, Schutz vor Teilantworten.\n• Mode 09: Fallback auf physische Adressen gefundener Module, wenn Functional still ist.\n• Scan: klarere Beschriftung des Vollscans; Service Worker meldet, wenn ein Update auf das Ende der laufenden Aktion wartet.\n• Zuvor hart codierte russische Statuszeilen lokalisiert.'
+  whatsNewTitle: 'Neu in 02v87',
+  whatsNewBody: '• Reiches Fahrzeugprofil-Format wiederhergestellt (identification/transport/provenance, sessionReq/securityReq pro Modul, access/riskLevel/unit pro DID, "✎"-Schreib-Button für rw-Parameter, ⚿-Badge wo SecurityAccess nötig ist) — war versehentlich auf das flache Format zurückgesetzt worden.\n• Stiller Bug in der Modul-Autoerkennung behoben (autoProbeOne): nach Einführung der KWP2000-Schicht brach die Abfrage bereits nach 2 Anfragen auf JEDEM lebenden Modul ab (.h/.response vertauscht) — die Autoerkennung läuft jetzt wieder vollständig.\n• Mobiler Bug "Tippen aufs Feld zoomt und verschiebt die Seite": bei reduziertem Oberflächen-Maßstab (<100%) fielen Eingabefelder (ELM-/Modul-Terminal, Profil-JSON usw.) unter die 16px-Schwelle, ab der mobile Browser zoomen — feste 16px-Untergrenze für alle Felder ergänzt; normales Pinch-Zoom bleibt unangetastet.'
 });
 
 Object.assign(LANG.de, {"noiseSum": "Bus-/Spannungsversorgungs-Codes (U10xx–U14xx): {n}", "gwBtn": "VAG-Gateway abfragen (nur lesen)", "gwTask": "Gateway-Abfrage", "gwTitle": "Gateway 710: Komponentenliste suchen (22 04xx)", "gwNeedCan11": "Gateway-Abfrage braucht CAN 11 Bit. Dieses Fahrzeug: {p}", "gwNoResp": "Gateway 710 hat 22 F197 nicht beantwortet.", "gwSummary": "Fertig. Positive DIDs: {h}. Negative Antworten: {n}. Bitte das Protokoll senden.", "modAbout": "Über das Modul", "modIdentTitle": "Identifikation", "modErrTitle": "Fehler", "modClose": "Schließen", "modIdentBtn": "Identifikation lesen", "modNoIdent": "Identifikation noch nicht gelesen", "modSys": "System", "modAddr": "Adresse", "rpmWarn": "Drehzahl-Warnbereich, U/min", "reportWwhNote": "WWH-OBD: Fehlercodes über UDS 19; Modi 03/07/09/0A, Freeze Frame und Readiness-Monitore sind nicht verfügbar.", "tabHelp": "Hilfe", "helpTitle": "Hilfe", "uiScale": "Oberflächengröße", "uiScaleAuto": "Automatisch", "scanNeedCan11": "Der Modulscan funktioniert nur über CAN (11 und 29 Bit). Dieses Fahrzeug: {p}", "statusScanningKline": "K-Line/KWP-Scan (experimentell)… bis 2–3 Min., Seite nicht schließen.", "klineScanNote": "K-Line-Scan beendet: {n} Modul(e). Experimentell — nur Steuergeräte an der Diagnose-K-Line (nicht K-Bus/I-Bus).", "klineScanEmpty": "Kein Modul hat auf K-Line geantwortet. Häufig: Adapter unterstützt keine KWP-Header, Zündung aus, oder Module sitzen am K-Bus/I-Bus (über ELM327 nicht erreichbar).", "modRead": "Codes lesen", "modUnknown": "Modul", "modClean": "keine Codes", "modCodes": "Codes: {n}", "modNoResp": "keine Antwort", "modMore": "Mehr", "modSelect": "Auswählen", "tilesMore": "Weitere Parameter", "guMode": "Head-Unit-Modus", "clrMoving": "Löschen von Codes während der Fahrt erlauben (nur dieses Gerät)", "guAuto": "Automatisch", "hNoData": "Das Modul hat nicht geantwortet. Zündung einschalten und prüfen.", "hCanErr": "CAN-Bus-Fehler. Stecker und Zündung prüfen.", "hUnable": "Steuergerät nicht erreichbar. Zündung einschalten und erneut versuchen.", "hBusInit": "K-Line-Verbindung fehlgeschlagen. Einige Sekunden warten und erneut versuchen.", "hNoResp": "Der Adapter hat nicht geantwortet ({c}).", "probeBtn": "Protokoll-Test (nur lesen)", "probeTask": "Protokoll-Test", "probeNeedCan": "Der Test braucht ein CAN-Protokoll. Dieses Fahrzeug: {p}", "udsOtherSum": "Weitere unterstützte Codes, kein Fehler ({n})", "statusKlineWait": "Warte auf das Ende der Steuergeräte-Sitzung ({s} s)…", "batteryBlock": "Batteriespannung kann nicht geprüft werden: Vorgang gesperrt.", "udsRawNote": "Roher UDS-Code (Format hängt vom Steuergerät ab)", "profTitle": "Profil", "profNamePh": "Dein Name (wird der Gegenseite angezeigt)", "profId": "Deine ID: {id}", "trustTitle": "Vertrauenswürdige Geräte", "trustNone": "Noch keine vertrauenswürdigen Geräte.", "rmAuth": "Identität wird geprüft…", "rmBadProof": "Identitätsprüfung fehlgeschlagen", "rmAskConn": "„{n}“ ({id}) möchte sich verbinden. Erlauben?", "rmAskHost": "Mit „{n}“ ({id}) verbinden?", "rmRemember": "„{n}“ künftig vertrauen (ohne Nachfrage)?", "rmWithWho": "Verbunden: {n} ({id})", "rmNoCrypto": "Profile brauchen einen sicheren Kontext (https)", "rmDeclined": "Verbindung abgelehnt", "moreInfo": "Details", "tabMonitor": "Monitor", "tabBlocks": "Service", "reportStatus": "Status", "reportDtcPermanent": "Permanent", "reportStatusTitle": "Status", "subTerm": "Terminal"});
@@ -2717,7 +2724,7 @@ async function autoProbeOne(m) {
         else m.info.push([k, tx]);
       }
       silent = 0;
-    } else if (!r.response) { if (++silent >= 2) break; } // блок молчит на 22 — не тратим время
+    } else if (!r.h) { if (++silent >= 2) break; } // v81 FIX: это результат ud(), а не KWP2000.request() — поле называется .h, не .response; блок молчит на 22 — не тратим время
     else silent = 0;
   }
   // v43: блок ответил на 3E, но не на UDS 22 (NRC 11/80) — KWP2000: сессия + 1A + 18
@@ -5184,11 +5191,15 @@ async function readDid(m, did, note) {
   return {err: r.text};
 }
 const showVal = hex => 'hex: ' + spaced(hex) + '\nascii: ' + toAscii(hex) + (hex.length <= 8 ? '\nnumber: ' + parseInt(hex || '0', 16) : '');
-function bmRead(did, labelName) {
+function bmRead(did, labelName, profMod) { // v80: profMod — опц. объект модуля из профиля (для sessionReq-автостарта)
   const m = bmMod(); did = hexNorm(did); if (!m) return;
   if (!/^[0-9A-F]{4}$/.test(did)) { status(t('statusSpecifyDid')); return; }
   runAct(async () => {
     await udsSetup(m);
+    if (profMod && profMod.sessionReq && profMod.sessionReq.startService) {
+      const ss = hexNorm(profMod.sessionReq.startService);
+      if (hexOk(ss)) await ud(ss, 6000);
+    }
     const x = await readDid(m, did);
     bmOut((MODN[m.req] || m.req) + ' · ' + did + (labelName ? ' (' + labelName + ')' : '') + '\n' +
       (x.hex !== undefined ? showVal(x.hex) + '\n' + t('copySaved') : t('notRead') + ': ' + x.err));
@@ -5235,7 +5246,7 @@ function svcUI() {
       const b = document.createElement('button');
       b.className = isRisky(a) ? 'danger' : 'sec';
       b.textContent = (isRisky(a) ? '⚠ ' : '') + m.name + ': ' + a.name;
-      b.onclick = () => runSteps({req: m.req, resp: m.resp}, a.steps, a.name, isRisky(a));
+      b.onclick = () => runSteps(m, a, a.name);
       d.appendChild(b);
     });
     box.appendChild(d);
@@ -5271,7 +5282,7 @@ const guessResp = req => {
 // ---- Централизованная классификация UDS-команд: авто-выполнение только для явного read-only списка
 const SAFE_CMDS = [/^3E(00|80)$/, /^22([0-9A-F]{4})+$/, /^19[0-9A-F]{2}([0-9A-F]{2})*$/, /^10(01|03)$/];
 const isSafeCmd = c => SAFE_CMDS.some(r => r.test(c));
-const isRisky = a => a.risky !== false || (a.steps || []).some(x => !isSafeCmd(x));
+const isRisky = a => a.riskLevel ? a.riskLevel !== 'safe' : (a.risky !== false || (a.steps || []).some(x => !isSafeCmd(x)));
 // ---- Свежее напряжение (ATRV), блокировка если не прочиталось
 async function voltFresh() {
   if (demo) return volt;
@@ -5326,18 +5337,51 @@ function checkSteps(steps) {
   if (steps.some(x => cmdClass(x) === 'exp') && !expOn()) return t('enableExpBottom');
   return '';
 }
-function runSteps(m, steps, title, riskyIn) {
+// v80: синтаксическая проверка шагов при импорте профиля — без учёта expOn(),
+// т.к. это лишь сохранение данных, а не выполнение; флажок «эксперимент» проверяется
+// заново в runSteps() непосредственно перед запуском любого действия.
+function checkStepsSyntax(steps) {
+  const bad = steps.find(x => !hexOk(x) || x.length < 2);
+  if (bad !== undefined) return t('invalidCmd') + bad;
+  const blk = steps.find(x => cmdClass(x) === 'block');
+  if (blk) return t('blockedFlash', {c: blk});
+  return '';
+}
+// v80: steps2 может быть либо «сырым» массивом команд (старый вызов из ручной цепочки),
+// либо объектом действия из профиля ({steps, risky, riskLevel, safetyGates, ...}) —
+// тогда дополнительно учитываем riskLevel/safetyGates и автостарт сессии из m.sessionReq.
+function runSteps(m, steps2, title, riskyIn) {
+  const isAction = steps2 && !Array.isArray(steps2);
+  const a = isAction ? steps2 : null;
+  let steps = (isAction ? (a.steps || []) : (steps2 || [])).map(hexNorm);
+  if (m && m.sessionReq && m.sessionReq.startService) {
+    const ss = hexNorm(m.sessionReq.startService);
+    if (hexOk(ss) && steps[0] !== ss) steps = [ss].concat(steps);
+  }
   if (roMode && steps.some(x => cmdClass(x) !== 'other')) { status(t('roBlocked')); alert(t('roBlocked')); return; }
-  const risky = !(riskyIn === false && steps.every(isSafeCmd));
+  const riskLevel = a && a.riskLevel;
+  const risky = riskLevel ? riskLevel !== 'safe'
+    : isAction ? !(a.risky === false && steps.every(isSafeCmd))
+    : !(riskyIn === false && steps.every(isSafeCmd));
   const e = checkSteps(steps);
   if (e) { alert(e); return; }
   if (risky && !expOn()) { alert(t('enableExpBottom')); return; }
   if (risky) {
-    const a = prompt((title || t('chainTitle')) + '\n' + t('blockTitle') + ' ' + m.req + '→' + m.resp + '\n' + steps.map(spaced).join('\n') + '\n\n' + t('chainPrompt'));
-    if (a !== 'EXECUTE') return;
+    const secNote = (m && m.securityReq && m.securityReq.required) ? '\n\n' + t('securityRequired') + ' (' + t('blockTitle') + ')' : '';
+    const ans = prompt((title || t('chainTitle')) + '\n' + t('blockTitle') + ' ' + m.req + '→' + m.resp + '\n' + steps.map(spaced).join('\n') + secNote + '\n\n' + t('chainPrompt'));
+    if (ans !== 'EXECUTE') return;
     if (steps.some(x => x.slice(0, 2) === '2E') && prompt(t('writePrompt')) !== 'WRITE') return;
   }
-  runAct(async () => { if (risky && !(await voltGate())) return; if (steps.some(x => cmdClass(x) !== 'other') && !(await clearSpeedGate())) return; await chain(m, steps, title); }, false, title || t('chainTitle'));
+  const gates = (a && a.safetyGates) || [];
+  const writeDids = [...new Set(steps.filter(x => x.slice(0, 2) === '2E' && x.length >= 6).map(x => x.slice(2, 6)))];
+  runAct(async () => {
+    if (risky && !(await voltGate())) return;
+    if (steps.some(x => cmdClass(x) !== 'other') && !(await clearSpeedGate())) return;
+    if (writeDids.length && (gates.includes('backupRequired') || riskLevel === 'destructive')) {
+      for (const d of writeDids) await readDid(m, d, 'backup before action: ' + (title || ''));
+    }
+    await chain(m, steps, title);
+  }, false, title || t('chainTitle'));
 }
 function writeDid(m, did, val) {
   if (roGuard()) return;
@@ -5380,25 +5424,85 @@ function writeDid(m, did, val) {
 const EXAMPLE = {name: 'Example (read only)', note: 'Replace addresses and parameters with your vehicle data', modules: [{name: 'Engine', req: '7E0', resp: '7E8',
   dids: [{id: 'F190', name: 'VIN'}, {id: 'F187', name: 'Part Number'}, {id: 'F188', name: 'SW Version'}, {id: 'F18C', name: 'Serial Number'}],
   actions: [{name: 'Tester present', steps: ['3E00'], risky: false}]}]};
+// v80: универсальная схема профиля. Принимает как старый плоский формат
+// (name+modules[].{req,resp,dids:[{id,name}],actions:[{name,steps,risky,cat}]}),
+// так и расширенный (identification/transport/provenance на корне;
+// sessionReq/securityReq/dtc на блоке; access/riskLevel/formula/unit на DID;
+// riskLevel/safetyGates/requiresSecurity/requiresEngineOff/requiresVoltage на action).
+// Всё лишнее не трогаем — неизвестные поля просто сохраняются как есть, ничего не выбрасываем.
+const RISK_LEVELS = ['safe', 'moderate', 'destructive'];
+const DID_ACCESS = ['ro', 'rw'];
+function cleanObj(o, maxLen) { return o && typeof o === 'object' && !Array.isArray(o) ? o : undefined; }
+function cleanStr(v, maxLen) { return v === undefined || v === null ? undefined : String(v).slice(0, maxLen || 300); }
+function profileName(obj) { // v80: имя профиля — name, иначе из identification, иначе id
+  if (typeof obj.name === 'string' && obj.name) return obj.name;
+  const i = obj.identification;
+  if (i && typeof i === 'object') {
+    const bits = [i.make, i.model, i.platform].filter(Boolean).join(' ');
+    if (bits) return bits;
+  }
+  if (typeof obj.id === 'string' && obj.id) return obj.id;
+  return undefined;
+}
 function profileAdd(obj) {
   try {
-    if (!obj || typeof obj.name !== 'string' || !Array.isArray(obj.modules)) throw new Error('fields name and modules required');
-    const clean = {name: obj.name.slice(0, 60), note: String(obj.note || '').slice(0, 300), modules: obj.modules.map(m => {
-      const req = hexNorm(m.req), resp = hexNorm(m.resp);
-      if (!/^([0-9A-F]{3}|[0-9A-F]{6})$/.test(req) || !/^([0-9A-F]{3}|[0-9A-F]{8})$/.test(resp)) throw new Error('module addresses: 3 hex chars');
-      return {
-        name: String(m.name || req).slice(0, 60), req, resp,
-        dids: (m.dids || []).map(d => ({id: hexNorm(d.id), name: String(d.name || '').slice(0, 60)})).filter(d => /^[0-9A-F]{4}$/.test(d.id)),
-        actions: (m.actions || []).map(a => ({
-          name: String(a.name || 'Action').slice(0, 80),
-          note: String(a.note || '').slice(0, 300),
-          risky: !(a.risky === false && (a.steps || []).length > 0 && (a.steps || []).map(hexNorm).every(isSafeCmd)),
-          cat: ['service', 'fuel', 'actuator', 'adapt', 'other'].includes(a.cat) ? a.cat : 'other',
-          steps: (a.steps || []).map(hexNorm)
-        }))
-      };
-    })};
-    clean.modules.forEach(m => m.actions.forEach(a => { const e = checkSteps(a.steps); if (e) throw new Error(a.name + ': ' + e); }));
+    const nm = obj && profileName(obj);
+    if (!obj || typeof nm !== 'string' || !Array.isArray(obj.modules)) throw new Error('fields name (or identification/id) and modules required');
+    const clean = {
+      name: nm.slice(0, 60),
+      note: String(obj.note || '').slice(0, 300),
+      // метаданные верхнего уровня — информационные, движком пока не используются
+      // для автоматики, но сохраняются целиком, чтобы не терять данные профиля.
+      identification: cleanObj(obj.identification),
+      transport: cleanObj(obj.transport),
+      provenance: cleanObj(obj.provenance),
+      modules: obj.modules.map(m => {
+        const req = hexNorm(m.req), resp = hexNorm(m.resp);
+        // v80: помимо CAN (3 hex — 11 бит, 6/8 — 29 бит), профиль может описывать K-line блок
+        // (2 hex, как в движке chain()/ud(): /^[0-9A-F]{2}$/.test(m.req) при не-CAN протоколе).
+        if (!/^([0-9A-F]{2}|[0-9A-F]{3}|[0-9A-F]{6}|[0-9A-F]{8})$/.test(req) || !/^([0-9A-F]{2}|[0-9A-F]{3}|[0-9A-F]{6}|[0-9A-F]{8})$/.test(resp)) throw new Error('module addresses: 2 hex (K-line), 3 hex (CAN 11), or 6/8 hex (CAN 29)');
+        const sessionReq = cleanObj(m.sessionReq);
+        if (sessionReq) {
+          if (sessionReq.startService) sessionReq.startService = hexNorm(sessionReq.startService);
+          if (sessionReq.stopService) sessionReq.stopService = hexNorm(sessionReq.stopService);
+          if (sessionReq.keepAlive) sessionReq.keepAlive = hexNorm(sessionReq.keepAlive);
+        }
+        return {
+          name: String(m.name || req).slice(0, 60), req, resp,
+          aliases: Array.isArray(m.aliases) ? m.aliases.map(a => cleanStr(a, 60)).filter(Boolean).slice(0, 10) : undefined,
+          protocol: cleanStr(m.protocol, 40),
+          sessionReq, securityReq: cleanObj(m.securityReq), dtc: cleanObj(m.dtc),
+          dids: (m.dids || []).map(d => {
+            const id = hexNorm(d.id || d.did);
+            if (!/^[0-9A-F]{4}$/.test(id)) return null;
+            return {
+              id, name: String(d.name || '').slice(0, 60),
+              len: (typeof d.len === 'number' || d.len === 'var') ? d.len : undefined,
+              formula: cleanStr(d.formula, 80), unit: cleanStr(d.unit, 20),
+              access: DID_ACCESS.includes(d.access) ? d.access : 'ro',
+              riskLevel: RISK_LEVELS.includes(d.riskLevel) ? d.riskLevel : (d.access === 'rw' ? 'moderate' : 'safe'),
+              notes: cleanStr(d.notes, 300)
+            };
+          }).filter(Boolean),
+          actions: (m.actions || []).map(a => {
+            const riskLevel = RISK_LEVELS.includes(a.riskLevel) ? a.riskLevel : undefined;
+            return {
+              name: String(a.name || 'Action').slice(0, 80),
+              note: String(a.note || '').slice(0, 300),
+              risky: !(a.risky === false && (a.steps || []).length > 0 && (a.steps || []).map(hexNorm).every(isSafeCmd)),
+              riskLevel,
+              cat: ['service', 'fuel', 'actuator', 'adapt', 'other'].includes(a.cat) ? a.cat : 'other',
+              steps: (a.steps || []).map(hexNorm),
+              requiresSecurity: a.requiresSecurity === true || undefined,
+              requiresEngineOff: a.requiresEngineOff === true || undefined,
+              requiresVoltage: a.requiresVoltage === true || undefined,
+              safetyGates: Array.isArray(a.safetyGates) ? a.safetyGates.filter(g => ['backupRequired', 'holdConfirm', 'voltGate'].includes(g)) : undefined
+            };
+          })
+        };
+      })
+    };
+    clean.modules.forEach(m => m.actions.forEach(a => { const e = checkStepsSyntax(a.steps); if (e) throw new Error(a.name + ': ' + e); }));
     profiles = profiles.filter(p => p.name !== clean.name); profiles.push(clean); saveLS('profiles', profiles);
     profilesUI(profiles.length - 1); status(t('statusProfileAdded', {n: clean.name}));
   } catch (e) { alert(t('profileNotAdded') + (e.message || e)); }
@@ -5413,13 +5517,28 @@ function profilesUI(idx) {
   const pr = profiles[sl.value | 0];
   if (!pr) { box.innerHTML = '<div class="panel-note">' + t('noProfiles') + '</div>'; bmSelUI(); return; }
   if (pr.note) { const n = document.createElement('div'); n.className = 'panel-note'; n.textContent = pr.note; box.appendChild(n); }
+  // v80: происхождение/достоверность профиля — чисто информационно
+  if (pr.identification || pr.provenance) {
+    const bits = [];
+    if (pr.identification) { const i = pr.identification; bits.push([i.make, i.model, i.platform, i.years].filter(Boolean).join(' ') + (i.confidence ? ' · ' + i.confidence : '')); }
+    if (pr.provenance) { const p = pr.provenance; bits.push([p.source, p.date, p.verifiedBy].filter(Boolean).join(' · ')); }
+    const n = document.createElement('div'); n.className = 'panel-note'; n.style.opacity = '.75'; n.textContent = bits.filter(Boolean).join(' — '); box.appendChild(n);
+  }
   pr.modules.forEach(m => {
     const d = document.createElement('div'); d.className = 'prm';
-    const h = document.createElement('div'); h.textContent = m.name + ' · ' + m.req + '→' + m.resp; h.style.fontWeight = '600'; d.appendChild(h);
-    const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = txt; b.onclick = fn; d.appendChild(b); };
+    const secBadge = (m.securityReq && m.securityReq.required) ? ' ⚿' : '';
+    const h = document.createElement('div'); h.textContent = m.name + ' · ' + m.req + '→' + m.resp + secBadge; h.style.fontWeight = '600';
+    if (secBadge) h.title = t('securityRequired');
+    d.appendChild(h);
+    const mk = (txt, cls, fn, title) => { const b = document.createElement('button'); b.className = cls; b.textContent = txt; b.onclick = fn; if (title) b.title = title; d.appendChild(b); };
     mk(t('blockTitle'), 'sec', () => { $('#bmReq').value = m.req; $('#bmResp').value = m.resp; status(t('statusSelectModule', {m: m.req + '→' + m.resp})); });
-    m.dids.forEach(x => mk(x.name || x.id, 'sec', () => { $('#bmReq').value = m.req; $('#bmResp').value = m.resp; bmRead(x.id, x.name); }));
-    m.actions.forEach(a => mk((isRisky(a) ? '⚠ ' : '') + a.name, isRisky(a) ? 'danger' : 'sec', () => runSteps({req: m.req, resp: m.resp}, a.steps, a.name, isRisky(a))));
+    m.dids.forEach(x => {
+      const didId = x.id || x.did;
+      const label = (x.name || didId) + (x.unit ? ' (' + x.unit + ')' : '');
+      mk(label, 'sec', () => { $('#bmReq').value = m.req; $('#bmResp').value = m.resp; bmRead(didId, x.name, m); }, x.notes);
+      if (x.access === 'rw') mk('✎', 'sec', () => { $('#bmReq').value = m.req; $('#bmResp').value = m.resp; $('#wDid').value = didId; status(didId + ' → ' + t('writeTitle')); }, t('writeTitle'));
+    });
+    m.actions.forEach(a => mk((isRisky(a) ? '⚠ ' : '') + a.name, isRisky(a) ? 'danger' : 'sec', () => runSteps(m, a, a.name)));
     box.appendChild(d);
   });
   bmSelUI();
