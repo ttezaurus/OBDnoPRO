@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v87</title>
+<title>OBDnoPRO 02v92</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -411,6 +411,13 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 #bRep:not(:disabled){background:var(--accent);color:var(--acc-text,#fff)}
 @media(max-width:799px){main{padding-bottom:calc(120*var(--u) + var(--nav-lift,0px) + env(safe-area-inset-bottom,0px))}}
 
+
+/* v91: лаборатория, пустые элементы до подключения, тап-зоны */
+body:not(.lab-on) [data-lab]{display:none!important}
+body:not(.is-conn) #bPk,body:not(.is-conn) #bRec,body:not(.is-conn) #bShare,body:not(.is-conn) #bClear{display:none}
+button,summary,select{min-height:44px}
+.uimode{min-height:36px}
+details>summary{display:flex;align-items:center}
 </style>
  <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1c69d4">
@@ -471,7 +478,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v87</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v92</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -494,6 +501,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="grid" id="grid"></div>
   <div id="moreTiles"><div class="grid" id="grid2" style="margin-top:calc(8*var(--u))"></div></div>
   <div id="rate" style="color:var(--muted);font-size:calc(12*var(--u));margin:calc(6*var(--u)) 0"></div>
+  <pre id="vazInfo" style="display:none;white-space:pre-wrap;word-break:break-all;color:var(--muted);font-size:calc(11*var(--u));margin:calc(6*var(--u)) 0"></pre>
   <details><summary data-i18n="pickParams">Выбор параметров</summary><div id="pick"></div></details>
   <div class="row" style="margin-top:calc(10*var(--u))"><button id="bShare" class="sec" disabled data-i18n="shareRecord">Поделиться записью CSV</button></div>
   <div class="panel-note" data-i18n="recNote">Экспортируется запись выбранных параметров с временными отметками. Технический обмен сохраняется отдельно в Сервисе.</div>
@@ -639,7 +647,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <h2 data-adv data-i18n="serviceMenu">Сервисное меню</h2>
   <div class="panel-note" data-i18n="serviceNote">Процедуры из ваших профилей, сгруппированные по назначению: сервисные сбросы, прокачка, тесты исполнительных механизмов, адаптации. Готовых процедур под конкретные машины в приложении нет: их добавляют вы по документации.</div>
   <div id="svcMenu"></div>
-  <details id="expDet" style="margin-top:calc(18*var(--u))"><summary style="color:var(--danger);font-weight:600" data-i18n="exp">⚠ Экспериментально</summary>
+  <details data-lab id="expDet" style="margin-top:calc(18*var(--u))"><summary style="color:var(--danger);font-weight:600" data-i18n="exp">⚠ Экспериментально</summary>
     <div class="warn" data-i18n="expWarn">Запись параметров и сервисные процедуры могут вывести блок из строя или сбросить настройки. Только при заряженном аккумуляторе или с зарядным устройством, зажигание включено, адаптер не вынимать. Перед записью приложение само читает и сохраняет текущее значение. Seed/Key (27) поддерживается ограниченно: автоматический сценарий только для CR4_NFZ Level 1; остальные профили доступны лишь в калькуляторе и требуют проверки ЭБУ/ПО. Неверный ключ может вызвать блокировку попыток. Прошивка (сервисы 34–38, 3D, 29) заблокирована. Вы отвечаете за последствия.</div>
     <label style="display:block;margin:calc(8*var(--u)) 0"><input type="checkbox" id="expOn"> <span data-i18n="expAccept">Я понимаю риск, включить экспериментальные функции</span></label>
     <div id="expBox" style="display:none">
@@ -695,6 +703,14 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
     <input id="navLift" type="range" min="0" max="80" step="8" style="flex:1;min-width:calc(100*var(--u))"><b id="navLiftVal"></b>
   </div>
         <div class="row" id="rpmWarnWrap" style="align-items:center"><span data-i18n="rpmWarn">Красная зона оборотов, об/мин</span><input id="rpmWarn" type="number" inputmode="numeric" min="2000" max="12000" step="100" style="max-width:calc(120*var(--u))"></div>
+  <div data-adv class="subhead" data-i18n="labTitle">Лаборатория</div>
+  <div data-adv class="row"><label><input type="checkbox" id="labOn"> <span data-i18n="labLbl">Показывать экспериментальные разделы (Mercedes, BMW, запись параметров, seed/key)</span></label></div>
+  <div data-adv class="panel-note" data-i18n="labNote">Эти разделы могут записывать данные в блоки управления. По умолчанию выключено.</div>
+  <h2 data-i18n="bkTitle">Резервная копия профиля</h2>
+  <div class="panel-note" data-i18n="bkNote">Сохраняет настройки, автомобили, профили, журнал и словарь в один файл.</div>
+  <div class="row"><label><input type="checkbox" id="bkBig"> <span data-i18n="bkBig">включить большую базу ошибок</span></label></div>
+  <div class="row"><button id="bkSave" class="sec" type="button" data-i18n="bkSave">Сохранить резервную копию</button><button id="bkLoad" class="sec" type="button" data-i18n="bkLoad">Восстановить из файла</button><input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>
+  <div class="panel-note" id="bkInfo"></div>
   <div data-adv class="subhead" data-i18n="uiCodeSet">Кодовое слово продвинутого режима</div>
   <div data-adv class="row"><input id="uiCodeNew" type="text" autocomplete="off" spellcheck="false" data-i18n="uiCodeSetPh" placeholder="новое слово" style="flex:1;min-width:0"><button id="uiCodeSave" class="sec" type="button" data-i18n="uiCodeSave">Сохранить слово</button></div>
   <div class="panel-note" id="uiNote" data-i18n="uiCodeNote"></div>
@@ -723,19 +739,19 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <div class="row"><input type="file" id="prFile" accept=".json,application/json"><button id="prAddT" class="sec" data-i18n="addFromText">Добавить из текста</button></div>
   <textarea id="prTxt" data-i18n="prPh" placeholder="Вставьте JSON профиля"></textarea>
   <div id="prView" style="margin-top:calc(8*var(--u))"></div>
-  <details id="bmwDet"><summary data-i18n="bmwTitle">Эксперименты (BMW)</summary>
+  <details data-lab id="bmwDet"><summary data-i18n="bmwTitle">Эксперименты (BMW)</summary>
   <div class="row"><label><input type="checkbox" id="bmwExpCb"> <span data-i18n="bmwExp">BMW</span></label></div>
   <div class="row"><button id="bBmwK" type="button">BMW KWP: коды DDE по K-line (эксперимент; на E46/E83 не работает)</button></div>
   <pre id="bmwOut" style="white-space:pre-wrap;font-size:12px"></pre>
   </details>
-  <details id="mbDet"><summary>Mercedes OM64x (KWP, блок 12): форсунки</summary>
+  <details data-lab id="mbDet"><summary>Mercedes OM64x (KWP, блок 12): форсунки</summary>
   <div class="panel-note">Только чтение: 30 40…43 01. Сначала подключитесь к машине, зажигание включено, двигатель не обязателен.</div>
   <div class="row"><button id="bInj" type="button">Прочитать коды форсунок</button><button id="bInjSave" type="button" class="sec">Сохранить бэкап</button></div>
   <div class="row" style="align-items:center"><input id="injIn" placeholder="Код с форсунки, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><span id="injInR" style="font-size:12px"></span></div>
   <div class="row" style="align-items:center"><select id="injCyl"><option value="1">цил.1</option><option value="2">цил.2</option><option value="3">цил.3</option><option value="4">цил.4</option></select><input id="injWr" placeholder="новый код, 7 символов" maxlength="7" autocapitalize="characters" style="flex:1;min-width:0"><button id="bInjWr" type="button" class="sec">Записать (эксперимент)</button></div>
   <div class="row"><button id="bInjRs" type="button" class="sec">Вернуть прежний код</button><button id="bInjSd" type="button" class="sec">Seed ×3</button></div>
 
-  <div class="panel-note">SecurityAccess: база содержит 306 профилей из подключённого набора. Расчёт ключа доступен для анализа; соответствие конкретному ECU/ПО нужно подтверждать. Автоматический запрос seed и отправка ключа включены только для CR4_NFZ, уровень 1, 4 байта, с текущей KWP-инициализацией блока 12. Для остальных профилей автоматическая отправка отключена.</div>
+  <div class="panel-note">SecurityAccess: база содержит 306 профилей из проекта UnlockECU (jglim, лицензия MIT: github.com/jglim/UnlockECU). Расчёт ключа доступен для анализа; соответствие конкретному ECU/ПО нужно подтверждать. Автоматический запрос seed и отправка ключа включены только для CR4_NFZ, уровень 1, 4 байта, с текущей KWP-инициализацией блока 12. Для остальных профилей автоматическая отправка отключена.</div>
   <div class="row"><input id="skQ" placeholder="фильтр профиля: CR4, CPC, MED…" style="flex:1;min-width:0"></div>
   <div class="row"><select id="skEcu" style="flex:1;min-width:0"></select></div>
   <div class="row"><input id="skSeed" placeholder="seed HEX" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button id="skCalc" type="button" class="sec">Рассчитать ключ</button></div>
@@ -743,7 +759,7 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
   <pre id="skOut" style="white-space:pre-wrap;font-size:12px"></pre>
   <pre id="injOut" style="white-space:pre-wrap;font-size:12px"></pre>
   </details>
-  <details id="bmwCanDet"><summary>BMW CAN: опрос блоков (6F1)</summary>
+  <details data-lab id="bmwCanDet"><summary>BMW CAN: опрос блоков (6F1)</summary>
   <div class="panel-note">Только чтение: 1A 80 и 18 02 FF FF по адресам найденных блоков (или по списку E8x, если скан ещё не делали).</div>
   <div class="row"><button id="bBmwC" type="button">Опросить блоки</button></div>
   <pre id="bmwCOut" style="white-space:pre-wrap;font-size:12px"></pre>
@@ -790,8 +806,9 @@ body:not(.tbl) .grid .card .cv .gb{position:absolute;right:0;top:0}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v87';
-document.getElementById('appVersion').textContent = APP_VER;
+const APP_VER = '02v92';
+const BUILD_TAG = 'Web';
+document.getElementById('appVersion').textContent = APP_VER + ' · ' + BUILD_TAG;
 (() => {
 'use strict';
 
@@ -1596,7 +1613,7 @@ function hum(m) {
   if (/(^|[^A-Z])NO DATA/.test(m)) return t('hNoData');
   return m.replace(/obd:no response to (\S+)/, (x, c) => t('hNoResp', {c}));
 }
-const status = m => { const h = hum(m), s = $('#status'); if (s) { s.textContent = h; s.title = String(m); } if (taskOn) { const tt = $('#taskTxt'); if (tt) tt.textContent = h; } };
+const status = m => { const h = hum(m), s = $('#status'); if (s) { s.textContent = h; s.title = String(m); try { dedupStatus(); } catch (e) {} } if (taskOn) { const tt = $('#taskTxt'); if (tt) tt.textContent = h; } };
 function taskShow(title, kind) {
   clearTimeout(taskT); taskOn = true; taskCancel = false; taskKind = kind || '';
   $('#taskTitle').textContent = title;
@@ -1619,9 +1636,12 @@ function taskEnd(msg, bad) {
   if (!bad) taskT = setTimeout(taskClose, 900);
 }
 function setConn(s, tKey) { conn = {s, t: tKey}; sbUI(); }
+function dedupStatus() { const a = $('#status'), b = $('#sbState'); if (a && b) a.style.display = a.textContent.trim() === b.textContent.trim() ? 'none' : ''; }
 function sbUI() {
   $('#sbDot').className = 'dot ' + ({ok: 's-ok', wait: 's-wait', bad: 's-bad', busy: 's-busy', demo: 's-busy'}[conn.s] || '');
   $('#sbState').textContent = t(conn.t || 'statusIdle');
+  document.body.classList.toggle('is-conn', conn.s === 'ok' || conn.s === 'demo' || conn.s === 'busy');
+  dedupStatus();
   $('#sbRate').textContent = rateTxt;
   const v = volt != null ? volt : (typeof last !== 'undefined' && last['66'] !== undefined ? last['66'] : null), e = $('#sbVolt');
   e.textContent = v != null ? v.toFixed(1) + ' ' + t('unitV') : t('voltageNA');
@@ -3422,6 +3442,7 @@ async function mbInjWrite(cyl, hex) {
   try { await kwpReadSend('82', 3000); } catch (e) { if (fatalErr(e)) throw e; }
 }
 
+// Seed/key profiles derived from UnlockECU (https://github.com/jglim/UnlockECU), MIT License. Keep the upstream copyright notice with this data.
 // SecurityAccess calculation core. Imported profile data is reference material, not proof of ECU compatibility.
 var SKDB=[
 {e:'ANC_205M',l:11,n:8,k:'dms',K:0xA891859C},
@@ -6162,6 +6183,180 @@ function forceRefresh() {
   status(t('statusConnectHint'));
 }
 
+// ===== ВАЗ / Bosch M1.5.4: KWP2000 по K-line, быстрая инициализация на адрес 0x10 =====
+// Последовательность снята с лога OpenDiag (ELM327 v1.5, ВАЗ-2111, M1.5.4):
+//   ATSH8110F1, ATIIA10, ATSP5, ATSW00, ATFI -> «BUS INIT: OK»; далее 1A91 (идентификация),
+//   2101 (живые данные, ~2 раза в секунду — это же держит сеанс), 1800FF00 (ошибки).
+// Только чтение. Стирание (14) идёт через общий send(): confirm-удержание кнопкой + clearGate.
+// Схема байтов 2101 снята по ОДНОМУ образцу блока и скриншоту OpenDiag (двигатель не работал): подтверждены
+// только поля ниже; остальные байты показываются сырым hex в #vazInfo для калибровки.
+const vaz = {on: false, id: '', raw: '', gap: 60};
+const VAZ_INIT = ['ATE0', 'ATL0', 'ATS0', 'ATH0', 'ATAL', 'ATAT1', 'ATST32', 'ATSH8110F1', 'ATIIA10', 'ATSP5', 'ATSW00'];
+const VAZ_METRICS = [
+  M(0x7001, 'vazIdleT', 'unitRpm', b => b[19] * 10, 'vaz_idle_t'),
+  M(0x7002, 'vazIacT', 'unitSteps', b => b[13], 'vaz_iac_t'),
+  M(0x7003, 'vazIac', 'unitSteps', b => b[14], 'vaz_iac'),
+  M(0x7004, 'vazCorr', 'unitNone', b => b[15] / 128, 'vaz_corr'),
+  M(0x7005, 'vazTiming', 'unitDeg', b => b[16] * 0.5, 'vaz_timing'),
+  M(0x7006, 'vazSpeed', 'unitKmh', b => b[17], 'vaz_speed'),
+  M(0x7007, 'vazVolt', 'unitV', b => b[18] * 22 / 255, 'vaz_volt')
+];
+// Байт 20 (0x5D) — константа и на заглушенном, и на работающем двигателе (OpenDiag на ходу показывает впрыск 2,38 мс), поэтому как «длительность впрыска» не используется.
+Object.assign(UNITS, {unitSteps: [['unitSteps', v => v, 0]], unitMs: [['unitMs', v => v, 2]], unitNone: [['unitNone', v => v, 3]]});
+const vazAscii = h => (h.match(/../g) || []).map(x => parseInt(x, 16)).filter(v => v > 31 && v < 127).map(v => String.fromCharCode(v)).join('').replace(/\s+/g, ' ').trim();
+const vazPref = () => { try { return localStorage.getItem('vaz') === '1'; } catch (e) { return false; } };
+const vazFlag = v => { try { localStorage.setItem('vaz', v ? '1' : '0'); } catch (e) {} };
+// h = '6101' + данные; возвращает байты данных (после 61 01) или null
+function vazBytes(h) {
+  if (!h || !/^6101/.test(h)) return null;
+  const b = (h.slice(4).match(/../g) || []).map(x => parseInt(x, 16));
+  return b.length >= 21 ? b : null;
+}
+async function vazFastInit() {
+  const s = (await send('ATFI', 12000)).join(' ');
+  return /BUS INIT:\s*OK/i.test(s) || (/\bOK\b/.test(s) && !/ERROR|UNABLE|FAIL|NO DATA/i.test(s));
+}
+// true — блок ответил, режим включён (vaz.on); false — не ВАЗ/K-line, вызывающий код восстанавливает адаптер
+async function vazConnect(my) {
+  status(t('vazTrying')); log('vaz: KWP fast init, ECU 10');
+  for (const c of VAZ_INIT) { await send(c, 3000); if (!running || my !== gen) return false; }
+  // После обрыва связи блок может ещё держать старый сеанс (таймаут ~5 с) и игнорировать ATFI — повторяем с паузой
+  let inited = false;
+  for (let i = 0; i < 2 && running && my === gen; i++) {
+    if (i) { status(t('vazRetry', {n: i + 1})); await sleep(2000); }
+    if (await vazFastInit()) { inited = true; break; }
+    log('vaz: fast init failed (' + (i + 1) + ')');
+  }
+  if (!inited) return false;
+  let ident = '', ok = false, raw = '';
+  const ri = await ud('1A91', 3000);
+  if (ri.pos) { ok = true; ident = vazAscii(ri.h.slice(4)); }
+  const rd = await ud('2101', 3000);
+  if (rd.pos && vazBytes(rd.h)) { ok = true; raw = rd.h; }
+  if (!ok) { log('vaz: no ident / live data after init'); return false; }
+  vaz.on = true; vaz.id = ident; vaz.raw = raw; vazFlag(true);
+  protoName = 'ISO 14230-4 KWP (fast init) · ВАЗ' + (ident ? ' · ' + ident : '');
+  multi = false; wwh = false; udsOnly = false; avail = VAZ_METRICS;
+  try { car.mk = 'ВАЗ'; car.cal = ident; } catch (e) {}
+  try {
+    if (!localStorage.getItem('vazSelInit')) { VAZ_METRICS.forEach(m => sel.add(m.k)); localStorage.setItem('sel', JSON.stringify([...sel])); localStorage.setItem('vazSelInit', '1'); }
+  } catch (e) { VAZ_METRICS.forEach(m => sel.add(m.k)); }
+  pickUI(); fillAlarm(); refresh();
+  taskEnd(t('statusLinkEstablished')); setConn('ok', 'statusOk');
+  status(t('vazConnected', {id: ident || '—'}));
+  return true;
+}
+// восстановление после обрыва K-line (сеанс закрывается блоком при паузе >~5 с)
+async function vazReinit(my) {
+  status(t('vazReinit')); setConn('busy', 'statusInit');
+  for (let i = 0; i < 3 && running && my === gen; i++) {
+    if (await vazFastInit()) { setConn('ok', 'statusOk'); status(t('vazConnected', {id: vaz.id || '—'})); return; }
+    await sleep(1200);
+  }
+  for (const c of VAZ_INIT) { await send(c, 3000); }
+  if (await vazFastInit()) { setConn('ok', 'statusOk'); return; }
+  throw new Error('obd:' + t('vazLost'));
+}
+function vazShow(b) {
+  for (const m of VAZ_METRICS) { try { const v = m.f(b); if (isFinite(v)) show(m, v); } catch (e) {} }
+  volt = Math.round(b[18] * 22 / 255 * 10) / 10; sbUI();
+  const vi = $('#vazInfo');
+  if (vi) { vi.style.display = ''; vi.textContent = 'ECU: ' + (vaz.id || '—') + '\n2101: ' + b.map(x => x.toString(16).toUpperCase().padStart(2, '0')).join(' '); }
+}
+async function vazReadDtc() {
+  const box = $('#dtc'); box.textContent = '';
+  const r = await ud('1800FF00', 8000);
+  if (!r.pos) { box.textContent = t('vazDtcFail', {e: r.text}); return; }
+  const hx = r.h, n = parseInt(hx.substr(2, 2), 16) || 0, body = hx.slice(4);
+  log('vaz DTC: ' + hx);
+  if (!n) { box.textContent = t('noDtc'); return; }
+  const step = body.length >= n * 6 ? 6 : 4, head = document.createElement('div');
+  head.style.fontWeight = '600'; head.textContent = 'ВАЗ' + (vaz.id ? ' · ' + vaz.id : ''); box.appendChild(head);
+  for (let i = 0; i < n && (i + 1) * step <= body.length; i++) {
+    const q = body.substr(i * step, step), code = decodeDTC(q.slice(0, 4));
+    if (code) box.appendChild(dtcRow(code, step === 6 ? q.slice(4) : '')); else if (q.slice(0, 4) !== '0000') { const d = document.createElement('div'); d.textContent = q; box.appendChild(d); }
+  }
+  const raw = document.createElement('div'); raw.style.cssText = 'color:var(--muted);font-size:12px;margin-top:6px'; raw.textContent = '18: ' + hx; box.appendChild(raw);
+}
+async function vazClearDtc() {
+  let last = {ok: false, text: t('clearNoAnswer')};
+  for (const c of ['14FF00', '140000']) {
+    const r = await ud(c, 8000);
+    if (r.pos) return {ok: true, text: 'OK'};
+    last = {ok: false, text: r.nrc ? t('nrc_' + r.nrc) + ' (NRC ' + r.nrc + ')' : r.text};
+    if (!['11', '12', '31'].includes(r.nrc)) break; // «служба/параметр не поддерживается» — пробуем второй формат группы
+  }
+  return last;
+}
+// Основной цикл режима: опрос 2101 (он же keep-alive), чтение/стирание ошибок по кнопкам
+async function vazSession(my) {
+  let bad = 0;
+  try {
+    while (running && my === gen) {
+      if (pageHidden) { pollState = ''; await waitVisible(my); if (!running || my !== gen) break; bad = 3; }
+      if (forceRe) { forceRe = false; bad = 3; }
+      if (bad >= 3) { await vazReinit(my); bad = 0; if (!running || my !== gen) break; }
+      cycle++;
+      let rd = null;
+      try { rd = await ud('2101', 3000); }
+      catch (e) { if (!running || my !== gen || fatalErr(e)) throw e; log('! vaz 2101: ' + errText(e)); }
+      const b = rd && rd.pos ? vazBytes(rd.h) : null;
+      if (b) { bad = 0; vaz.raw = rd.h; reqs++; vazShow(b); if (conn.s !== 'ok') setConn('ok', 'statusOk'); }
+      else bad++;
+      recordCycle(); tickRate();
+      if (action === 'read') {
+        action = null; taskShow(t('statusReadDtcTask'));
+        try { await vazReadDtc(); taskEnd(t('statusDone')); }
+        catch (e) { taskEnd(errText(e), true); if (fatalErr(e)) throw e; }
+      } else if (action === 'clear' || action === 'clearR') {
+        action = null; taskShow(t('statusClearDtcTask'));
+        try {
+          const cr = await vazClearDtc();
+          if (!cr.ok) { const msg = t('clearFail', {e: cr.text}); $('#dtc').textContent = msg; taskEnd(msg, true); }
+          else { await sleep(1200); await vazReadDtc(); taskEnd(t('clearedOk')); }
+        } catch (e) { taskEnd(errText(e), true); if (fatalErr(e)) throw e; }
+      } else if (action && action.t) { action = null; status(t('vazNoExt')); }
+      await sleep(vaz.gap);
+    }
+  } finally {
+    // как OpenDiag: закрываем сеанс (StopCommunication 82), чтобы следующая инициализация не упёрлась в старый сеанс блока
+    if (vaz.on) { try { await kwpReadSend('82', 1500); log('vaz: StopCommunication sent'); } catch (e) {} }
+    vaz.on = false;
+  }
+}
+// Вызов из run(): true — сеанс ВАЗ состоялся и завершён; false — адаптер возвращён в обычный режим
+async function vazTry(my, saved) {
+  let ok = false;
+  try { ok = await vazConnect(my); }
+  catch (e) { if (!running || my !== gen || fatalErr(e)) throw e; log('! vaz: ' + errText(e)); }
+  if (ok) { await vazSession(my); return true; } // ошибки сеанса (обрыв/потеря блока) уходят в общий catch run()
+  vaz.on = false;
+  try { await initSeq(saved, 4000, 3000); } catch (e) { if (!running || my !== gen || fatalErr(e)) throw e; }
+  return false;
+}
+Object.assign(LANG.ru, {
+  vazRetry: 'Блок ВАЗ не ответил, повтор {n}…', vazIdleT: 'Желаемые обороты ХХ', vazIacT: 'Желаемое положение РХХ', vazIac: 'Текущее положение РХХ', vazCorr: 'Коэфф. коррекции впрыска',
+  vazTiming: 'Угол опережения зажигания', vazSpeed: 'Скорость автомобиля', vazVolt: 'Напряжение бортсети', vazInj: 'Длительность впрыска',
+  unitSteps: 'шаг', unitMs: 'мс', unitNone: '',
+  vazTrying: 'Пробую K-line ВАЗ (KWP2000, адрес 0x10)…', vazConnected: 'ВАЗ K-line: блок {id}', vazReinit: 'K-line: восстанавливаю связь с блоком…',
+  vazLost: 'блок ВАЗ перестал отвечать', vazNoExt: 'В режиме ВАЗ эта функция недоступна', vazDtcFail: 'Блок не ответил на чтение ошибок: {e}'
+});
+Object.assign(LANG.en, {
+  vazRetry: 'VAZ ECU did not answer, retry {n}…', vazIdleT: 'Target idle speed', vazIacT: 'Target idle valve position', vazIac: 'Idle valve position', vazCorr: 'Injection correction factor',
+  vazTiming: 'Ignition advance', vazSpeed: 'Vehicle speed', vazVolt: 'Battery voltage', vazInj: 'Injection pulse width',
+  unitSteps: 'steps', unitMs: 'ms', unitNone: '',
+  vazTrying: 'Trying VAZ K-line (KWP2000, address 0x10)…', vazConnected: 'VAZ K-line: ECU {id}', vazReinit: 'K-line: re-establishing ECU link…',
+  vazLost: 'VAZ ECU stopped responding', vazNoExt: 'This function is not available in VAZ mode', vazDtcFail: 'ECU did not answer the DTC read: {e}'
+});
+Object.assign(LANG.de, {
+  vazRetry: 'VAZ-Steuergerät antwortet nicht, Wiederholung {n}…', vazIdleT: 'Soll-Leerlaufdrehzahl', vazIacT: 'Soll-Leerlaufstellung', vazIac: 'Leerlaufstellung', vazCorr: 'Einspritz-Korrekturfaktor',
+  vazTiming: 'Zündwinkel', vazSpeed: 'Fahrzeuggeschwindigkeit', vazVolt: 'Bordnetzspannung', vazInj: 'Einspritzdauer',
+  unitSteps: 'Schritte', unitMs: 'ms', unitNone: '',
+  vazTrying: 'Versuche VAZ-K-Line (KWP2000, Adresse 0x10)…', vazConnected: 'VAZ K-Line: Steuergerät {id}', vazReinit: 'K-Line: Verbindung wird neu aufgebaut…',
+  vazLost: 'VAZ-Steuergerät antwortet nicht mehr', vazNoExt: 'Diese Funktion ist im VAZ-Modus nicht verfügbar', vazDtcFail: 'Steuergerät antwortete nicht auf das Fehlerlesen: {e}'
+});
+
+
 async function run() {
   const my = ++gen;
   running = true; buttons();
@@ -6177,6 +6372,9 @@ async function run() {
       try { const cp0 = await quickCan(200); if (cp0) { saved = cp0; log('v37: CAN найден до K-Line'); } else await send('ATSP' + saved, 5000); }
       catch (e) { if (!running || my !== gen || /obd:disconnected/.test(errText(e))) throw e; }
     }
+    let vazTried = false;
+    vazBlock: {
+    if (!demo && vazPref()) { vazTried = true; if (await vazTry(my, saved)) break vazBlock; }
     primCRA = ''; ecus = [];
     status(t('statusWaitEcuKline'));
     const probe = async to => { try { return await supported(to); } catch (e) { if (!running || my !== gen || /obd:disconnected/.test(errText(e))) throw e; log('! ' + errText(e)); return new Set(); } };
@@ -6214,6 +6412,7 @@ async function run() {
       if (!sup.size) await send('ATSP' + saved, 5000);
     }
     if (!sup.size && saved !== '0') { await send('ATSP0', 5000); sup = await probe(20000); if (!sup.size && kline) await send('ATSP' + saved, 5000); }
+    if (!sup.size && !demo && !vazTried && running && my === gen) { vazTried = true; if (await vazTry(my, saved)) break vazBlock; }
     udsOnly = false;
     if (sup.has(0x33) && !demo && !wwh) { try { const bb = await bytes(0x33, 3000); if (bb && bb[0] > 60 && bb[0] < 120) baroKpa = bb[0]; } catch (e) {} }
     if (!sup.size && !kline && !demo && running && my === gen) { status(t('statusUdsProbe')); if (await udsOnlyProbe()) udsOnly = true; }
@@ -6229,6 +6428,7 @@ async function run() {
         const sp = kline ? (n % 4 !== 0 ? saved : '0') : '0'; // K-Line: сохранённый протокол, авто — раз в 4 попытки
         if (n % 3 === 0 || kline) await initSeq(sp, 4000, 3000);
       } catch (e) { if (/obd:disconnected/.test(errText(e))) throw e; }
+      if (vazPref() && n % 4 === 0 && running && my === gen) { pollState = ''; if (await vazTry(my, saved)) break vazBlock; pollState = 'recover'; }
       sup = await probe(fastTo === 6000 ? 6000 : 20000);
       if (!sup.size && !kline && n % 3 === 0) sup = await tryWwh();
       pollState = '';
@@ -6273,7 +6473,7 @@ async function run() {
       const n = ((await send('ATDPN', 3000))[0] || '').replace(/^A/, '');
       if (/^[1-9A-C]$/i.test(n)) { try { localStorage.setItem('proto', n.toUpperCase()); localStorage.setItem('wwh', wwh ? '1' : '0'); } catch (e) {} }
     }
-    if (!udsOnly) { taskEnd(t('statusLinkEstablished')); setConn(demo ? 'demo' : 'ok', demo ? 'statusDemo' : 'statusOk'); }
+    if (!udsOnly) { vazFlag(false); taskEnd(t('statusLinkEstablished')); setConn(demo ? 'demo' : 'ok', demo ? 'statusDemo' : 'statusOk'); }
     let fails = 0;
     deadPid.clear(); for (const k in ndCnt) delete ndCnt[k];
     if (/CAN 29/.test(protoName) && !demo && !wwh) { try { await physEcm(); } catch (e) { if (fatalErr(e)) throw e; } }
@@ -6362,6 +6562,7 @@ async function run() {
       }
       if (action && action.t) { const a = action; action = null; await doExt(a); }
       await sleep(20);
+    }
     }
   } catch (e) {
     if (my === gen && !reconnecting) {
@@ -6540,6 +6741,10 @@ function applyLanguage(lang) {
 Object.assign(LANG.ru, {"uiSimple": "Простой", "uiAdv": "Продвинутый", "uiAdvTitle": "Продвинутый режим", "uiAdvBody": "Здесь функции для специалистов: тесты мониторов, профили блоков, монитор шины, сервисные процедуры, запись параметров, терминал ELM327. Неверное действие может вывести блок из строя. Чтобы продолжить, введите кодовое слово.", "uiCodePh": "кодовое слово", "uiCodeBad": "Неверное кодовое слово", "uiOk": "Включить", "uiCancel": "Отмена", "uiCodeSet": "Кодовое слово продвинутого режима", "uiCodeSetPh": "новое слово (пусто — по умолчанию)", "uiCodeSave": "Сохранить слово", "uiCodeSaved": "Кодовое слово сохранено", "uiCodeNote": "Простой режим: монитор, определение автомобиля, поиск блоков, чтение и удаление ошибок. Переход в продвинутый — только по кодовому слову. Если вы его забыли, очистите данные сайта в браузере (вместе с историей).", "uiToSimple": "Простой режим включён"});
 Object.assign(LANG.en, {"uiSimple": "Simple", "uiAdv": "Advanced", "uiAdvTitle": "Advanced mode", "uiAdvBody": "Specialist functions: monitor tests, module profiles, bus monitor, service procedures, parameter writes, ELM327 terminal. A wrong action can damage a module. Enter the code word to continue.", "uiCodePh": "code word", "uiCodeBad": "Wrong code word", "uiOk": "Enable", "uiCancel": "Cancel", "uiCodeSet": "Advanced mode code word", "uiCodeSetPh": "new word (empty = default)", "uiCodeSave": "Save word", "uiCodeSaved": "Code word saved", "uiCodeNote": "Simple mode: monitor, vehicle identification, module scan, reading and clearing codes. Advanced mode requires the code word. If you forget it, clear the site data in the browser (including history).", "uiToSimple": "Simple mode on"});
 Object.assign(LANG.de, {"uiSimple": "Einfach", "uiAdv": "Experte", "uiAdvTitle": "Expertenmodus", "uiAdvBody": "Funktionen für Fachleute: Monitortests, Steuergeräteprofile, Busmonitor, Serviceroutinen, Parameter schreiben, ELM327-Terminal. Eine falsche Aktion kann ein Steuergerät beschädigen. Zum Fortfahren das Codewort eingeben.", "uiCodePh": "Codewort", "uiCodeBad": "Falsches Codewort", "uiOk": "Aktivieren", "uiCancel": "Abbrechen", "uiCodeSet": "Codewort für den Expertenmodus", "uiCodeSetPh": "neues Wort (leer = Standard)", "uiCodeSave": "Wort speichern", "uiCodeSaved": "Codewort gespeichert", "uiCodeNote": "Einfacher Modus: Monitor, Fahrzeugerkennung, Steuergerätesuche, Fehler lesen und löschen. Der Expertenmodus erfordert das Codewort. Vergessen? Websitedaten im Browser löschen (inkl. Verlauf).", "uiToSimple": "Einfacher Modus aktiv"});
+// v91
+Object.assign(LANG.ru, {"labTitle": "Лаборатория", "labLbl": "Показывать экспериментальные разделы (Mercedes, BMW, запись параметров, seed/key)", "labNote": "Эти разделы могут записывать данные в блоки управления. По умолчанию выключено. Не нужны для обычной диагностики.", "labConfirm": "Включить экспериментальные разделы? Они могут записывать данные в блоки управления.", "bkTitle": "Резервная копия профиля", "bkNote": "Сохраняет все ваши настройки, автомобили, профили блоков, пороги, журнал, сеансы и словарь ошибок в один файл. Пароль TURN и кодовое слово в файл не попадают.", "bkBig": "включить импортированную большую базу ошибок (файл может быть большим)", "bkSave": "Сохранить резервную копию", "bkLoad": "Восстановить из файла", "bkSaved": "Копия сохранена: {n} записей", "bkBad": "Это не файл резервной копии OBDnoPRO", "bkAsk": "Восстановить из копии от {d}: {n} записей? Текущие данные будут заменены. Перед этим сохранится копия текущих данных.", "bkDone": "Восстановлено: {n} записей. Перезагрузка…", "bkFail": "Не удалось восстановить: {e}"});
+Object.assign(LANG.en, {"labTitle": "Laboratory", "labLbl": "Show experimental sections (Mercedes, BMW, parameter writes, seed/key)", "labNote": "These sections can write data to control units. Off by default. Not needed for normal diagnostics.", "labConfirm": "Enable experimental sections? They can write data to control units.", "bkTitle": "Profile backup", "bkNote": "Saves all your settings, vehicles, module profiles, thresholds, log, sessions and the code dictionary into one file. The TURN password and the code word are not included.", "bkBig": "include the imported large code database (file may be big)", "bkSave": "Save backup", "bkLoad": "Restore from file", "bkSaved": "Backup saved: {n} entries", "bkBad": "This is not an OBDnoPRO backup file", "bkAsk": "Restore from the backup of {d}: {n} entries? Current data will be replaced. A backup of the current data is saved first.", "bkDone": "Restored: {n} entries. Reloading…", "bkFail": "Restore failed: {e}"});
+Object.assign(LANG.de, {"labTitle": "Labor", "labLbl": "Experimentelle Bereiche anzeigen (Mercedes, BMW, Parameter schreiben, Seed/Key)", "labNote": "Diese Bereiche können Daten in Steuergeräte schreiben. Standardmäßig aus.", "labConfirm": "Experimentelle Bereiche aktivieren? Sie können Daten in Steuergeräte schreiben.", "bkTitle": "Profil-Sicherung", "bkNote": "Speichert alle Einstellungen, Fahrzeuge, Steuergeräteprofile, Schwellen, Protokoll, Sitzungen und das Fehlerwörterbuch in einer Datei. TURN-Passwort und Codewort sind nicht enthalten.", "bkBig": "importierte große Fehlerdatenbank einschließen (Datei kann groß sein)", "bkSave": "Sicherung speichern", "bkLoad": "Aus Datei wiederherstellen", "bkSaved": "Sicherung gespeichert: {n} Einträge", "bkBad": "Das ist keine OBDnoPRO-Sicherung", "bkAsk": "Aus der Sicherung vom {d} wiederherstellen: {n} Einträge? Aktuelle Daten werden ersetzt. Vorher wird eine Sicherung der aktuellen Daten gespeichert.", "bkDone": "Wiederhergestellt: {n} Einträge. Neustart…", "bkFail": "Wiederherstellung fehlgeschlagen: {e}"});
 
 // ---- v84: два режима интерфейса (простой / продвинутый) ----
 const UI_ADV_TABS = ['ddata', 'blocks', 'dsetup', 'dict', 'remote', 'term'];
@@ -7833,6 +8038,38 @@ window.addEventListener('resize', applyGu); applyGu();
 // v84 handlers
 $('#uiMode').onclick = () => { uiToggle(); };
 $('#uiCodeSave').onclick = () => { const v = ($('#uiCodeNew').value || '').trim(); try { if (v) localStorage.setItem('uiCode', v); else localStorage.removeItem('uiCode'); } catch (e) {} $('#uiCodeNew').value = ''; status(t('uiCodeSaved')); };
+// v91: Лаборатория
+const labApply = on => document.body.classList.toggle('lab-on', !!on);
+{ let on = false; try { on = localStorage.getItem('lab') === '1'; } catch (e) {} labApply(on); const cb = $('#labOn'); cb.checked = on;
+  cb.onchange = () => { if (cb.checked && !confirm(t('labConfirm'))) { cb.checked = false; return; } try { localStorage.setItem('lab', cb.checked ? '1' : '0'); } catch (e) {} labApply(cb.checked); }; }
+// v91: резервная копия профиля
+const BK_SKIP = new Set(['turn', 'uiCode', 'sessCur']);
+function bkDownload(obj, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+async function bkCollect(big) {
+  const ls = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!BK_SKIP.has(k)) ls[k] = localStorage.getItem(k); } } catch (e) {}
+  const out = {app: 'OBDnoPRO', ver: APP_VER, ts: new Date().toISOString(), ls};
+  if (big) { try { const d = await idbOpen(); out.dtc = await new Promise((res, rej) => { const q = d.transaction('dtc').objectStore('dtc').getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); } catch (e) { out.dtc = []; } }
+  return out;
+}
+const bkStamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+$('#bkSave').onclick = async () => { const b = await bkCollect($('#bkBig').checked); const n = Object.keys(b.ls).length + (b.dtc ? b.dtc.length : 0); bkDownload(b, 'OBDnoPRO-backup-' + bkStamp() + '.json'); $('#bkInfo').textContent = t('bkSaved', {n}); status(t('bkSaved', {n})); };
+$('#bkLoad').onclick = () => $('#bkFile').click();
+$('#bkFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    let b; try { b = JSON.parse(await f.text()); } catch (x) { b = null; }
+    if (!b || b.app !== 'OBDnoPRO' || !b.ls || typeof b.ls !== 'object' || Array.isArray(b.ls)) { status(t('bkBad')); $('#bkInfo').textContent = t('bkBad'); return; }
+    const keys = Object.keys(b.ls).filter(k => !BK_SKIP.has(k) && typeof b.ls[k] === 'string');
+    const n = keys.length + (Array.isArray(b.dtc) ? b.dtc.length : 0);
+    if (!confirm(t('bkAsk', {d: String(b.ts || '').slice(0, 16).replace('T', ' '), n}))) return;
+    bkDownload(await bkCollect(true), 'OBDnoPRO-before-restore-' + bkStamp() + '.json');
+    const keep = {}; BK_SKIP.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) keep[k] = v; } catch (x) {} });
+    localStorage.clear(); Object.keys(keep).forEach(k => localStorage.setItem(k, keep[k]));
+    keys.forEach(k => localStorage.setItem(k, b.ls[k]));
+    if (Array.isArray(b.dtc) && b.dtc.length) { for (let i = 0; i < b.dtc.length; i += 2000) await idbPutMany(b.dtc.slice(i, i + 2000).filter(r => r && typeof r.c === 'string')); }
+    status(t('bkDone', {n})); setTimeout(() => location.reload(), 1200);
+  } catch (err) { status(t('bkFail', {e: (err && err.message) || String(err)})); }
+};
 uiApply();
 window.obdBusy = () => !!(running || reconnecting || action);
 })();
