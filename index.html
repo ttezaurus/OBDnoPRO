@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBDnoPRO 02v92</title>
+<title>OBDnoPRO 02v94</title>
 <style>
 :root{--u:1px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f5f7;--card:#fff;--text:#14171c;--muted:#6b7280;--accent:#1c69d4;--danger:#c62828;--line:#e3e5e9}
@@ -224,6 +224,30 @@ body.ro #bClear,body.ro #bmClr,body.ro #wGo,body.ro #chGo,body.ro #bClearAllOrOn
 @media (min-width:800px) and (orientation:landscape){:root[data-skin="buds"] .tabs button[aria-selected="true"]{box-shadow:inset calc(4*var(--u)) 0 0 var(--accent)}}
 @media (min-width:1100px){:root[data-skin="buds"] main{max-width:calc(1500*var(--u))}:root[data-skin="buds"] .grid{grid-template-columns:repeat(auto-fill,minmax(calc(230*var(--u)),1fr))}}
 
+/* v94: скин «8-бит» — пиксельный шрифт только на заголовках/кнопках/вкладках
+   (на плотных данных — DTC, HEX, лог, таблицы — он нечитаем, там остаётся
+   обычный моноширинный). Острые углы и сплошная смещённая тень вместо blur —
+   классика ретро-интерфейсов; при нажатии тень "проваливается", кнопка
+   визуально вжимается в поверхность. */
+:root[data-skin="retro"] h1,:root[data-skin="retro"] h2,:root[data-skin="retro"] button,:root[data-skin="retro"] .tabs button,:root[data-skin="retro"] summary{
+  font-family:"Press Start 2P",ui-monospace,Menlo,monospace!important;
+}
+:root[data-skin="retro"] button,:root[data-skin="retro"] .tabs button,:root[data-skin="retro"] .card,:root[data-skin="retro"] #sbar,:root[data-skin="retro"] .warn,:root[data-skin="retro"] dialog.mdlg,:root[data-skin="retro"] #task .box,:root[data-skin="retro"] .prm,:root[data-skin="retro"] details,:root[data-skin="retro"] input:not([type=checkbox]):not([type=color]),:root[data-skin="retro"] select,:root[data-skin="retro"] textarea{
+  border-radius:0!important;border:2px solid var(--line)!important;
+}
+:root[data-skin="retro"] button{
+  text-transform:uppercase;letter-spacing:.03em;font-size:calc(10.5*var(--u));line-height:1.6;
+  box-shadow:4px 4px 0 #000;border-color:#000!important;
+}
+:root[data-skin="retro"] button:active{box-shadow:1px 1px 0 #000;transform:translate(3px,3px)!important}
+:root[data-skin="retro"] .card{box-shadow:4px 4px 0 rgba(0,0,0,.5);border-color:#000!important}
+:root[data-skin="retro"] .tabs button[aria-selected="true"]{background:var(--accent);color:var(--acc-text);border-color:#000!important}
+:root[data-skin="retro"] h1{text-transform:uppercase;letter-spacing:.04em;font-size:calc(15*var(--u));line-height:1.5}
+:root[data-skin="retro"] h2{font-size:calc(10*var(--u));line-height:1.6;color:var(--accent)}
+:root[data-skin="retro"] #sbar .dot{border-radius:0!important;width:calc(10*var(--u));height:calc(10*var(--u))}
+:root[data-skin="retro"] .spin{border-radius:0;border-style:dashed}
+:root[data-skin="retro"] ::selection{background:var(--accent);color:var(--acc-text)}
+
 /* v65: цвет ошибок + удержание */
 .sev{border-radius:10px;border-left:4px solid var(--line);padding-left:10px}
 .sev-w{background:var(--card)}.sev-y{background:rgba(240,160,32,.17);border-left-color:#f0a020}.sev-r{background:rgba(198,40,40,.17);border-left-color:var(--danger)}
@@ -297,6 +321,15 @@ h2{font-size:calc(14*var(--u));letter-spacing:.035em;margin-top:20px}
 button,select,input,textarea{transition:border-color .15s,background-color .15s,opacity .15s,transform .15s}
 button{font-weight:650;letter-spacing:0!important;text-transform:none!important}
 button:active{transform:translateY(1px)}
+/* v93: тап-фидбек для остальных нажимаемых элементов — раньше реагировали только
+   кнопки, из-за чего заголовки спойлеров, кликабельные значения карточек и строки
+   с чекбоксами/радио визуально никак не отзывались на нажатие. */
+summary{transition:opacity .15s}
+summary:active{opacity:.55}
+.card b{transition:opacity .15s}
+.card b:active{opacity:.55}
+.row label{cursor:pointer;transition:opacity .15s}
+.row label:active{opacity:.6}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:none;box-shadow:var(--ui-focus);border-color:var(--accent)!important
 }
@@ -421,6 +454,9 @@ details>summary{display:flex;align-items:center}
 </style>
  <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#1c69d4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>
 /* v46: темы. Применяются до отрисовки, без мигания. */
 (function(){
@@ -429,8 +465,10 @@ details>summary{display:flex;align-items:center}
     a76:{d:1,bg:'#0A162B',card:'#0F2342',row:'#13294D',text:'#E8EEF8',muted:'#9FB0CC',accent:'#3D7DEB',line:'#1B3760',danger:'#ef6b6b',warn:'#f0a020'},
     classic:{d:1,bg:'#0f1115',card:'#1a1d23',row:'#20242b',text:'#eceff4',muted:'#9aa3b2',accent:'#5b9dff',line:'#2a2e36',danger:'#ef6b6b',warn:'#f0a020'},
     graphite:{d:1,bg:'#1f1f1f',card:'#2e2e2e',row:'#363636',text:'#f1f1f1',muted:'#b4b4b4',accent:'#f5c518',line:'#3a3a3a',danger:'#ef6b6b',warn:'#f0a020'},
-    light:{d:0,bg:'#f4f5f7',card:'#ffffff',row:'#eef0f3',text:'#14171c',muted:'#6b7280',accent:'#1c69d4',line:'#e3e5e9',danger:'#c62828',warn:'#a15c00'}
+    light:{d:0,bg:'#f4f5f7',card:'#ffffff',row:'#eef0f3',text:'#14171c',muted:'#6b7280',accent:'#1c69d4',line:'#e3e5e9',danger:'#c62828',warn:'#a15c00'},
+    retro:{d:1,bg:'#101022',card:'#1a1a38',row:'#242452',text:'#f5f5f5',muted:'#9090c8',accent:'#ff0080',line:'#38386a',danger:'#ff3030',warn:'#ffd500'}
   };
+  try{var cj=localStorage.getItem('thCustom');if(cj){var cp=JSON.parse(cj);if(cp&&typeof cp==='object')T.custom=cp;}}catch(e){}
   function rgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
   function hex(a){return '#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16);}).join('');}
   function lum(h){var c=rgb(h).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
@@ -449,13 +487,32 @@ details>summary{display:flex;align-items:center}
     var acc=custom?fit(custom,th.card,!!th.d):th.accent;
     var txt=cr('#ffffff',acc)>=cr('#101215',acc)?'#ffffff':'#101215';
     var r=document.documentElement,st=r.style;
-    r.setAttribute('data-theme',th.d?'dark':'light');r.setAttribute('data-skin',id==='buds'?'buds':'');
+    r.setAttribute('data-theme',th.d?'dark':'light');r.setAttribute('data-skin',(id==='buds'||id==='retro')?id:'');
     [['--bg',th.bg],['--card',th.card],['--row',th.row],['--text',th.text],['--muted',th.muted],['--line',th.line],['--danger',th.danger],['--warn',th.warn],['--accent',acc],['--acc-text',txt]].forEach(function(x){st.setProperty(x[0],x[1]);});
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',th.bg);
     document.documentElement.classList.toggle('tbl-pre',get('thView')==='tbl');
     if(document.body)document.body.classList.toggle('tbl',get('thView')==='tbl');
   }
-  window.__theme={apply:apply,get:get,set:set,ids:Object.keys(T),fit:fit,T:T};
+  function exportTheme(){
+    var id=get('thId');if(!T[id])id='buds';
+    var th=T[id],custom=/^#[0-9a-fA-F]{6}$/.test(get('thAcc'))?get('thAcc'):'';
+    return {d:th.d?1:0,bg:th.bg,card:th.card,row:th.row,text:th.text,muted:th.muted,line:th.line,danger:th.danger,warn:th.warn,accent:custom?fit(custom,th.card,!!th.d):th.accent};
+  }
+  function importTheme(obj){
+    var req=['bg','card','row','text','muted','line','danger','warn','accent'],clean={};
+    if(!obj||typeof obj!=='object')throw new Error('not an object');
+    for(var i=0;i<req.length;i++){
+      var v=obj[req[i]];
+      if(!/^#[0-9a-fA-F]{6}$/.test(v||''))throw new Error('bad or missing field: '+req[i]);
+      clean[req[i]]=v;
+    }
+    clean.d=obj.d?1:0;
+    T.custom=clean;
+    try{localStorage.setItem('thCustom',JSON.stringify(clean));}catch(e){}
+    set('thId','custom');set('thAcc','');
+    apply();
+  }
+  window.__theme={apply:apply,get:get,set:set,ids:Object.keys(T),fit:fit,T:T,exportTheme:exportTheme,importTheme:importTheme};
   apply();
   document.addEventListener('DOMContentLoaded',function(){
     apply();
@@ -469,6 +526,27 @@ details>summary{display:flex;align-items:center}
       var c=document.getElementById('thColor');if(c)c.addEventListener('input',function(){set('thAcc',c.value);apply();});
       var rs=document.getElementById('thReset');if(rs)rs.addEventListener('click',function(){set('thId','');set('thAcc','');set('thView','');apply();mark();});
       var v=document.getElementById('thView');if(v)v.addEventListener('click',function(){set('thView',get('thView')==='tbl'?'':'tbl');apply();mark();});
+      var ex=document.getElementById('thExport');
+      if(ex)ex.addEventListener('click',function(){
+        var data=JSON.stringify(exportTheme(),null,2);
+        var blob=new Blob([data],{type:'application/json'});
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='obdnopro-theme.json';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+      });
+      var ib=document.getElementById('thImportBtn'),ifl=document.getElementById('thImportFile');
+      if(ib&&ifl){
+        ib.addEventListener('click',function(){ifl.click();});
+        ifl.addEventListener('change',function(e){
+          var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+          var fr=new FileReader();
+          fr.onload=function(){
+            try{importTheme(JSON.parse(fr.result));mark();var st=document.getElementById('status');if(st)st.textContent=(window.t?t('thImportOk'):'Тема загружена');}
+            catch(err){var st=document.getElementById('status');if(st)st.textContent=(window.t?t('thImportBad'):'Не удалось прочитать файл темы')+': '+err.message;}
+          };
+          fr.readAsText(f);
+        });
+      }
       mark();
     }
   });
@@ -478,7 +556,7 @@ details>summary{display:flex;align-items:center}
 </head>
 <body>
 <main>
-<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v92</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
+<h1>OBDnoPRO <span style="font-size:calc(11*var(--u));color:var(--muted);font-weight:500" id="appVersion">02v94</span><button type="button" id="uiMode" class="sec uimode">Простой</button><span id="roBadge" class="robadge" style="display:none" data-i18n="roBadge">🔒 READ-ONLY</span></h1>
 <div id="carInfo" style="color:var(--muted);font-size:calc(12*var(--u));margin:0 0 calc(4*var(--u))" data-i18n="unknownCar">Автомобиль не определён</div>
 <div id="topbar">
 <div id="sbar"><span class="dot" id="sbDot"></span><span class="gr" id="sbState">Не подключено</span><span id="sbVolt">— В</span><span id="sbRate">— зап/с</span></div>
@@ -676,8 +754,10 @@ details>summary{display:flex;align-items:center}
   <div data-adv class="panel-note" data-i18n="trustTitle">Доверенные устройства</div>
   <div data-adv id="trustList"></div>
   <h2 data-i18n="thTitle">Оформление</h2>
-  <div class="row" id="thRow"><button type="button" class="sec" data-th="buds" data-i18n="thBuds">BUDS</button><button type="button" class="sec" data-th="a76" data-i18n="thA76">A76 Tiefseeblau</button><button type="button" class="sec" data-th="classic" data-i18n="thClassic">Классика</button><button type="button" class="sec" data-th="graphite" data-i18n="thGraphite">Графит</button><button type="button" class="sec" data-th="light" data-i18n="thLight">Светлая</button></div>
+  <div class="row" id="thRow"><button type="button" class="sec" data-th="buds" data-i18n="thBuds">BUDS</button><button type="button" class="sec" data-th="a76" data-i18n="thA76">A76 Tiefseeblau</button><button type="button" class="sec" data-th="classic" data-i18n="thClassic">Классика</button><button type="button" class="sec" data-th="graphite" data-i18n="thGraphite">Графит</button><button type="button" class="sec" data-th="light" data-i18n="thLight">Светлая</button><button type="button" class="sec" data-th="retro" data-i18n="thRetro">8-бит</button></div>
   <div class="row"><label class="thc"><span data-i18n="thAccent">Свой акцент</span><input type="color" id="thColor" value="#3d7deb"></label><button type="button" id="thView" class="sec" data-i18n="thViewTbl">Параметры: таблица</button><button type="button" id="thReset" class="sec" data-i18n="thReset">Сбросить</button></div>
+  <div class="row"><button type="button" id="thExport" class="sec" data-i18n="thExport">Скачать тему как файл</button><button type="button" id="thImportBtn" class="sec" data-i18n="thImportBtn">Загрузить тему из файла</button><input type="file" id="thImportFile" accept="application/json,.json" style="display:none"></div>
+  <div class="panel-note" data-i18n="thFileNote">Файл темы — обычный JSON с цветами (bg/card/row/text/muted/line/danger/warn/accent, d: 0 или 1 для тёмной/светлой). Скачайте свою текущую, поправьте цвета в любом текстовом редакторе и загрузите обратно.</div>
   <div class="panel-note" id="thDiag"></div>
   <div class="panel-note" data-i18n="thNote">Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.</div>
   <h2 data-i18n="adpTitle">Адаптер</h2>
@@ -806,7 +886,7 @@ details>summary{display:flex;align-items:center}
 <div id="dv"></div>
 <div id="hud"><div id="hudAl"></div><div id="hudGrid"></div><div id="hudDtc"></div></div>
 <script>
-const APP_VER = '02v92';
+const APP_VER = '02v94';
 const BUILD_TAG = 'Web';
 document.getElementById('appVersion').textContent = APP_VER + ' · ' + BUILD_TAG;
 (() => {
@@ -1519,11 +1599,11 @@ Object.assign(LANG.de, {"dictAdd": "In Datenbank", "dictAddTip": "Eigene Beschre
 Object.assign(LANG.en, {"metricO2b1s2": "O2 sensor B1S2 (voltage)", "metricO2b2s1": "O2 sensor B2S1 (voltage)", "metricO2b2s2": "O2 sensor B2S2 (voltage)", "metricLamB1S2": "Lambda B1S2", "metricLamB2S1": "Lambda B2S1", "metricLamB2S2": "Lambda B2S2", "metricLamEqB1S1": "Lambda B1S1 (wideband)", "metricLamEqB2S1": "Lambda B2S1 (wideband)", "metricEvapP": "EVAP system pressure", "metricEvapAbs": "EVAP pressure (absolute)", "metricCat21": "Catalyst temp. B2S1", "metricCat12": "Catalyst temp. B1S2", "metricCat22": "Catalyst temp. B2S2", "metricThrB": "Absolute throttle B", "metricThrC": "Absolute throttle C", "metricPedF": "Accelerator pedal F", "metricThrG": "Absolute throttle G", "metricStft3": "Secondary O2 short trim B1", "metricLtft3": "Secondary O2 long trim B1", "metricStft4": "Secondary O2 short trim B2", "metricLtft4": "Secondary O2 long trim B2", "metricHybBat": "Hybrid battery remaining", "metricMafA": "MAF sensor A", "metricTurboIn": "Turbo compressor inlet pressure", "metricCact": "Charge air temp. (sensor 1)", "metricManT": "Manifold surface temp.", "metricTqFric": "Friction torque", "metricFuelRateG": "Fuel rate", "metricExhFlow": "Exhaust flow", "metricGearRatio": "Transmission gear ratio", "unitPa": "Pa", "unitRatio": "×"});
 Object.assign(LANG.ru, {"metricO2b1s2": "Датчик O2 B1S2 (напряжение)", "metricO2b2s1": "Датчик O2 B2S1 (напряжение)", "metricO2b2s2": "Датчик O2 B2S2 (напряжение)", "metricLamB1S2": "Лямбда B1S2", "metricLamB2S1": "Лямбда B2S1", "metricLamB2S2": "Лямбда B2S2", "metricLamEqB1S1": "Лямбда B1S1 (широкополосный)", "metricLamEqB2S1": "Лямбда B2S1 (широкополосный)", "metricEvapP": "Давление системы EVAP", "metricEvapAbs": "Давление EVAP (абсолютное)", "metricCat21": "Темп. катализатора B2S1", "metricCat12": "Темп. катализатора B1S2", "metricCat22": "Темп. катализатора B2S2", "metricThrB": "Дроссель абсолютный B", "metricThrC": "Дроссель абсолютный C", "metricPedF": "Педаль газа F", "metricThrG": "Дроссель абсолютный G", "metricStft3": "Втор. O2 краткоср. коррекция B1", "metricLtft3": "Втор. O2 долгоср. коррекция B1", "metricStft4": "Втор. O2 краткоср. коррекция B2", "metricLtft4": "Втор. O2 долгоср. коррекция B2", "metricHybBat": "Остаток гибридной батареи", "metricMafA": "ДМРВ A", "metricTurboIn": "Давление на входе компрессора", "metricCact": "Темп. наддувочного воздуха (датчик 1)", "metricManT": "Темп. поверхности коллектора", "metricTqFric": "Момент трения", "metricFuelRateG": "Расход топлива", "metricExhFlow": "Расход выхлопных газов", "metricGearRatio": "Передаточное число КПП", "unitPa": "Па", "unitRatio": "×"});
 Object.assign(LANG.de, {"metricO2b1s2": "O2-Sensor B1S2 (Spannung)", "metricO2b2s1": "O2-Sensor B2S1 (Spannung)", "metricO2b2s2": "O2-Sensor B2S2 (Spannung)", "metricLamB1S2": "Lambda B1S2", "metricLamB2S1": "Lambda B2S1", "metricLamB2S2": "Lambda B2S2", "metricLamEqB1S1": "Lambda B1S1 (Breitband)", "metricLamEqB2S1": "Lambda B2S1 (Breitband)", "metricEvapP": "EVAP-Systemdruck", "metricEvapAbs": "EVAP-Druck (absolut)", "metricCat21": "Kat-Temp. B2S1", "metricCat12": "Kat-Temp. B1S2", "metricCat22": "Kat-Temp. B2S2", "metricThrB": "Drosselklappe absolut B", "metricThrC": "Drosselklappe absolut C", "metricPedF": "Fahrpedal F", "metricThrG": "Drosselklappe absolut G", "metricStft3": "Sek. O2 Kurzzeittrim B1", "metricLtft3": "Sek. O2 Langzeittrim B1", "metricStft4": "Sek. O2 Kurzzeittrim B2", "metricLtft4": "Sek. O2 Langzeittrim B2", "metricHybBat": "Hybridbatterie Restkapazität", "metricMafA": "Luftmassenmesser A", "metricTurboIn": "Verdichter-Eingangsdruck", "metricCact": "Ladelufttemp. (Sensor 1)", "metricManT": "Saugrohr-Oberflächentemp.", "metricTqFric": "Reibmoment", "metricFuelRateG": "Kraftstoffrate", "metricExhFlow": "Abgasdurchfluss", "metricGearRatio": "Getriebeübersetzung", "unitPa": "Pa", "unitRatio": "×"});
-Object.assign(LANG.ru, {shareRecord: 'Поделиться записью CSV', pollFoundMods: 'Опросить найденные', rescanMods: 'Найти заново', exportTxt: 'Экспорт TXT', interfaceTitle: 'Интерфейс', experimentalService: 'Экспериментальные функции', thTitle: 'Оформление', thA76: 'A76 Tiefseeblau', thClassic: 'Классика', thGraphite: 'Графит', thLight: 'Светлая', thAccent: 'Свой акцент', thViewTbl: 'Параметры: таблица', thReset: 'Сбросить', thNote: 'Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.'});
+Object.assign(LANG.ru, {shareRecord: 'Поделиться записью CSV', pollFoundMods: 'Опросить найденные', rescanMods: 'Найти заново', exportTxt: 'Экспорт TXT', interfaceTitle: 'Интерфейс', experimentalService: 'Экспериментальные функции', thTitle: 'Оформление', thA76: 'A76 Tiefseeblau', thClassic: 'Классика', thGraphite: 'Графит', thLight: 'Светлая', thAccent: 'Свой акцент', thViewTbl: 'Параметры: таблица', thReset: 'Сбросить', thNote: 'Цвет акцента подстраивается, чтобы оставаться читаемым. Зелёный, оранжевый и красный статусы не меняются.', thRetro: '8-бит', thExport: 'Скачать тему как файл', thImportBtn: 'Загрузить тему из файла', thFileNote: 'Файл темы — обычный JSON с цветами (bg/card/row/text/muted/line/danger/warn/accent, d: 0 или 1 для тёмной/светлой). Скачайте свою текущую, поправьте цвета в любом текстовом редакторе и загрузите обратно.', thImportOk: 'Тема загружена', thImportBad: 'Не удалось прочитать файл темы'});
 Object.assign(LANG.en, {drvCheck: 'Include in main code search (drivetrain)', drvChecked: 'Drivetrain modules checked: {l}', drvHint: 'Drivetrain modules (gearbox, steering, ABS, transfer case, suspension) are added after a scan on the Service tab.'});
-Object.assign(LANG.en, {shareRecord: 'Share monitor CSV', pollFoundMods: 'Poll found modules', rescanMods: 'Rescan modules', exportTxt: 'Export TXT', interfaceTitle: 'Interface', experimentalService: 'Experimental functions', thTitle: 'Appearance', thA76: 'A76 Deep Sea Blue', thClassic: 'Classic', thGraphite: 'Graphite', thLight: 'Light', thAccent: 'Custom accent', thViewTbl: 'Parameters: table', thReset: 'Reset', thNote: 'The accent adjusts itself to stay readable. Green, orange and red status colors are fixed.'});
+Object.assign(LANG.en, {shareRecord: 'Share monitor CSV', pollFoundMods: 'Poll found modules', rescanMods: 'Rescan modules', exportTxt: 'Export TXT', interfaceTitle: 'Interface', experimentalService: 'Experimental functions', thTitle: 'Appearance', thA76: 'A76 Deep Sea Blue', thClassic: 'Classic', thGraphite: 'Graphite', thLight: 'Light', thAccent: 'Custom accent', thViewTbl: 'Parameters: table', thReset: 'Reset', thNote: 'The accent adjusts itself to stay readable. Green, orange and red status colors are fixed.', thRetro: '8-bit', thExport: 'Download theme as a file', thImportBtn: 'Load theme from a file', thFileNote: 'A theme file is plain JSON with colors (bg/card/row/text/muted/line/danger/warn/accent, d: 0 or 1 for light/dark). Download your current one, tweak the colors in any text editor, and load it back.', thImportOk: 'Theme loaded', thImportBad: 'Could not read the theme file'});
 Object.assign(LANG.de, {drvCheck: 'In Hauptsuche einbeziehen (Antrieb)', drvChecked: 'Geprüfte Antriebsmodule: {l}', drvHint: 'Antriebsmodule (Getriebe, Lenkung, ABS, Verteiler, Fahrwerk) werden nach einem Scan im Service-Tab einbezogen.'});
-Object.assign(LANG.de, {shareRecord: 'Monitor-CSV teilen', pollFoundMods: 'Gefundene Steuergeräte abfragen', rescanMods: 'Erneut suchen', exportTxt: 'TXT exportieren', interfaceTitle: 'Oberfläche', experimentalService: 'Experimentelle Funktionen', thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.'});
+Object.assign(LANG.de, {shareRecord: 'Monitor-CSV teilen', pollFoundMods: 'Gefundene Steuergeräte abfragen', rescanMods: 'Erneut suchen', exportTxt: 'TXT exportieren', interfaceTitle: 'Oberfläche', experimentalService: 'Experimentelle Funktionen', thTitle: 'Darstellung', thA76: 'A76 Tiefseeblau', thClassic: 'Klassisch', thGraphite: 'Graphit', thLight: 'Hell', thAccent: 'Eigener Akzent', thViewTbl: 'Werte: Tabelle', thReset: 'Zurücksetzen', thNote: 'Der Akzent passt sich an, damit er lesbar bleibt. Grün, Orange und Rot bleiben fest.', thRetro: '8-Bit', thExport: 'Thema als Datei herunterladen', thImportBtn: 'Thema aus Datei laden', thFileNote: 'Eine Themendatei ist einfaches JSON mit Farben (bg/card/row/text/muted/line/danger/warn/accent, d: 0 oder 1 für hell/dunkel). Laden Sie Ihr aktuelles herunter, passen Sie die Farben in einem Texteditor an und laden Sie es wieder hoch.', thImportOk: 'Thema geladen', thImportBad: 'Themendatei konnte nicht gelesen werden'});
 Object.assign(LANG.ru, {
   writeBackupNote: 'Текущее значение уже сохранено в «Копии параметров» — оттуда можно откатить.',
   writeHoldConfirm: 'Удерживайте, чтобы подтвердить запись параметра (2E). Ошибка может повредить блок.',
